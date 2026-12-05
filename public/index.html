@@ -920,7 +920,7 @@
               theme: data.theme || 'terminal',
               bannerImage: data.bannerImage || null,
               avatar: data.avatar || window.DEFAULT_AVATAR_LIBRARY[0],
-              legend: data.legend || 'Conectado en Hey!',
+              legend: data.legend || '',
               likesReceived: data.likesReceived || 0,
               friends: Array.isArray(data.friends) ? data.friends : []
             };
@@ -939,7 +939,7 @@
           if (!grouped[m.roomId]) grouped[m.roomId] = [];
           grouped[m.roomId].push({
             id: docSnap.id,
-            userId: m.uid === user.uid ? 'user_self' : (m.uid || m.userId || 'ghost_77'),
+            userId: m.uid === user.uid ? 'user_self' : (m.uid || m.userId),
             time: m.time || '00:00',
             text: m.text || '',
             createdAt: m.createdAt || 0
@@ -996,7 +996,7 @@
           const likedUids = Array.isArray(r.likedBy) ? r.likedBy : [];
           remoteReels.push({
             id: docSnap.id,
-            userId: r.uid === user.uid ? 'user_self' : (r.uid || r.userId || 'kai_vortex'),
+            userId: r.uid === user.uid ? 'user_self' : (r.uid || r.userId),
             mediaUrl: r.mediaUrl,
             mediaType: r.mediaType || 'PHOTO',
             caption: r.caption || '',
@@ -1006,11 +1006,9 @@
             createdAt: r.createdAt || now
           });
         });
-        if (remoteReels.length > 0) {
-          remoteReels.sort((a, b) => b.createdAt - a.createdAt);
-          window.setFeedPosts(remoteReels);
-          window.renderFeedPosts();
-        }
+        remoteReels.sort((a, b) => b.createdAt - a.createdAt);
+        window.setFeedPosts(remoteReels);
+        window.renderFeedPosts();
       }, (err) => console.warn('Reels snapshot error:', err));
     }
 
@@ -1277,98 +1275,9 @@
         theme: 'terminal',
         bannerImage: null,
         avatar: DEFAULT_AVATAR_LIBRARY[0],
-        legend: 'Explorando frecuencias globales desde hey!',
-        likesReceived: 24,
-        friends: ['kai_vortex', 'valeria_ni']
-      },
-      kai_vortex: {
-        id: 'kai_vortex',
-        alias: 'KAI_VORTEX',
-        handle: '@kai_vortex',
-        phone: '+81 90-4412-8890',
-        provider: 'GOOGLE',
-        isAuthenticated: true,
-        country: 'jp',
-        theme: 'terminal',
-        bannerImage: null,
-        avatar: DEFAULT_AVATAR_LIBRARY[2],
-        legend: 'Tokyo Sector // hey! Architect & night photographer.',
-        likesReceived: 142,
-        friends: ['user_self', 'valeria_ni', 'ghost_77']
-      },
-      valeria_ni: {
-        id: 'valeria_ni',
-        alias: 'VALERIA_NI',
-        handle: '@valeria_ni',
-        phone: '+505 8711-0492',
-        provider: 'FACEBOOK',
-        isAuthenticated: true,
-        country: 'ni',
-        theme: 'terminal',
-        bannerImage: null,
-        avatar: DEFAULT_AVATAR_LIBRARY[7],
-        legend: 'Conectando desde Managua al mundo en tiempo real.',
-        likesReceived: 89,
-        friends: ['user_self', 'kai_vortex']
-      },
-      ghost_77: {
-        id: 'ghost_77',
-        alias: 'GHOST_77',
-        handle: '@ghost_77',
-        provider: 'GOOGLE',
-        isAuthenticated: true,
-        country: 'us',
-        theme: 'terminal',
-        bannerImage: null,
-        avatar: DEFAULT_AVATAR_LIBRARY[5],
-        legend: 'Signal hunter // US East Coast Node.',
-        likesReceived: 67,
-        friends: ['kai_vortex']
-      },
-      sofia_mga: {
-        id: 'sofia_mga',
-        alias: 'SOFIA_MGA',
-        handle: '@sofia_mga',
-        phone: '+505 8842-1904',
-        provider: 'CONTACTS',
-        isAuthenticated: true,
-        country: 'ni',
-        theme: 'terminal',
-        bannerImage: null,
-        avatar: DEFAULT_AVATAR_LIBRARY[1],
-        legend: 'Managua // Sincronizada desde agenda móvil.',
-        likesReceived: 53,
-        friends: ['user_self']
-      },
-      mateo_cdmx: {
-        id: 'mateo_cdmx',
-        alias: 'MATEO_CDMX',
-        handle: '@mateo_cdmx',
-        phone: '+52 55 4910-3321',
-        provider: 'CONTACTS',
-        isAuthenticated: true,
-        country: 'mx',
-        theme: 'terminal',
-        bannerImage: null,
-        avatar: DEFAULT_AVATAR_LIBRARY[3],
-        legend: 'CDMX Cyber Node // Contacto sincronizado.',
-        likesReceived: 38,
-        friends: ['user_self']
-      },
-      luna_mad: {
-        id: 'luna_mad',
-        alias: 'LUNA_MAD',
-        handle: '@luna_mad',
-        phone: '+34 612 889 410',
-        provider: 'CONTACTS',
-        isAuthenticated: true,
-        country: 'es',
-        theme: 'terminal',
-        bannerImage: null,
-        avatar: DEFAULT_AVATAR_LIBRARY[4],
-        legend: 'Madrid Sector // En línea vía Relay.',
-        likesReceived: 71,
-        friends: ['user_self']
+        legend: '',
+        likesReceived: 0,
+        friends: []
       }
     };
 
@@ -1376,73 +1285,23 @@
     window.DEFAULT_AVATAR_LIBRARY = DEFAULT_AVATAR_LIBRARY;
     window.operatorsDB = operatorsDB;
     window.currentUser = currentUser;
-    let activeRoomId = 'dm_kai_vortex';
+    let activeRoomId = null;
     let activeChatMode = 'private';
-    let activePeerId = 'kai_vortex';
-    let expandedCountries = { ni: true };
+    let activePeerId = null;
+    let expandedCountries = {};
 
-    let syncedContactIds = ['kai_vortex', 'valeria_ni'];
+    let syncedContactIds = [];
     window.syncedContactIds = syncedContactIds;
     window.getActiveChatMode = () => activeChatMode;
     window.setFeedPosts = (posts) => { feedPosts = posts; };
 
-    const privateDMs = {
-      dm_kai_vortex: [
-        { id: 11, userId: 'kai_vortex', time: '22:05', text: '¡Hey! Qué bueno verte por aquí. Avísame cuando entres al canal de Tokio.' },
-        { id: 12, userId: 'user_self', time: '22:07', text: 'De una, ya tengo tus mensajes privados aquí arriba.' }
-      ],
-      dm_valeria_ni: [
-        { id: 21, userId: 'valeria_ni', time: '21:48', text: '¿Sincronizaste tus contactos ya? Te mandé saludo por acá.' }
-      ],
-      dm_sofia_mga: [
-        { id: 31, userId: 'sofia_mga', time: '20:30', text: '¡Hola! Ya me saliste en hey! al sincronizar mis contactos.' }
-      ],
-      dm_mateo_cdmx: [
-        { id: 41, userId: 'mateo_cdmx', time: '19:15', text: 'Saludos desde CDMX, activo en el chat privado.' }
-      ],
-      dm_luna_mad: [
-        { id: 51, userId: 'luna_mad', time: '18:02', text: 'Hola desde Madrid, ya conectada a tu lista.' }
-      ]
-    };
+    const privateDMs = {};
     window.privateDMs = privateDMs;
 
-    const roomMessages = {
-      global: [
-        { id: 1, userId: 'kai_vortex', time: '22:14', text: 'Signal locked desde Tokio. ¿Quién conectado en el canal global?' },
-        { id: 2, userId: 'valeria_ni', time: '22:15', text: 'Reportando desde Managua, latencia mínima en el nodo.' },
-        { id: 3, userId: 'ghost_77', time: '22:17', text: 'Recibido fuerte y claro. Bienvenidos a hey!' }
-      ],
-      ni_general: [
-        { id: 101, userId: 'valeria_ni', time: '21:40', text: 'Bienvenidos a #MANAGUA-CENTRAL.' }
-      ],
-      jp_general: [
-        { id: 201, userId: 'kai_vortex', time: '22:01', text: 'Akihabara channel online.' }
-      ]
-    };
+    const roomMessages = {};
     window.roomMessages = roomMessages;
 
-    let feedPosts = [
-      {
-        id: 'reel_1',
-        userId: 'kai_vortex',
-        mediaUrl: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80',
-        mediaType: 'PHOTO',
-        caption: 'Shibuya midnight telemetry // Frecuencia activa.',
-        likes: 48,
-        likedByMe: false,
-        createdAt: Date.now() - (14 * 60 * 1000)
-      },
-      {
-        id: 'reel_2',
-        userId: 'valeria_ni',
-        mediaUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
-        mediaType: 'PHOTO',
-        caption: 'Hardware & signal relay setup listo para hoy.',
-        likes: 31,
-        likedByMe: true,
-        createdAt: Date.now() - (42 * 60 * 1000)
-      }
-    ];
+    let feedPosts = [];
 
     let lastPostTimestamp = 0;
     let draftReelMediaUrl = null;
@@ -1787,6 +1646,8 @@
       const icon = document.getElementById('sync-contacts-icon');
       if (icon) icon.classList.add('fa-spin');
 
+      let addedCount = 0;
+
       try {
         if ('contacts' in navigator && 'ContactsManager' in window) {
           const picked = await navigator.contacts.select(['name', 'tel'], { multiple: true });
@@ -1806,32 +1667,20 @@
                 theme: 'terminal',
                 bannerImage: null,
                 avatar: assignedDefault,
-                legend: 'Contacto sincronizado desde tu dispositivo.',
-                likesReceived: 12,
+                legend: '',
+                likesReceived: 0,
                 friends: ['user_self']
               };
             }
-            if (!syncedContactIds.includes(cleanId)) syncedContactIds.unshift(cleanId);
+            if (!syncedContactIds.includes(cleanId)) {
+              syncedContactIds.unshift(cleanId);
+              addedCount++;
+            }
             if (!currentUser.friends.includes(cleanId)) currentUser.friends.push(cleanId);
             if (!operatorsDB[cleanId].friends.includes('user_self')) operatorsDB[cleanId].friends.push('user_self');
           });
         }
       } catch (_) {}
-
-      const discoverableIds = ['sofia_mga', 'mateo_cdmx', 'luna_mad'];
-      let addedCount = 0;
-      discoverableIds.forEach(cid => {
-        if (!syncedContactIds.includes(cid)) {
-          syncedContactIds.unshift(cid);
-          addedCount++;
-        }
-        if (!currentUser.friends.includes(cid)) {
-          currentUser.friends.push(cid);
-        }
-        if (operatorsDB[cid] && !operatorsDB[cid].friends.includes('user_self')) {
-          operatorsDB[cid].friends.push('user_self');
-        }
-      });
 
       setTimeout(() => {
         if (icon) icon.classList.remove('fa-spin');
@@ -1839,7 +1688,7 @@
           window._fbBridge.saveUserProfile(currentUser).catch(() => {});
         }
         renderPrivateInbox();
-        triggerToast(addedCount > 0 ? `+${addedCount} CONTACTOS SINCRONIZADOS Y AÑADIDOS A AMIGOS` : 'CONTACTOS Y AMIGOS AL DÍA');
+        triggerToast(addedCount > 0 ? `+${addedCount} CONTACTOS SINCRONIZADOS` : 'NO HAY CONTACTOS NUEVOS');
       }, 450);
     }
 
@@ -1855,7 +1704,6 @@
         return op.alias.toLowerCase().includes(query) || (op.phone && op.phone.toLowerCase().includes(query));
       });
 
-      const countText = `${syncedContactIds.length} CONTACTOS`;
       const headerSub = document.getElementById('header-subtitle');
       if (headerSub && !document.getElementById('private-inbox-view').classList.contains('hidden')) {
         headerSub.textContent = '';
@@ -1864,8 +1712,8 @@
       if (filteredIds.length === 0) {
         container.innerHTML = `
           <div class="p-6 text-center space-y-2">
-            <div class="text-xs font-bold text-white">SIN CONTACTOS COINCIDENTES</div>
-            <p class="text-[11px] text-[#94A3B8] font-ui">Pulsa SYNC para importar contactos de tu teléfono.</p>
+            <div class="text-xs font-bold text-white">SIN CONTACTOS AÚN</div>
+            <p class="text-[11px] text-[#94A3B8] font-ui">Agrega un contacto con + o sincroniza con SYNC.</p>
           </div>
         `;
         return;
@@ -2278,30 +2126,6 @@
 
         if (window._fbBridge?.sendPrivateMessage && activePeerId) {
           window._fbBridge.sendPrivateMessage(activePeerId, text, nowTime).catch(() => {});
-        }
-
-        const builtInBots = ['kai_vortex', 'valeria_ni', 'sofia_mga', 'mateo_cdmx', 'luna_mad'];
-        const replyPeerId = activePeerId;
-        const replyRoomId = activeRoomId;
-        if (builtInBots.includes(replyPeerId)) {
-          setTimeout(() => {
-            const peer = operatorsDB[replyPeerId];
-            if (!peer) return;
-            const replies = [
-              '¡Recibido! Me llega directo aquí en hey!.',
-              'De una, seguimos conectados por privado.',
-              'Qué buena onda, ahorita reviso eso.',
-              'Signal confirmado desde mi nodo.'
-            ];
-            privateDMs[replyRoomId].push({
-              id: Date.now() + 1,
-              userId: peer.id,
-              time: getNowTime(),
-              text: replies[Math.floor(Math.random() * replies.length)]
-            });
-            if (activeRoomId === replyRoomId) renderChatMessages();
-            renderPrivateInbox();
-          }, 1200);
         }
       } else {
         if (!roomMessages[activeRoomId]) roomMessages[activeRoomId] = [];
