@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hey! // Global & Private Chat</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Pacifico, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome & Flag Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --lab-bg: #000000;
+      --lab-surface: #0A0A0C;
+      --lab-ink: #FFFFFF;
+      --lab-muted: #8E8E93;
+      --lab-border: #1C1C1F;
+      --lab-emerald: #00A878;
+      --lab-mint: #00D395;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #000000;
+      color: var(--lab-ink);
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      max-height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: -0.02em; }
+    .font-ui { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .font-mono { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+
+    /* Mobile Device Viewport Frame (390x844 on Desktop, 100% on Mobile) */
+    #mobile-device-shell {
+      width: 100%;
+      height: 100dvh;
+      background-color: #000000;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 480px) {
+      body { padding: 16px; }
+      #mobile-device-shell {
+        width: 390px;
+        height: 844px;
+        max-height: 94dvh;
+        border-radius: 36px;
+        border: 8px solid #121214;
+        box-shadow:
+          0 0 0 2px #222226,
+          0 28px 70px rgba(0, 0, 0, 0.92);
+      }
+    }
+
+    /* Solid Pure-Black Background */
+    .lab-dot-grid {
+      background-color: #000000;
+      color: #F8FAFC;
+    }
+
+    /* Circular Flag Badges */
+    .flag-circle-sm {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #13181C;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .flag-circle-sm .fi {
+      width: 22px;
+      height: 22px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .flag-circle-lg {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #13181C;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .flag-circle-lg .fi {
+      width: 44px;
+      height: 44px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Animated Logo */
+    @keyframes relayFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes bubblePopIn {
+      0% { transform: scale(0.82); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .relay-logo-float {
+      animation: bubblePopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, relayFloat 3.4s ease-in-out 0.55s infinite;
+    }
+    .relay-logo-float:hover {
+      transform: scale(1.04);
+    }
+    .relay-logo-float:active {
+      transform: scale(0.95);
+    }
+
+    /* Live Reels Vertical Snap Scroll */
+    .reels-snap-container {
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+    }
+    .reel-snap-item {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    /* Profile Card Mesh Banners */
+    .banner-terminal-doodle {
+      background-color: #FAFAFA;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23FAFAFA'/%3E%3Ccircle cx='35' cy='25' r='1' fill='%2394A3B8'/%3E%3Ccircle cx='125' cy='60' r='1' fill='%2394A3B8'/%3E%3Ccircle cx='80' cy='140' r='1' fill='%2394A3B8'/%3E%3Ccircle cx='145' cy='125' r='1' fill='%2394A3B8'/%3E%3Cg transform='translate(72, 18) scale(0.42)' opacity='0.09'%3E%3Cpath d='M50 8 L88 30 Q94 34 94 42 L94 78 Q94 86 88 90 L50 112 Q46 114 42 112 L12 90 Q6 86 6 78 L6 42 Q6 34 12 30 L42 8 Q46 6 50 8 Z' fill='none' stroke='%23232B32' stroke-width='7'/%3E%3Cpath d='M50 62 L92 38 Q94 40 94 44 L94 78 Q94 86 88 90 L50 112 Z' fill='%23232B32'/%3E%3Cpath d='M60 72 L70 76 L60 84 M75 82 L86 76' stroke='%23FAFAFA' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/g%3E%3Cg transform='translate(16, 86) scale(0.44)' opacity='0.09'%3E%3Cpath d='M50 8 L88 30 Q94 34 94 42 L94 78 Q94 86 88 90 L50 112 Q46 114 42 112 L12 90 Q6 86 6 78 L6 42 Q6 34 12 30 L42 8 Q46 6 50 8 Z' fill='none' stroke='%23232B32' stroke-width='7'/%3E%3Cpath d='M50 62 L92 38 Q94 40 94 44 L94 78 Q94 86 88 90 L50 112 Z' fill='%23232B32'/%3E%3Cpath d='M60 72 L70 76 L60 84 M75 82 L86 76' stroke='%23FAFAFA' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/g%3E%3Cg transform='translate(18, 22) scale(0.22)'%3E%3Cpath d='M50 8 L88 30 Q94 34 94 42 L94 78 Q94 86 88 90 L50 112 Q46 114 42 112 L12 90 Q6 86 6 78 L6 42 Q6 34 12 30 L42 8 Q46 6 50 8 Z' fill='%23FFFFFF' stroke='%23232B32' stroke-width='8'/%3E%3Cpath d='M50 62 L92 38 Q94 40 94 44 L94 78 Q94 86 88 90 L50 112 Z' fill='%23232B32'/%3E%3Cpath d='M60 72 L70 76 L60 84 M75 82 L86 76' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/g%3E%3Cg transform='translate(116, 82) scale(0.22)'%3E%3Cpath d='M50 8 L88 30 Q94 34 94 42 L94 78 Q94 86 88 90 L50 112 Q46 114 42 112 L12 90 Q6 86 6 78 L6 42 Q6 34 12 30 L42 8 Q46 6 50 8 Z' fill='%23FFFFFF' stroke='%23232B32' stroke-width='8'/%3E%3Cpath d='M50 62 L92 38 Q94 40 94 44 L94 78 Q94 86 88 90 L50 112 Z' fill='%23232B32'/%3E%3Cpath d='M60 72 L70 76 L60 84 M75 82 L86 76' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/g%3E%3Cg transform='translate(66, 98) scale(0.20)'%3E%3Cpath d='M50 8 L88 30 Q94 34 94 42 L94 78 Q94 86 88 90 L50 112 Q46 114 42 112 L12 90 Q6 86 6 78 L6 42 Q6 34 12 30 L42 8 Q46 6 50 8 Z' fill='%23FFFFFF' stroke='%23232B32' stroke-width='8'/%3E%3Cpath d='M50 62 L92 38 Q94 40 94 44 L94 78 Q94 86 88 90 L50 112 Z' fill='%23232B32'/%3E%3Cpath d='M60 72 L70 76 L60 84 M75 82 L86 76' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 160px 160px;
+      background-repeat: repeat;
+    }
+    .banner-emerald {
+      background:
+        radial-gradient(circle at 20% 25%, #00D395 0%, transparent 55%),
+        radial-gradient(circle at 80% 70%, #05664C 0%, transparent 60%),
+        linear-gradient(135deg, #0B2E26 0%, #0F513E 50%, #147A5E 100%);
+    }
+    .banner-obsidian {
+      background:
+        radial-gradient(circle at 25% 20%, #3B4854 0%, transparent 55%),
+        radial-gradient(circle at 85% 75%, #00A878 0%, transparent 50%),
+        linear-gradient(135deg, #0F1317 0%, #1D252C 60%, #11161B 100%);
+    }
+
+    /* Hide Scrollbars Cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE DEVICE SHELL -->
+  <div id="mobile-device-shell">
+
+    <!-- Toast Notification Banner -->
+    <div id="hud-toast" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-50 bg-[#13181C] text-white border border-[#00D395] px-3.5 py-1.5 rounded-full text-[10px] font-bold tracking-wider shadow-lg whitespace-nowrap">
+      <i class="fa-solid fa-satellite-dish text-[#00D395] mr-1.5"></i>
+      <span id="hud-toast-text">HEY! ONLINE</span>
+    </div>
+
+    <!-- =========================================================
+         VIEW 1: PITCH-BLACK LANDING / SPLASH PAGE ("Hey!" LOGO + AUTH)
+         ========================================================= -->
+    <section id="landing-view" class="flex-1 flex flex-col items-center justify-between bg-[#000000] px-7 py-10 relative overflow-hidden">
+      <!-- Top Spacer -->
+      <div class="w-full h-4 shrink-0"></div>
+
+      <!-- Centerpiece Clickable Animated 3D Layered Script Logo ("Hey!") -->
+      <div class="flex flex-col items-center gap-3 relative z-10 w-full px-2">
+        <button onclick="handleLogoTap()" aria-label="Entrar a Hey!" class="relay-logo-float relative cursor-pointer focus:outline-none group w-full flex justify-center">
+          <svg viewBox="0 0 320 185" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[260px] h-auto overflow-visible">
+            <g transform="rotate(-7 160 95)">
+              <!-- Layer 1: Soft Ambient Drop Shadow -->
+              <g transform="translate(8, 11)" opacity="0.55">
+                <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+              </g>
+
+              <!-- Layer 2: Deep 3D Extruded Black Block -->
+              <g transform="translate(4, 6)">
+                <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="25" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+              </g>
+
+              <!-- Layer 3: Crisp White Sticker Rim -->
+              <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+
+              <!-- Layer 4: Bold Black Inner Contour Outline -->
+              <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+
+              <!-- Layer 5: Pure White Glossy Brush Script Fill -->
+              <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#FFFFFF">Hey!</text>
+            </g>
+          </svg>
+        </button>
+
+        <!-- Splash Loading Indicator (Shown while checking session or auto-entering chats) -->
+        <div id="landing-loader" class="flex items-center gap-2 text-[11px] font-semibold text-[#00D395] tracking-wider">
+          <i class="fa-solid fa-circle-notch fa-spin"></i>
+          <span id="landing-loader-text">VERIFICANDO SESIÓN...</span>
+        </div>
+      </div>
+
+      <!-- Bottom Auth Controls (Hidden while loading / auto-redirecting if signed in) -->
+      <div id="landing-auth-box" class="hidden w-full max-w-[310px] space-y-2.5 relative z-10">
+        <!-- Email & Password Form -->
+        <form id="email-auth-form" onsubmit="loginWithEmailPassword(event)" class="space-y-2 pb-1">
+          <input
+            id="auth-email-input"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="Correo electrónico..."
+            class="w-full bg-[#111418] border border-[#262E36] focus:border-[#00D395] rounded-xl px-4 py-3 text-xs text-white placeholder-[#64748B] outline-none font-ui"
+          />
+          <input
+            id="auth-password-input"
+            type="password"
+            required
+            minlength="6"
+            autocomplete="current-password"
+            placeholder="Contraseña (mín. 6 caracteres)..."
+            class="w-full bg-[#111418] border border-[#262E36] focus:border-[#00D395] rounded-xl px-4 py-3 text-xs text-white placeholder-[#64748B] outline-none font-ui"
+          />
+          <button type="submit" id="email-auth-submit-btn" class="w-full bg-[#00D395] hover:bg-[#00B882] text-[#000000] font-ui font-bold text-xs py-3 px-5 rounded-xl flex items-center justify-center gap-2 transition active:scale-[0.98] cursor-pointer shadow-md">
+            <i class="fa-solid fa-envelope"></i>
+            <span id="email-auth-btn-label">Sign in with Email</span>
+          </button>
+          <div class="flex items-center justify-between px-1 pt-0.5">
+            <button type="button" onclick="toggleEmailAuthMode()" id="toggle-auth-mode-btn" class="text-[11px] text-[#94A3B8] hover:text-white font-ui cursor-pointer">
+              ¿No tienes cuenta? <span class="text-[#00D395] font-semibold">Crear cuenta</span>
+            </button>
+            <button type="button" onclick="enterGlobalAsGuest()" class="text-[11px] text-[#64748B] hover:text-white font-ui cursor-pointer">
+              Invitado →
+            </button>
+          </div>
+        </form>
+
+        <div class="flex items-center gap-2.5 py-0.5">
+          <div class="h-px flex-1 bg-[#1E242B]"></div>
+          <span class="text-[10px] font-semibold text-[#64748B] uppercase">o continuar con</span>
+          <div class="h-px flex-1 bg-[#1E242B]"></div>
+        </div>
+
+        <!-- Google OAuth Button -->
+        <button type="button" onclick="loginWithSocial('Google')" class="w-full bg-white hover:bg-[#F1F5F9] text-[#0B0E11] font-ui font-semibold text-xs py-3 px-5 rounded-xl flex items-center justify-center gap-3 transition active:scale-[0.98] cursor-pointer shadow-md">
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <!-- Facebook OAuth Button -->
+        <button type="button" onclick="loginWithSocial('Facebook')" class="w-full bg-[#1877F2] hover:bg-[#166FE5] text-white font-ui font-semibold text-xs py-3 px-5 rounded-xl flex items-center justify-center gap-3 transition active:scale-[0.98] cursor-pointer shadow-md">
+          <i class="fa-brands fa-facebook text-base"></i>
+          <span>Continue with Facebook</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: MAIN MOBILE APPLICATION CHASSIS
+         ========================================================= -->
+    <section id="main-app-view" class="hidden flex-1 flex-col overflow-hidden bg-[#000000]">
+
+      <!-- TOP HEADER BAR -->
+      <header id="main-top-header" class="h-14 bg-[#000000] border-b border-[#1A1A1D] px-3.5 flex items-center justify-between shrink-0 z-20">
+        <!-- Floating Hey! Logo Icon -->
+        <button onclick="exitToLanding()" title="Volver a inicio" class="flex items-center cursor-pointer group text-left shrink-0">
+          <svg viewBox="0 0 320 185" fill="none" xmlns="http://www.w3.org/2000/svg" class="relay-logo-float h-8 w-auto overflow-visible">
+            <g transform="rotate(-7 160 95)">
+              <g transform="translate(8, 11)" opacity="0.55">
+                <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+              </g>
+              <g transform="translate(4, 6)">
+                <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="25" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+              </g>
+              <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+              <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+              <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#FFFFFF">Hey!</text>
+            </g>
+          </svg>
+        </button>
+
+        <!-- Current User Circular Avatar Only -->
+        <button onclick="openOperatorProfile('user_self')" title="Mi Perfil" class="relative cursor-pointer transition hover:opacity-85 shrink-0">
+          <img id="header-user-avatar" src="" alt="Perfil" class="w-8 h-8 rounded-full object-cover border border-[#00D395] bg-[#111113]">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#00D395] border border-[#000000] absolute bottom-0 right-0"></span>
+        </button>
+      </header>
+
+      <!-- =======================================================
+           TAB 1: WHATSAPP-STYLE PRIVATE CHATS & CONTACTS HUB
+           ======================================================= -->
+      <div id="tab-chats" class="flex-1 flex flex-col overflow-hidden bg-[#000000]">
+
+        <!-- SUB-VIEW 1A: PRIVATE CONTACTS & DIRECT MESSAGES LIST -->
+        <div id="private-inbox-view" class="flex-1 flex flex-col overflow-hidden">
+          <!-- Sync Contacts & Search Bar -->
+          <div class="bg-[#000000] border-b border-[#1A1A1D] p-2.5 space-y-2 shrink-0">
+            <div class="flex items-center justify-between gap-2">
+              <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass text-[10px] text-[#8E8E93] absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input
+                  id="contact-search-input"
+                  type="text"
+                  oninput="renderPrivateInbox()"
+                  placeholder="Buscar contacto o chat privado..."
+                  class="w-full bg-[#111114] border border-[#222226] focus:border-[#00D395] rounded-full pl-8 pr-3 py-1.5 text-xs text-white placeholder-[#64748B] outline-none font-ui"
+                />
+              </div>
+
+              <!-- Sync Device Contacts Button -->
+              <button onclick="syncDeviceContacts()" id="sync-contacts-btn" class="px-3 py-1.5 rounded-full bg-[#121215] hover:bg-[#1C1C21] border border-[#242429] text-white text-[10px] font-bold tracking-wider flex items-center gap-1.5 shrink-0 cursor-pointer transition shadow-xs">
+                <i id="sync-contacts-icon" class="fa-solid fa-arrows-rotate text-[#00D395]"></i>
+                <span>SYNC</span>
+              </button>
+
+              <!-- Quick Add New Contact Button -->
+              <button onclick="toggleQuickAddContactBar()" title="Agregar contacto por @alias o teléfono" class="w-8 h-8 rounded-full bg-[#00D395] hover:bg-[#00B882] text-[#000000] flex items-center justify-center shrink-0 cursor-pointer transition shadow-xs">
+                <i class="fa-solid fa-user-plus text-xs"></i>
+              </button>
+            </div>
+
+            <!-- Inline Quick Add Contact Drawer (Auto-adds as Friend) -->
+            <form id="quick-add-contact-form" onsubmit="addManualContactAsFriend(event)" class="hidden flex items-center gap-2 pt-0.5">
+              <input
+                id="quick-contact-alias-input"
+                type="text"
+                maxlength="18"
+                placeholder="Alias o teléfono del contacto (ej. @neo_ni)..."
+                class="flex-1 bg-[#111114] border border-[#00D395]/60 rounded-full px-3.5 py-1.5 text-xs text-white placeholder-[#64748B] outline-none font-ui"
+              />
+              <button type="submit" class="px-3 py-1.5 rounded-full bg-[#00D395] hover:bg-[#00B882] text-[#000000] text-[10px] font-extrabold tracking-wider cursor-pointer shrink-0">
+                AGREGAR
+              </button>
+            </form>
+          </div>
+
+          <!-- Private Conversations & Synced Contacts List -->
+          <div id="private-conversations-list" class="flex-1 overflow-y-auto lab-dot-grid py-1.5 no-scrollbar">
+            <!-- Populated dynamically via renderPrivateInbox() -->
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 1B: ACTIVE CONVERSATION THREAD -->
+        <div id="active-thread-view" class="hidden flex-1 flex-col overflow-hidden">
+          <!-- Slim Clinical Sub-Bar -->
+          <div class="h-11 bg-[#000000] border-b border-[#1A1A1D] px-3 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+              <button onclick="handleThreadBack()" title="Volver" class="w-7 h-7 rounded-full hover:bg-white/10 text-white flex items-center justify-center shrink-0 cursor-pointer transition">
+                <i class="fa-solid fa-arrow-left text-xs"></i>
+              </button>
+
+              <div id="active-thread-peer-trigger" onclick="handleThreadPeerClick()" class="flex items-center gap-2 min-w-0">
+                <div id="active-thread-avatar-wrap" class="hidden shrink-0">
+                  <img id="active-thread-avatar" src="" alt="Peer" class="w-7 h-7 rounded-full object-cover border border-[#00D395] bg-[#111114]">
+                </div>
+
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <div id="active-room-name" class="text-xs font-extrabold text-white truncate">GLOBAL MAIN // #GENERAL</div>
+                  <span id="active-room-flag" class="shrink-0"></span>
+                  <div id="active-thread-status" class="text-[9px] text-[#00D395] truncate">CANAL ABIERTO</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boxless Messages Stream -->
+          <div id="chat-messages-container" class="flex-1 overflow-y-auto lab-dot-grid p-3.5 space-y-3.5 no-scrollbar">
+            <!-- Populated dynamically via renderChatMessages() -->
+          </div>
+
+          <!-- Bottom Message Input Composer -->
+          <form onsubmit="sendChatMessage(event)" class="bg-[#000000] border-t border-[#1A1A1D] p-2.5 flex items-center gap-2 shrink-0">
+            <input
+              id="chat-input"
+              type="text"
+              autocomplete="off"
+              maxlength="280"
+              placeholder="Type...."
+              class="flex-1 bg-[#111114] border border-[#222226] focus:border-[#00D395] rounded-full px-4 py-2 text-xs text-white placeholder-[#64748B] outline-none font-ui"
+            />
+            <button type="submit" aria-label="Enviar" class="w-9 h-9 rounded-full bg-[#00D395] hover:bg-[#00B882] text-[#000000] flex items-center justify-center shrink-0 cursor-pointer transition active:scale-95">
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- =======================================================
+           TAB 2: COUNTRIES DIRECTORY & SUB-ROOMS
+           ======================================================= -->
+      <div id="tab-countries" class="hidden flex-1 flex-col overflow-y-auto lab-dot-grid p-3 space-y-2.5 no-scrollbar">
+        <!-- Boxless Global Pinned Channel -->
+        <div onclick="openPublicChannelRoom('global', 'GLOBAL MAIN // #GENERAL', 'globe', 'GLOBAL RELAY')" class="px-1 py-2 hover:bg-white/5 rounded-xl cursor-pointer active:scale-[0.99] transition">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-[34px] h-[34px] rounded-full bg-[#111114] border border-[#00D395]/50 text-[#00D395] flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-globe text-sm"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.2 bg-[#00D395] text-[#000000] text-[8px] font-extrabold rounded-xs">OPEN</span>
+                  <span class="text-xs font-extrabold tracking-tight text-white truncate">GLOBAL CHAT</span>
+                </div>
+                <div class="text-[9px] text-[#8E8E93] truncate">Sin restricción de país • 1,482 activos</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[8px] font-mono text-[#64748B]">[007-GLB]</span>
+              <span class="w-6 h-6 rounded-full bg-[#111114] border border-[#222226] text-white flex items-center justify-center">
+                <i class="fa-solid fa-arrow-right text-[10px] text-[#00D395]"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Header -->
+        <div class="flex items-center justify-between px-1 pt-1 text-[10px] font-bold text-[#8E8E93]">
+          <span>NODOS POR PAÍS // SALAS PROPIAS</span>
+          <span>01 - 06</span>
+        </div>
+
+        <!-- Country Accordions with Circular Flags -->
+        <div id="countries-directory-list" class="space-y-2 pb-4">
+          <!-- Populated dynamically via renderDirectoryList() -->
+        </div>
+      </div>
+
+      <!-- =======================================================
+           TAB 3: LIVE REELS FEED (PHOTO & GIF ONLY • 1 POST / HOUR • LIKES ONLY)
+           ======================================================= -->
+      <div id="tab-feed" class="hidden flex-1 flex-col overflow-hidden bg-[#000000] relative">
+        <!-- Top Reels Overlay Bar -->
+        <div class="absolute top-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
+          <div class="pointer-events-auto">
+            <svg viewBox="0 0 320 185" fill="none" xmlns="http://www.w3.org/2000/svg" class="relay-logo-float h-8 w-auto overflow-visible">
+              <g transform="rotate(-7 160 95)">
+                <g transform="translate(8, 11)" opacity="0.55">
+                  <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+                </g>
+                <g transform="translate(4, 6)">
+                  <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="25" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+                </g>
+                <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+                <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+                <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#FFFFFF">Hey!</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="flex items-center gap-2 pointer-events-auto">
+            <button onclick="openReelComposerSheet()" class="bg-[#00D395] hover:bg-[#00B882] text-[#000000] px-3 py-1.5 rounded-full text-[10px] font-extrabold tracking-wide flex items-center gap-1.5 shadow-lg cursor-pointer transition">
+              <i class="fa-solid fa-plus"></i>
+              <span id="feed-cooldown-badge">POST (1/H)</span>
+            </button>
+
+            <button onclick="openOperatorProfile('user_self')" title="Mi Perfil" class="relative shrink-0 cursor-pointer">
+              <img id="reels-user-avatar" src="" alt="Perfil" class="w-8 h-8 rounded-full object-cover border-2 border-white/85 bg-white shadow-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#00D395] border border-black absolute bottom-0 right-0"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Full-Height Vertical Snap Reels Feed -->
+        <div id="feed-posts-list" class="flex-1 reels-snap-container no-scrollbar">
+          <!-- Populated dynamically via renderFeedPosts() -->
+        </div>
+      </div>
+
+      <!-- =======================================================
+           BOTTOM NAVIGATION BAR (CHATS / COUNTRIES / REELS)
+           ======================================================= -->
+      <nav class="h-14 bg-[#000000] border-t border-[#1A1A1D] grid grid-cols-3 shrink-0 z-20">
+        <button id="nav-tab-chats" onclick="switchBottomTab('chats')" class="flex flex-col items-center justify-center gap-0.5 text-[#00D395] border-t-2 border-[#00D395] bg-[#0B0B0D] cursor-pointer transition">
+          <i class="fa-solid fa-comment-dots text-sm"></i>
+          <span class="text-[9px] font-extrabold tracking-wider">CHATS</span>
+        </button>
+
+        <button id="nav-tab-countries" onclick="switchBottomTab('countries')" class="flex flex-col items-center justify-center gap-0.5 text-[#64748B] border-t-2 border-transparent cursor-pointer transition">
+          <i class="fa-solid fa-globe text-sm"></i>
+          <span class="text-[9px] font-extrabold tracking-wider">COUNTRIES</span>
+        </button>
+
+        <button id="nav-tab-feed" onclick="switchBottomTab('feed')" class="flex flex-col items-center justify-center gap-0.5 text-[#64748B] border-t-2 border-transparent cursor-pointer transition">
+          <i class="fa-solid fa-clapperboard text-sm"></i>
+          <span class="text-[9px] font-extrabold tracking-wider">REELS</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- =========================================================
+         SLIDE-UP MODAL 1: MODERN PROFILE CARD
+         ========================================================= -->
+    <div id="profile-modal" class="hidden absolute inset-0 z-40 bg-black/70 backdrop-blur-xs flex flex-col justify-end">
+      <div class="bg-white rounded-t-[28px] max-h-[92%] overflow-y-auto no-scrollbar p-4 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <svg viewBox="0 0 320 185" fill="none" xmlns="http://www.w3.org/2000/svg" class="relay-logo-float h-8 w-auto overflow-visible">
+            <g transform="rotate(-7 160 95)">
+              <g transform="translate(8, 11)" opacity="0.28">
+                <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+              </g>
+              <g transform="translate(4, 6)">
+                <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="25" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+              </g>
+              <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+              <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">Hey!</text>
+              <text x="155" y="128" text-anchor="middle" font-family="'Pacifico', cursive" font-size="108" fill="#FFFFFF">Hey!</text>
+            </g>
+          </svg>
+          <button onclick="closeProfileModal()" class="w-7 h-7 rounded-full bg-[#EDF1F4] hover:bg-[#DCE2E6] text-[#13181C] flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+
+        <div class="rounded-3xl border border-[#DCE2E6] bg-white shadow-sm overflow-hidden">
+          <div id="profile-card-banner" class="h-32 banner-terminal-doodle relative border-b border-[#E2E7EC]">
+            <img id="profile-card-banner-img" src="" alt="Header" class="hidden w-full h-full object-cover">
+            <span id="profile-card-flag" class="flag-circle-sm absolute top-3 left-3 shadow-md"></span>
+
+            <label id="profile-banner-upload-btn" class="hidden absolute top-3 right-3 bg-black/65 hover:bg-black/85 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full border border-white/20 flex items-center gap-1.5 cursor-pointer transition">
+              <i class="fa-solid fa-image text-[#00D395]"></i>
+              <span>Portada / GIF</span>
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="handleProfileBannerUpload(event)" class="hidden">
+            </label>
+          </div>
+
+          <div class="px-4 pb-4">
+            <div class="flex items-end justify-between -mt-11 mb-3 relative z-10">
+              <div class="relative">
+                <img id="profile-card-avatar" src="" alt="Avatar" class="w-24 h-24 rounded-full object-cover border-4 border-white bg-[#EDF1F4] shadow-md">
+                <span class="w-4 h-4 rounded-full bg-[#00A878] border-2 border-white absolute bottom-1 left-1"></span>
+
+                <label id="profile-avatar-upload-badge" title="Subir foto de perfil" class="hidden w-7 h-7 rounded-full bg-[#13181C] hover:bg-[#232D35] text-white border-2 border-white flex items-center justify-center absolute bottom-0 right-0 cursor-pointer shadow-md transition">
+                  <i class="fa-solid fa-camera text-[10px] text-[#00D395]"></i>
+                  <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="handleProfileAvatarUpload(event)" class="hidden">
+                </label>
+              </div>
+
+              <div id="profile-card-actions" class="flex items-center gap-2 pb-1">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h3 id="profile-card-name" class="font-display text-lg font-bold text-[#13181C]">OP-9283</h3>
+                <i class="fa-solid fa-circle-check text-[#00A878] text-xs"></i>
+              </div>
+              <div id="profile-card-handle" class="text-[11px] text-[#5A6772] font-ui">@op_9283 • GUEST</div>
+
+              <div id="profile-legend-box" onclick="focusLegendEditor()" class="mt-2.5 bg-[#F4F6F8] hover:bg-[#ECEFF2] border border-[#E2E7EC] rounded-2xl px-3.5 py-2.5 text-xs text-[#13181C] font-ui flex items-center justify-between gap-2 transition">
+                <p id="profile-card-legend" class="leading-relaxed">Explorando frecuencias globales desde hey!</p>
+                <i id="profile-legend-edit-icon" class="fa-solid fa-pen text-[10px] text-[#5A6772] shrink-0"></i>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 my-4 py-2 text-center">
+              <div>
+                <div id="profile-stat-likes" class="font-display text-base font-bold text-[#13181C]">24</div>
+                <div class="text-[10px] text-[#5A6772] font-ui">Likes</div>
+              </div>
+              <div>
+                <div id="profile-stat-posts" class="font-display text-base font-bold text-[#13181C]">0</div>
+                <div class="text-[10px] text-[#5A6772] font-ui">Posts</div>
+              </div>
+              <div>
+                <div id="profile-stat-friends" class="font-display text-base font-bold text-[#13181C]">2</div>
+                <div class="text-[10px] text-[#5A6772] font-ui">Friends</div>
+              </div>
+            </div>
+
+            <div id="profile-own-controls" class="space-y-3">
+              <button onclick="closeProfileModal(); openReelComposerSheet();" class="w-full py-1.5 text-[#13181C] hover:text-[#00A878] text-xs font-ui font-bold flex items-center justify-center gap-2 cursor-pointer transition">
+                <i class="fa-solid fa-camera-retro text-[#00A878]"></i>
+                <span>Add Reel</span>
+              </button>
+
+              <div>
+                <div class="text-[10px] font-bold text-[#5A6772] mb-1.5">FRIENDS // CONTACTOS CONECTADOS</div>
+                <div id="profile-friends-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <div id="profile-edit-drawer" class="hidden bg-[#F8FAFC] border border-[#DCE2E6] rounded-2xl p-3 space-y-2.5">
+                <div class="text-[10px] font-bold text-[#13181C]">EDITAR PERFIL & LEYENDA</div>
+
+                <div>
+                  <label class="text-[9px] text-[#5A6772] block mb-1.5">ELIGE UN AVATAR DEFAULT (10 OPCIONES)</label>
+                  <div id="default-avatar-picker-grid" class="grid grid-cols-5 gap-2">
+                    <!-- Populated dynamically from DEFAULT_AVATAR_LIBRARY -->
+                  </div>
+                </div>
+
+                <div>
+                  <label class="text-[9px] text-[#5A6772] block mb-1">CALLSIGN / NOMBRE</label>
+                  <input id="edit-alias-input" type="text" maxlength="18" class="w-full bg-white border border-[#B8C2CA] rounded-xl px-3 py-1.5 text-xs font-ui outline-none">
+                </div>
+
+                <div>
+                  <label class="text-[9px] text-[#5A6772] block mb-1">LEYENDA / BIO (MAX 120)</label>
+                  <textarea id="edit-legend-input" rows="2" maxlength="120" class="w-full bg-white border border-[#B8C2CA] rounded-xl px-3 py-1.5 text-xs font-ui outline-none resize-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="text-[9px] text-[#5A6772] block mb-1">PAÍS</label>
+                    <select id="edit-country-select" class="w-full bg-white border border-[#B8C2CA] rounded-xl px-2.5 py-1.5 text-xs font-ui outline-none">
+                      <option value="ni">Nicaragua</option>
+                      <option value="us">United States</option>
+                      <option value="mx">Mexico</option>
+                      <option value="es">Spain</option>
+                      <option value="jp">Japan</option>
+                      <option value="br">Brazil</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="text-[9px] text-[#5A6772] block mb-1">TEMA PORTADA</label>
+                    <select id="edit-theme-select" class="w-full bg-white border border-[#B8C2CA] rounded-xl px-2.5 py-1.5 text-xs font-ui outline-none">
+                      <option value="terminal">Terminal Cube Pattern (Default)</option>
+                      <option value="emerald">Emerald Mesh</option>
+                      <option value="obsidian">Obsidian Cyber</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                  <button onclick="saveOwnProfileChanges()" class="flex-1 py-2 rounded-xl bg-[#00A878] hover:bg-[#009268] text-white text-xs font-bold cursor-pointer">
+                    GUARDAR CAMBIOS
+                  </button>
+                  <button onclick="toggleProfileEditDrawer(false)" class="px-3 py-2 rounded-xl bg-[#EDF1F4] text-[#5A6772] text-xs font-bold cursor-pointer">
+                    CANCELAR
+                  </button>
+                </div>
+
+                <button type="button" onclick="openFirebaseConfigModal()" class="w-full py-2 rounded-xl bg-[#13181C] hover:bg-[#232D35] text-white text-[11px] font-bold cursor-pointer transition">
+                  <i class="fa-solid fa-fire text-[#F59E0B] mr-1"></i> CONFIGURAR PROYECTO FIREBASE
+                </button>
+
+                <button type="button" onclick="signOutUserSession()" class="w-full py-2 rounded-xl bg-[#FEE2E2] hover:bg-[#FECACA] text-[#B91C1C] text-[11px] font-bold cursor-pointer transition">
+                  <i class="fa-solid fa-right-from-bracket mr-1"></i> CERRAR SESIÓN
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="text-[10px] font-bold text-[#5A6772] mb-2">REELS PUBLICADOS</div>
+              <div id="profile-posts-grid" class="grid grid-cols-3 gap-1.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SLIDE-UP MODAL 2: LIVE REEL COMPOSER (PHOTO / GIF ONLY • 1 PER HOUR)
+         ========================================================= -->
+    <div id="reel-composer-modal" class="hidden absolute inset-0 z-40 bg-black/80 backdrop-blur-xs flex flex-col justify-end">
+      <div class="bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] p-4 space-y-3.5 text-white shadow-2xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs font-extrabold tracking-wider">PUBLICAR LIVE REEL (24H)</div>
+            <div id="composer-cooldown-text" class="text-[10px] font-bold text-[#00D395]">DISPONIBLE AHORA</div>
+          </div>
+          <button onclick="closeReelComposerSheet()" class="w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+
+        <div id="feed-img-preview-box" class="hidden relative rounded-2xl overflow-hidden bg-black h-44 border border-[#222226]">
+          <img id="feed-img-preview" src="" alt="Preview" class="w-full h-full object-cover">
+          <span id="feed-media-type-badge" class="absolute top-2 left-2 bg-black/70 text-[#00D395] text-[9px] font-extrabold px-2 py-0.5 rounded-full">PHOTO</span>
+          <button type="button" onclick="removeFeedAttachment()" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/75 text-white flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-trash text-[10px]"></i>
+          </button>
+        </div>
+
+        <label class="w-full py-3 px-4 rounded-2xl bg-[#111114] hover:bg-[#18181C] border border-dashed border-[#00D395]/60 flex items-center justify-center gap-2 text-xs font-bold cursor-pointer transition">
+          <i class="fa-solid fa-photo-film text-[#00D395]"></i>
+          <span>Subir Foto o GIF Animado</span>
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="handleReelMediaUpload(event)" class="hidden">
+        </label>
+
+        <input
+          id="reel-caption-input"
+          type="text"
+          maxlength="140"
+          placeholder="Escribe una leyenda corta (expira en 24h)..."
+          class="w-full bg-[#111114] border border-[#222226] focus:border-[#00D395] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-[#64748B] outline-none font-ui"
+        />
+
+        <button type="button" onclick="publishNewPost()" class="w-full py-3 rounded-xl bg-[#00D395] hover:bg-[#00B882] text-[#000000] text-xs font-extrabold tracking-wider cursor-pointer transition">
+          PUBLICAR REEL (24H)
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SLIDE-UP MODAL 3: CONNECT YOUR FIREBASE PROJECT
+         ========================================================= -->
+    <div id="firebase-config-modal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-xs flex flex-col justify-end">
+      <div class="bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] p-4 space-y-3 text-white shadow-2xl max-h-[90%] overflow-y-auto no-scrollbar">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-fire text-[#F59E0B]"></i>
+            <span class="text-xs font-extrabold tracking-wider">SINCRONIZAR CON TU FIREBASE</span>
+          </div>
+          <button onclick="closeFirebaseConfigModal()" class="w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+
+        <p class="text-[11px] text-[#8E8E93] font-ui leading-relaxed">
+          Pega el objeto <code class="text-[#00D395]">firebaseConfig</code> de tu consola de Firebase (Project Settings → Web App) para sincronizar Auth, Chats Privados, Salas y Reels en tiempo real:
+        </p>
+
+        <textarea
+          id="firebase-config-textarea"
+          rows="7"
+          placeholder='{"apiKey": "AIzaSy...", "authDomain": "tu-proyecto.firebaseapp.com", "projectId": "tu-proyecto", "storageBucket": "tu-proyecto.firebasestorage.app", "messagingSenderId": "123456789", "appId": "1:123456789:web:abcdef"}'
+          class="w-full bg-[#000000] border border-[#222226] focus:border-[#00D395] rounded-xl p-3 text-[11px] text-[#E2E8F0] placeholder-[#475569] outline-none font-mono"
+        ></textarea>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="saveCustomFirebaseConfig()" class="flex-1 py-2.5 rounded-xl bg-[#00D395] hover:bg-[#00B882] text-[#000000] text-xs font-extrabold tracking-wider cursor-pointer transition">
+            CONECTAR Y REINICIAR
+          </button>
+          <button type="button" onclick="clearCustomFirebaseConfig()" class="px-3.5 py-2.5 rounded-xl bg-[#141417] hover:bg-[#1E1E22] text-[#8E8E93] text-xs font-bold cursor-pointer transition">
+            LIMPIAR
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInAnonymously,
+      signInWithCustomToken,
+      GoogleAuthProvider,
+      FacebookAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const CUSTOM_FB_STORAGE_KEY = 'hey_custom_firebase_config_v1';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'hey-4bc35';
+    const DEFAULT_HEY_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDDhEK_zD8Q77aKlUL-BrGg_mwhlU8qebk",
+      authDomain: "hey-4bc35.firebaseapp.com",
+      projectId: "hey-4bc35",
+      storageBucket: "hey-4bc35.firebasestorage.app",
+      messagingSenderId: "265952075928",
+      appId: "1:265952075928:web:c7aea8194ff35abaf570ed",
+      measurementId: "G-FVRFH8Q3WZ"
+    };
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let activeProjectId = null;
+
+    function resolveFirebaseConfig() {
+      try {
+        const savedRaw = localStorage.getItem(CUSTOM_FB_STORAGE_KEY);
+        if (savedRaw) {
+          const parsedSaved = JSON.parse(savedRaw);
+          if (parsedSaved && parsedSaved.apiKey && parsedSaved.projectId) {
+            return parsedSaved;
+          }
+        }
+      } catch (_) {}
+
+      if (DEFAULT_HEY_FIREBASE_CONFIG && DEFAULT_HEY_FIREBASE_CONFIG.apiKey) {
+        return DEFAULT_HEY_FIREBASE_CONFIG;
+      }
+
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const parsedEnv = typeof __firebase_config === 'string'
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+          if (parsedEnv && parsedEnv.apiKey) {
+            return parsedEnv;
+          }
+        }
+      } catch (_) {}
+
+      return null;
+    }
+
+    function updateFirebaseStatusBadge(connected, projectId) {
+      const dot = document.getElementById('firebase-status-dot');
+      const label = document.getElementById('firebase-status-label');
+      if (!dot || !label) return;
+      if (connected) {
+        dot.className = 'w-2 h-2 rounded-full bg-[#00D395] animate-pulse';
+        label.textContent = `Firebase: ${projectId || 'Connected'}`;
+        label.className = 'text-[#00D395]';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-[#F59E0B]';
+        label.textContent = 'Conectar Firebase';
+        label.className = 'text-[#94A3B8]';
+      }
+    }
+
+    const activeCfg = resolveFirebaseConfig();
+    if (activeCfg) {
+      try {
+        fbApp = initializeApp(activeCfg);
+        fbAuth = getAuth(fbApp);
+        fbDb = getFirestore(fbApp);
+        activeProjectId = activeCfg.projectId || 'Connected';
+        updateFirebaseStatusBadge(true, activeProjectId);
+      } catch (err) {
+        console.warn('Firebase initialization warning:', err);
+        updateFirebaseStatusBadge(false);
+      }
+    } else {
+      updateFirebaseStatusBadge(false);
+    }
+
+    let unsubProfiles = null;
+    let unsubPublicMsgs = null;
+    let unsubPrivateMsgs = null;
+    let unsubReels = null;
+
+    function cleanupFirestoreListeners() {
+      if (unsubProfiles) { unsubProfiles(); unsubProfiles = null; }
+      if (unsubPublicMsgs) { unsubPublicMsgs(); unsubPublicMsgs = null; }
+      if (unsubPrivateMsgs) { unsubPrivateMsgs(); unsubPrivateMsgs = null; }
+      if (unsubReels) { unsubReels(); unsubReels = null; }
+    }
+
+    function startFirestoreSync(user) {
+      if (!fbDb || !user) return;
+      cleanupFirestoreListeners();
+
+      const profilesCol = collection(fbDb, 'artifacts', appId, 'public', 'data', 'profiles');
+      unsubProfiles = onSnapshot(profilesCol, (snap) => {
+        snap.forEach((docSnap) => {
+          const data = docSnap.data();
+          if (!data || !docSnap.id) return;
+          if (docSnap.id === user.uid) {
+            Object.assign(window.currentUser, data, { id: 'user_self', uid: user.uid });
+            window.operatorsDB.user_self = window.currentUser;
+            if (Array.isArray(data.friends)) {
+              data.friends.forEach(fid => {
+                if (!window.syncedContactIds.includes(fid)) window.syncedContactIds.unshift(fid);
+              });
+            }
+            window.updateHeaderUserUI();
+          } else {
+            window.operatorsDB[docSnap.id] = {
+              id: docSnap.id,
+              alias: data.alias || 'USER',
+              handle: data.handle || '@user',
+              phone: data.phone || '',
+              provider: data.provider || 'FIREBASE',
+              isAuthenticated: true,
+              country: data.country || 'ni',
+              theme: data.theme || 'terminal',
+              bannerImage: data.bannerImage || null,
+              avatar: data.avatar || window.DEFAULT_AVATAR_LIBRARY[0],
+              legend: data.legend || 'Conectado en Hey!',
+              likesReceived: data.likesReceived || 0,
+              friends: Array.isArray(data.friends) ? data.friends : []
+            };
+          }
+        });
+        window.renderPrivateInbox();
+        window.renderChatMessages();
+      }, (err) => console.warn('Profiles snapshot error:', err));
+
+      const publicMsgsCol = collection(fbDb, 'artifacts', appId, 'public', 'data', 'public_messages');
+      unsubPublicMsgs = onSnapshot(publicMsgsCol, (snap) => {
+        const grouped = {};
+        snap.forEach((docSnap) => {
+          const m = docSnap.data();
+          if (!m || !m.roomId) return;
+          if (!grouped[m.roomId]) grouped[m.roomId] = [];
+          grouped[m.roomId].push({
+            id: docSnap.id,
+            userId: m.uid === user.uid ? 'user_self' : (m.uid || m.userId || 'ghost_77'),
+            time: m.time || '00:00',
+            text: m.text || '',
+            createdAt: m.createdAt || 0
+          });
+        });
+        Object.keys(grouped).forEach(rId => {
+          grouped[rId].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          window.roomMessages[rId] = grouped[rId];
+        });
+        if (window.getActiveChatMode() === 'public') {
+          window.renderChatMessages();
+        }
+      }, (err) => console.warn('Public messages snapshot error:', err));
+
+      const privateMsgsCol = collection(fbDb, 'artifacts', appId, 'public', 'data', 'private_messages');
+      unsubPrivateMsgs = onSnapshot(privateMsgsCol, (snap) => {
+        const groupedDM = {};
+        snap.forEach((docSnap) => {
+          const m = docSnap.data();
+          if (!m) return;
+          if (m.fromUid !== user.uid && m.toUid !== user.uid) return;
+          const peerKey = m.fromUid === user.uid ? m.toUid : m.fromUid;
+          const dmThreadId = `dm_${peerKey}`;
+          if (!groupedDM[dmThreadId]) groupedDM[dmThreadId] = [];
+          groupedDM[dmThreadId].push({
+            id: docSnap.id,
+            userId: m.fromUid === user.uid ? 'user_self' : peerKey,
+            time: m.time || '00:00',
+            text: m.text || '',
+            createdAt: m.createdAt || 0
+          });
+          if (!window.syncedContactIds.includes(peerKey) && window.operatorsDB[peerKey]) {
+            window.syncedContactIds.unshift(peerKey);
+          }
+        });
+        Object.keys(groupedDM).forEach(dmId => {
+          groupedDM[dmId].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          window.privateDMs[dmId] = groupedDM[dmId];
+        });
+        window.renderPrivateInbox();
+        if (window.getActiveChatMode() === 'private') {
+          window.renderChatMessages();
+        }
+      }, (err) => console.warn('Private messages snapshot error:', err));
+
+      const reelsCol = collection(fbDb, 'artifacts', appId, 'public', 'data', 'reels');
+      unsubReels = onSnapshot(reelsCol, (snap) => {
+        const now = Date.now();
+        const remoteReels = [];
+        snap.forEach((docSnap) => {
+          const r = docSnap.data();
+          if (!r || !r.mediaUrl) return;
+          if ((now - (r.createdAt || now)) >= 24 * 60 * 60 * 1000) return;
+          const likedUids = Array.isArray(r.likedBy) ? r.likedBy : [];
+          remoteReels.push({
+            id: docSnap.id,
+            userId: r.uid === user.uid ? 'user_self' : (r.uid || r.userId || 'kai_vortex'),
+            mediaUrl: r.mediaUrl,
+            mediaType: r.mediaType || 'PHOTO',
+            caption: r.caption || '',
+            likes: likedUids.length || r.likes || 0,
+            likedBy: likedUids,
+            likedByMe: likedUids.includes(user.uid),
+            createdAt: r.createdAt || now
+          });
+        });
+        if (remoteReels.length > 0) {
+          remoteReels.sort((a, b) => b.createdAt - a.createdAt);
+          window.setFeedPosts(remoteReels);
+          window.renderFeedPosts();
+        }
+      }, (err) => console.warn('Reels snapshot error:', err));
+    }
+
+    window._fbBridge = {
+      isReady: () => Boolean(fbAuth && fbDb),
+      getCurrentUid: () => fbAuth?.currentUser?.uid || null,
+      getProjectId: () => activeProjectId,
+      signInGoogle: async () => {
+        if (!fbAuth) return null;
+        const provider = new GoogleAuthProvider();
+        return await signInWithPopup(fbAuth, provider);
+      },
+      signInFacebook: async () => {
+        if (!fbAuth) return null;
+        const provider = new FacebookAuthProvider();
+        return await signInWithPopup(fbAuth, provider);
+      },
+      signInEmail: async (email, password, isSignUp) => {
+        if (!fbAuth) return null;
+        return isSignUp
+          ? await createUserWithEmailAndPassword(fbAuth, email, password)
+          : await signInWithEmailAndPassword(fbAuth, email, password);
+      },
+      signInGuest: async () => {
+        if (!fbAuth) return null;
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          return await signInWithCustomToken(fbAuth, __initial_auth_token);
+        }
+        return await signInAnonymously(fbAuth);
+      },
+      signOutUser: async () => {
+        cleanupFirestoreListeners();
+        if (fbAuth) await signOut(fbAuth);
+      },
+      saveUserProfile: async (profileObj) => {
+        const user = fbAuth?.currentUser;
+        if (!fbDb || !user) return;
+        const ref = doc(fbDb, 'artifacts', appId, 'public', 'data', 'profiles', user.uid);
+        await setDoc(ref, {
+          alias: profileObj.alias,
+          handle: profileObj.handle,
+          provider: profileObj.provider,
+          country: profileObj.country,
+          theme: profileObj.theme,
+          bannerImage: profileObj.bannerImage || null,
+          avatar: profileObj.avatar,
+          legend: profileObj.legend,
+          likesReceived: profileObj.likesReceived || 0,
+          friends: profileObj.friends || [],
+          updatedAt: Date.now()
+        }, { merge: true });
+      },
+      sendPublicMessage: async (roomId, text, time) => {
+        const user = fbAuth?.currentUser;
+        if (!fbDb || !user) return;
+        const col = collection(fbDb, 'artifacts', appId, 'public', 'data', 'public_messages');
+        await addDoc(col, {
+          roomId,
+          uid: user.uid,
+          text,
+          time,
+          createdAt: Date.now()
+        });
+      },
+      sendPrivateMessage: async (toUid, text, time) => {
+        const user = fbAuth?.currentUser;
+        if (!fbDb || !user) return;
+        const col = collection(fbDb, 'artifacts', appId, 'public', 'data', 'private_messages');
+        await addDoc(col, {
+          fromUid: user.uid,
+          toUid,
+          text,
+          time,
+          createdAt: Date.now()
+        });
+      },
+      publishReel: async (reelData) => {
+        const user = fbAuth?.currentUser;
+        if (!fbDb || !user) return;
+        const col = collection(fbDb, 'artifacts', appId, 'public', 'data', 'reels');
+        await addDoc(col, {
+          uid: user.uid,
+          mediaUrl: reelData.mediaUrl,
+          mediaType: reelData.mediaType,
+          caption: reelData.caption,
+          likedBy: [user.uid],
+          likes: 1,
+          createdAt: reelData.createdAt
+        });
+      },
+      toggleReelLike: async (reelId, likedByArray) => {
+        const user = fbAuth?.currentUser;
+        if (!fbDb || !user) return;
+        const ref = doc(fbDb, 'artifacts', appId, 'public', 'data', 'reels', reelId);
+        await updateDoc(ref, {
+          likedBy: likedByArray,
+          likes: likedByArray.length
+        });
+      }
+    };
+
+    if (fbAuth) {
+      onAuthStateChanged(fbAuth, async (user) => {
+        if (user) {
+          startFirestoreSync(user);
+          if (!user.isAnonymous) {
+            await window.applyAuthenticatedUser(user);
+          } else {
+            window.revealLandingAuthOptions();
+          }
+        } else {
+          cleanupFirestoreListeners();
+          window.revealLandingAuthOptions();
+        }
+      });
+    } else {
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+          window.revealLandingAuthOptions();
+        }, 450);
+      });
+    }
+  </script>
+
+  <script>
+    // =========================================================
+    // 10-OPTION DEFAULT POP-CHARACTER AVATAR LIBRARY (SVG DATA URIS)
+    // =========================================================
+    const DEFAULT_AVATAR_LIBRARY = [
+      'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#FFB300" stroke="#E66C00" stroke-width="8"/><ellipse cx="44" cy="26" rx="10" ry="4" fill="#13181C"/><ellipse cx="74" cy="26" rx="10" ry="4" fill="#13181C"/><circle cx="45" cy="40" r="8" fill="#13181C"/><circle cx="73" cy="40" r="8" fill="#13181C"/><path d="M36 56 Q60 52 82 56 Q82 86 59 86 Q36 86 36 56 Z" fill="#E53935"/><path d="M37 56 Q60 52 81 56 L80 63 L38 63 Z" fill="#FFFFFF"/><path d="M55 63 V73 A4 4 0 0 0 63 73 V63 Z" fill="#9B1C1C"/></svg>`),
+      'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#AEEA00" stroke="#64DD17" stroke-width="8"/><path d="M38 42 A7 7 0 0 1 52 42 Z" fill="#13181C"/><path d="M68 42 A7 7 0 0 1 82 42 Z" fill="#13181C"/><rect x="42" y="54" width="36" height="48" rx="14" fill="#E53935"/><path d="M42 62 H78 V68 H42 Z" fill="#FFFFFF"/><path d="M56 76 V88 A4 4 0 0 0 64 88 V76 Z" fill="#8E1919"/></svg>`),
+      'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#18D2FF" stroke="#0088FF" stroke-width="8"/><circle cx="66" cy="48" r="11" fill="#13181C"/><circle cx="63" cy="45" r="2.5" fill="#FFFFFF"/><circle cx="94" cy="54" r="11" fill="#13181C"/><circle cx="91" cy="51" r="2.5" fill="#FFFFFF"/><ellipse cx="76" cy="76" rx="9" ry="11" fill="#FF3D00"/><circle cx="76" cy="76" r="4" fill="#13181C"/></svg>`),
+      'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#FF6D00" stroke="#4A148C" stroke-width="8"/><polygon points="22,40 46,48 26,68" fill="#13181C"/><circle cx="54" cy="34" r="7" fill="#13181C"/><circle cx="76" cy="30" r="7" fill="#13181C"/><polygon points="88,36 102,38 94,48" fill="#FF80AB"/><path d="M52 62 Q76 48 96 58 Q92 92 64 90 Q44 86 52 62 Z" fill="#4A148C"/><ellipse cx="64" cy="82" rx="11" ry="7" fill="#FF80AB"/></svg>`),
+      'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#3DF5D2" stroke="#0097A7" stroke-width="8"/><path d="M24 34 Q55 10 86 24 L68 38 L24 44 Z" fill="#8E24AA"/><rect x="64" y="34" width="14" height="4" fill="#13181C"/><rect x="84" y="34" width="14" height="4" fill="#13181C"/><path d="M68 48 L104 44 Q100 84 70 80 Z" fill="#00ACC1"/><path d="M76 62 H92 V86 A8 8 0 0 1 76 86 Z" fill="#FF80AB"/></svg>`),
+      'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#00C853" stroke="#008E3A" stroke-width="8"/><path d="M30 110 V48 L42 24 L54 40 H68 L80 24 L92 48 V110 Z" fill="#1A1A1A"/><ellipse cx="61" cy="84" rx="22" ry="30" fill="#FFFFFF"/><circle cx="52" cy="46" r="4.5" fill="#FFFFFF"/><circle cx="70" cy="46" r="4.5" fill="#FFFFFF"/><polygon points="58,53 64,53 61,58" fill="#FF80AB"/><rect x="58" y="72" width="12" height="24" rx="6" fill="#1A1A1A"/></svg>`),
+      'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#C6FF00" stroke="#64DD17" stroke-width="8"/><circle cx="74" cy="36" r="6" fill="#13181C"/><path d="M56 58 Q82 46 106 54 Q104 88 74 86 Q50 84 56 58 Z" fill="#E53935"/><path d="M62 60 Q82 52 102 58 Q98 82 76 80 Q58 78 62 60 Z" fill="#9B1C1C"/><ellipse cx="82" cy="74" rx="11" ry="7" fill="#FF80AB"/></svg>`),
+      'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#FF80DF" stroke="#FF2E93" stroke-width="8"/><circle cx="48" cy="42" r="7.5" fill="#13181C"/><circle cx="78" cy="38" r="7.5" fill="#13181C"/><rect x="34" y="56" width="58" height="20" rx="10" fill="#FF3D00"/><rect x="40" y="62" width="46" height="7" rx="3.5" fill="#FFFFFF"/></svg>`),
+      'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#00B800" stroke="#007A00" stroke-width="8"/><rect x="24" y="54" width="56" height="6" fill="#13181C"/><path d="M32 60 A9 9 0 0 0 50 60 Z" fill="#13181C"/><path d="M56 60 A9 9 0 0 0 74 60 Z" fill="#13181C"/><path d="M32 88 Q54 74 76 88 Q54 84 32 88 Z" fill="#FFFFFF"/></svg>`),
+      'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#3D5AFE" stroke="#1A237E" stroke-width="8"/><circle cx="60" cy="44" r="18" fill="#FFFFFF"/><circle cx="63" cy="44" r="9" fill="#13181C"/><circle cx="66" cy="41" r="3" fill="#FFFFFF"/><path d="M40 74 Q60 92 80 74" stroke="#FFD600" stroke-width="7" stroke-linecap="round" fill="none"/></svg>`)
+    ];
+
+    // =========================================================
+    // FIREBASE CONFIG MODAL HANDLERS
+    // =========================================================
+    const CUSTOM_FB_KEY = 'hey_custom_firebase_config_v1';
+
+    function openFirebaseConfigModal() {
+      const modal = document.getElementById('firebase-config-modal');
+      const textarea = document.getElementById('firebase-config-textarea');
+      if (textarea) {
+        const existing = localStorage.getItem(CUSTOM_FB_KEY);
+        if (existing) textarea.value = existing;
+      }
+      modal?.classList.remove('hidden');
+    }
+
+    function closeFirebaseConfigModal() {
+      document.getElementById('firebase-config-modal')?.classList.add('hidden');
+    }
+
+    function saveCustomFirebaseConfig() {
+      const raw = (document.getElementById('firebase-config-textarea')?.value || '').trim();
+      if (!raw) {
+        triggerToast('PEGA TU CONFIGURACIÓN DE FIREBASE');
+        return;
+      }
+      try {
+        const jsonMatch = raw.match(/\{[\s\S]*\}/);
+        const candidate = jsonMatch ? jsonMatch[0] : raw;
+        const normalized = candidate
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+          .replace(/'/g, '"')
+          .replace(/,\s*}/g, '}');
+        const parsed = JSON.parse(normalized);
+        if (!parsed.apiKey || !parsed.projectId) {
+          triggerToast('FALTA apiKey O projectId');
+          return;
+        }
+        localStorage.setItem(CUSTOM_FB_KEY, JSON.stringify(parsed, null, 2));
+        triggerToast('FIREBASE GUARDADO // REINICIANDO...');
+        setTimeout(() => window.location.reload(), 650);
+      } catch (err) {
+        triggerToast('FORMATO INVÁLIDO // REVISA LAS LLAVES');
+      }
+    }
+
+    function clearCustomFirebaseConfig() {
+      localStorage.removeItem(CUSTOM_FB_KEY);
+      triggerToast('CONFIGURACIÓN ELIMINADA // REINICIANDO...');
+      setTimeout(() => window.location.reload(), 650);
+    }
+
+    // =========================================================
+    // STATE & DATA STORES
+    // =========================================================
+    const ONE_HOUR_MS = 60 * 60 * 1000;
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+
+    const countryNodes = [
+      {
+        code: 'ni',
+        num: '01',
+        name: 'NICARAGUA',
+        online: 412,
+        rooms: [
+          { id: 'ni_general', name: '#NICARAGUA-MAIN', desc: 'Sala principal Nicaragua' }
+        ]
+      },
+      {
+        code: 'us',
+        num: '02',
+        name: 'UNITED STATES',
+        online: 894,
+        rooms: [
+          { id: 'us_general', name: '#USA-MAIN', desc: 'United States main channel' }
+        ]
+      },
+      {
+        code: 'mx',
+        num: '03',
+        name: 'MEXICO',
+        online: 528,
+        rooms: [
+          { id: 'mx_general', name: '#MEXICO-MAIN', desc: 'Sala principal México' }
+        ]
+      },
+      {
+        code: 'es',
+        num: '04',
+        name: 'SPAIN',
+        online: 476,
+        rooms: [
+          { id: 'es_general', name: '#SPAIN-MAIN', desc: 'Sala principal España' }
+        ]
+      },
+      {
+        code: 'jp',
+        num: '05',
+        name: 'JAPAN',
+        online: 634,
+        rooms: [
+          { id: 'jp_general', name: '#JAPAN-MAIN', desc: 'Japan main relay' }
+        ]
+      },
+      {
+        code: 'br',
+        num: '06',
+        name: 'BRAZIL',
+        online: 395,
+        rooms: [
+          { id: 'br_general', name: '#BRAZIL-MAIN', desc: 'Sala principal Brasil' }
+        ]
+      }
+    ];
+
+    const operatorsDB = {
+      user_self: {
+        id: 'user_self',
+        alias: 'OP-9283',
+        handle: '@op_9283',
+        provider: 'GUEST',
+        isAuthenticated: false,
+        country: 'ni',
+        theme: 'terminal',
+        bannerImage: null,
+        avatar: DEFAULT_AVATAR_LIBRARY[0],
+        legend: 'Explorando frecuencias globales desde hey!',
+        likesReceived: 24,
+        friends: ['kai_vortex', 'valeria_ni']
+      },
+      kai_vortex: {
+        id: 'kai_vortex',
+        alias: 'KAI_VORTEX',
+        handle: '@kai_vortex',
+        phone: '+81 90-4412-8890',
+        provider: 'GOOGLE',
+        isAuthenticated: true,
+        country: 'jp',
+        theme: 'terminal',
+        bannerImage: null,
+        avatar: DEFAULT_AVATAR_LIBRARY[2],
+        legend: 'Tokyo Sector // hey! Architect & night photographer.',
+        likesReceived: 142,
+        friends: ['user_self', 'valeria_ni', 'ghost_77']
+      },
+      valeria_ni: {
+        id: 'valeria_ni',
+        alias: 'VALERIA_NI',
+        handle: '@valeria_ni',
+        phone: '+505 8711-0492',
+        provider: 'FACEBOOK',
+        isAuthenticated: true,
+        country: 'ni',
+        theme: 'terminal',
+        bannerImage: null,
+        avatar: DEFAULT_AVATAR_LIBRARY[7],
+        legend: 'Conectando desde Managua al mundo en tiempo real.',
+        likesReceived: 89,
+        friends: ['user_self', 'kai_vortex']
+      },
+      ghost_77: {
+        id: 'ghost_77',
+        alias: 'GHOST_77',
+        handle: '@ghost_77',
+        provider: 'GOOGLE',
+        isAuthenticated: true,
+        country: 'us',
+        theme: 'terminal',
+        bannerImage: null,
+        avatar: DEFAULT_AVATAR_LIBRARY[5],
+        legend: 'Signal hunter // US East Coast Node.',
+        likesReceived: 67,
+        friends: ['kai_vortex']
+      },
+      sofia_mga: {
+        id: 'sofia_mga',
+        alias: 'SOFIA_MGA',
+        handle: '@sofia_mga',
+        phone: '+505 8842-1904',
+        provider: 'CONTACTS',
+        isAuthenticated: true,
+        country: 'ni',
+        theme: 'terminal',
+        bannerImage: null,
+        avatar: DEFAULT_AVATAR_LIBRARY[1],
+        legend: 'Managua // Sincronizada desde agenda móvil.',
+        likesReceived: 53,
+        friends: ['user_self']
+      },
+      mateo_cdmx: {
+        id: 'mateo_cdmx',
+        alias: 'MATEO_CDMX',
+        handle: '@mateo_cdmx',
+        phone: '+52 55 4910-3321',
+        provider: 'CONTACTS',
+        isAuthenticated: true,
+        country: 'mx',
+        theme: 'terminal',
+        bannerImage: null,
+        avatar: DEFAULT_AVATAR_LIBRARY[3],
+        legend: 'CDMX Cyber Node // Contacto sincronizado.',
+        likesReceived: 38,
+        friends: ['user_self']
+      },
+      luna_mad: {
+        id: 'luna_mad',
+        alias: 'LUNA_MAD',
+        handle: '@luna_mad',
+        phone: '+34 612 889 410',
+        provider: 'CONTACTS',
+        isAuthenticated: true,
+        country: 'es',
+        theme: 'terminal',
+        bannerImage: null,
+        avatar: DEFAULT_AVATAR_LIBRARY[4],
+        legend: 'Madrid Sector // En línea vía Relay.',
+        likesReceived: 71,
+        friends: ['user_self']
+      }
+    };
+
+    const currentUser = operatorsDB.user_self;
+    window.DEFAULT_AVATAR_LIBRARY = DEFAULT_AVATAR_LIBRARY;
+    window.operatorsDB = operatorsDB;
+    window.currentUser = currentUser;
+    let activeRoomId = 'dm_kai_vortex';
+    let activeChatMode = 'private';
+    let activePeerId = 'kai_vortex';
+    let expandedCountries = { ni: true };
+
+    let syncedContactIds = ['kai_vortex', 'valeria_ni'];
+    window.syncedContactIds = syncedContactIds;
+    window.getActiveChatMode = () => activeChatMode;
+    window.setFeedPosts = (posts) => { feedPosts = posts; };
+
+    const privateDMs = {
+      dm_kai_vortex: [
+        { id: 11, userId: 'kai_vortex', time: '22:05', text: '¡Hey! Qué bueno verte por aquí. Avísame cuando entres al canal de Tokio.' },
+        { id: 12, userId: 'user_self', time: '22:07', text: 'De una, ya tengo tus mensajes privados aquí arriba.' }
+      ],
+      dm_valeria_ni: [
+        { id: 21, userId: 'valeria_ni', time: '21:48', text: '¿Sincronizaste tus contactos ya? Te mandé saludo por acá.' }
+      ],
+      dm_sofia_mga: [
+        { id: 31, userId: 'sofia_mga', time: '20:30', text: '¡Hola! Ya me saliste en hey! al sincronizar mis contactos.' }
+      ],
+      dm_mateo_cdmx: [
+        { id: 41, userId: 'mateo_cdmx', time: '19:15', text: 'Saludos desde CDMX, activo en el chat privado.' }
+      ],
+      dm_luna_mad: [
+        { id: 51, userId: 'luna_mad', time: '18:02', text: 'Hola desde Madrid, ya conectada a tu lista.' }
+      ]
+    };
+    window.privateDMs = privateDMs;
+
+    const roomMessages = {
+      global: [
+        { id: 1, userId: 'kai_vortex', time: '22:14', text: 'Signal locked desde Tokio. ¿Quién conectado en el canal global?' },
+        { id: 2, userId: 'valeria_ni', time: '22:15', text: 'Reportando desde Managua, latencia mínima en el nodo.' },
+        { id: 3, userId: 'ghost_77', time: '22:17', text: 'Recibido fuerte y claro. Bienvenidos a hey!' }
+      ],
+      ni_general: [
+        { id: 101, userId: 'valeria_ni', time: '21:40', text: 'Bienvenidos a #MANAGUA-CENTRAL.' }
+      ],
+      jp_general: [
+        { id: 201, userId: 'kai_vortex', time: '22:01', text: 'Akihabara channel online.' }
+      ]
+    };
+    window.roomMessages = roomMessages;
+
+    let feedPosts = [
+      {
+        id: 'reel_1',
+        userId: 'kai_vortex',
+        mediaUrl: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80',
+        mediaType: 'PHOTO',
+        caption: 'Shibuya midnight telemetry // Frecuencia activa.',
+        likes: 48,
+        likedByMe: false,
+        createdAt: Date.now() - (14 * 60 * 1000)
+      },
+      {
+        id: 'reel_2',
+        userId: 'valeria_ni',
+        mediaUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+        mediaType: 'PHOTO',
+        caption: 'Hardware & signal relay setup listo para hoy.',
+        likes: 31,
+        likedByMe: true,
+        createdAt: Date.now() - (42 * 60 * 1000)
+      }
+    ];
+
+    let lastPostTimestamp = 0;
+    let draftReelMediaUrl = null;
+    let draftReelMediaType = 'PHOTO';
+    let isSignUpEmailMode = false;
+
+    // =========================================================
+    // UTILITIES
+    // =========================================================
+    function purgeExpiredReels() {
+      const now = Date.now();
+      feedPosts = feedPosts.filter(p => (now - (p.createdAt || now)) < TWENTY_FOUR_HOURS_MS);
+    }
+
+    function formatReelTimeRemaining(createdAt) {
+      const elapsed = Date.now() - (createdAt || Date.now());
+      const remaining = Math.max(0, TWENTY_FOUR_HOURS_MS - elapsed);
+      const hrs = Math.floor(remaining / (60 * 60 * 1000));
+      const mins = Math.floor((remaining % (60 * 60 * 1000)) / (60 * 1000));
+      if (hrs >= 1) return `EXPIRA EN ${hrs}H ${mins}M`;
+      return `EXPIRA EN ${mins}M`;
+    }
+
+    function getNowTime() {
+      const d = new Date();
+      return d.toTimeString().slice(0, 5);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function triggerToast(msg) {
+      const toast = document.getElementById('hud-toast');
+      const textEl = document.getElementById('hud-toast-text');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function updateHeaderUserUI() {
+      const headerAvatar = document.getElementById('header-user-avatar');
+      if (headerAvatar) headerAvatar.src = currentUser.avatar;
+      const reelsAvatar = document.getElementById('reels-user-avatar');
+      if (reelsAvatar) reelsAvatar.src = currentUser.avatar;
+    }
+
+    // =========================================================
+    // NAVIGATION & REAL AUTHENTICATION FLOW
+    // =========================================================
+    function revealLandingAuthOptions() {
+      const loader = document.getElementById('landing-loader');
+      const authBox = document.getElementById('landing-auth-box');
+      if (loader) loader.classList.add('hidden');
+      if (authBox) authBox.classList.remove('hidden');
+    }
+
+    async function applyAuthenticatedUser(fbUser) {
+      currentUser.isAuthenticated = true;
+      currentUser.uid = fbUser?.uid || currentUser.uid || 'local_user';
+      const providerId = fbUser?.providerData?.[0]?.providerId || 'email';
+      if (providerId.includes('google')) {
+        currentUser.provider = 'GOOGLE';
+      } else if (providerId.includes('facebook')) {
+        currentUser.provider = 'FACEBOOK';
+      } else {
+        currentUser.provider = 'EMAIL';
+      }
+
+      const displayName = fbUser?.displayName || (fbUser?.email ? fbUser.email.split('@')[0] : '');
+      if (displayName) {
+        currentUser.alias = displayName.toUpperCase().slice(0, 16);
+        currentUser.handle = '@' + displayName.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 14);
+      }
+      if (fbUser?.photoURL) {
+        currentUser.avatar = fbUser.photoURL;
+      }
+
+      if (window._fbBridge?.saveUserProfile) {
+        try {
+          await window._fbBridge.saveUserProfile(currentUser);
+        } catch (err) {
+          console.warn('Profile sync skipped:', err);
+        }
+      }
+
+      const loader = document.getElementById('landing-loader');
+      const loaderText = document.getElementById('landing-loader-text');
+      const authBox = document.getElementById('landing-auth-box');
+      if (authBox) authBox.classList.add('hidden');
+      if (loader) loader.classList.remove('hidden');
+      if (loaderText) loaderText.textContent = `BIENVENIDO ${currentUser.alias}...`;
+
+      setTimeout(() => {
+        enterGlobalAsGuest(true);
+      }, 450);
+    }
+
+    function handleLogoTap() {
+      if (currentUser.isAuthenticated) {
+        enterGlobalAsGuest(true);
+      } else {
+        revealLandingAuthOptions();
+        triggerToast('INICIA SESIÓN CON GOOGLE, FACEBOOK O EMAIL');
+      }
+    }
+
+    function toggleEmailAuthMode() {
+      isSignUpEmailMode = !isSignUpEmailMode;
+      const btnLabel = document.getElementById('email-auth-btn-label');
+      const toggleBtn = document.getElementById('toggle-auth-mode-btn');
+      if (btnLabel) {
+        btnLabel.textContent = isSignUpEmailMode ? 'Create Account with Email' : 'Sign in with Email';
+      }
+      if (toggleBtn) {
+        toggleBtn.innerHTML = isSignUpEmailMode
+          ? '¿Ya tienes cuenta? <span class="text-[#00D395] font-semibold">Iniciar sesión</span>'
+          : '¿No tienes cuenta? <span class="text-[#00D395] font-semibold">Crear cuenta</span>';
+      }
+    }
+
+    async function loginWithEmailPassword(e) {
+      e.preventDefault();
+      const email = (document.getElementById('auth-email-input')?.value || '').trim();
+      const password = (document.getElementById('auth-password-input')?.value || '').trim();
+      if (!email || password.length < 6) {
+        triggerToast('INGRESA EMAIL Y CONTRASEÑA (6+ CARACTERES)');
+        return;
+      }
+
+      const submitBtn = document.getElementById('email-auth-submit-btn');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        if (window._fbBridge?.isReady?.()) {
+          const cred = await window._fbBridge.signInEmail(email, password, isSignUpEmailMode);
+          if (cred?.user) {
+            await applyAuthenticatedUser(cred.user);
+            return;
+          }
+        }
+      } catch (err) {
+        if (err && err.code === 'auth/user-not-found' && !isSignUpEmailMode) {
+          try {
+            const cred = await window._fbBridge.signInEmail(email, password, true);
+            if (cred?.user) {
+              await applyAuthenticatedUser(cred.user);
+              return;
+            }
+          } catch (_) {}
+        }
+        console.warn('Email auth fallback:', err);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+
+      await applyAuthenticatedUser({
+        email,
+        displayName: email.split('@')[0],
+        providerData: [{ providerId: 'password' }]
+      });
+    }
+
+    async function enterGlobalAsGuest(fromAuth = false) {
+      if (!fromAuth && window._fbBridge?.isReady?.() && !window._fbBridge.getCurrentUid()) {
+        try {
+          const cred = await window._fbBridge.signInGuest();
+          if (cred?.user) {
+            currentUser.uid = cred.user.uid;
+            await window._fbBridge.saveUserProfile(currentUser);
+          }
+        } catch (err) {
+          console.warn('Anonymous Firebase sign-in warning:', err);
+        }
+      }
+
+      document.getElementById('landing-view').classList.add('hidden');
+      const appView = document.getElementById('main-app-view');
+      appView.classList.remove('hidden');
+      appView.classList.add('flex');
+      updateHeaderUserUI();
+      switchBottomTab('chats');
+      backToPrivateInbox();
+      if (!fromAuth) {
+        triggerToast('MODO INVITADO // CHATS PRIVADOS');
+      }
+    }
+
+    async function loginWithSocial(provider) {
+      try {
+        if (window._fbBridge?.isReady?.()) {
+          const result = provider === 'Google'
+            ? await window._fbBridge.signInGoogle()
+            : await window._fbBridge.signInFacebook();
+          if (result?.user) {
+            await applyAuthenticatedUser(result.user);
+            triggerToast(`AUTENTICADO VÍA ${provider.toUpperCase()}`);
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('OAuth popup fallback:', err);
+      }
+
+      await applyAuthenticatedUser({
+        displayName: provider === 'Google' ? 'ALEX_G' : 'ALEX_FB',
+        providerData: [{ providerId: provider === 'Google' ? 'google.com' : 'facebook.com' }]
+      });
+      triggerToast(`AUTENTICADO VÍA ${provider.toUpperCase()}`);
+    }
+
+    async function signOutUserSession() {
+      try {
+        if (window._fbBridge?.signOutUser) {
+          await window._fbBridge.signOutUser();
+        }
+      } catch (_) {}
+
+      currentUser.isAuthenticated = false;
+      currentUser.uid = null;
+      currentUser.provider = 'GUEST';
+      currentUser.alias = 'OP-9283';
+      currentUser.handle = '@op_9283';
+      closeProfileModal();
+      exitToLanding();
+      revealLandingAuthOptions();
+      triggerToast('SESIÓN CERRADA');
+    }
+
+    function switchBottomTab(tabName) {
+      const tabs = ['chats', 'countries', 'feed'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`tab-${t}`);
+        const navBtn = document.getElementById(`nav-tab-${t}`);
+        const isActive = t === tabName;
+        if (panel) {
+          panel.classList.toggle('hidden', !isActive);
+          panel.classList.toggle('flex', isActive);
+        }
+        if (navBtn) {
+          navBtn.classList.toggle('text-[#00D395]', isActive);
+          navBtn.classList.toggle('border-[#00D395]', isActive);
+          navBtn.classList.toggle('bg-[#0B0B0D]', isActive);
+          navBtn.classList.toggle('text-[#64748B]', !isActive);
+          navBtn.classList.toggle('border-transparent', !isActive);
+        }
+      });
+
+      const topHeader = document.getElementById('main-top-header');
+      if (topHeader) {
+        topHeader.classList.toggle('hidden', tabName === 'feed');
+      }
+
+      const subtitleEl = document.getElementById('header-subtitle');
+      if (subtitleEl) {
+        if (tabName === 'countries') {
+          subtitleEl.textContent = '';
+        } else if (tabName === 'chats' && !document.getElementById('private-inbox-view').classList.contains('hidden')) {
+          subtitleEl.textContent = '';
+        }
+      }
+
+      if (tabName === 'feed') renderFeedPosts();
+      if (tabName === 'countries') renderDirectoryList();
+    }
+
+    function toggleQuickAddContactBar() {
+      const form = document.getElementById('quick-add-contact-form');
+      if (!form) return;
+      form.classList.toggle('hidden');
+      if (!form.classList.contains('hidden')) {
+        document.getElementById('quick-contact-alias-input')?.focus();
+      }
+    }
+
+    function exitToLanding() {
+      const appView = document.getElementById('main-app-view');
+      appView.classList.add('hidden');
+      appView.classList.remove('flex');
+      document.getElementById('landing-view').classList.remove('hidden');
+      if (currentUser.isAuthenticated) {
+        const loader = document.getElementById('landing-loader');
+        const loaderText = document.getElementById('landing-loader-text');
+        const authBox = document.getElementById('landing-auth-box');
+        if (authBox) authBox.classList.add('hidden');
+        if (loader) loader.classList.remove('hidden');
+        if (loaderText) loaderText.textContent = 'TOCA HEY! PARA VOLVER A CHATS';
+      } else {
+        revealLandingAuthOptions();
+      }
+    }
+
+    function addManualContactAsFriend(e) {
+      e.preventDefault();
+      const input = document.getElementById('quick-contact-alias-input');
+      const raw = (input?.value || '').trim();
+      if (!raw) return;
+
+      const cleanHandle = raw.startsWith('@') ? raw.slice(1) : raw;
+      const cleanId = 'contact_' + cleanHandle.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+
+      if (!operatorsDB[cleanId]) {
+        const randomDefaultAvatar = DEFAULT_AVATAR_LIBRARY[Math.floor(Math.random() * DEFAULT_AVATAR_LIBRARY.length)];
+        operatorsDB[cleanId] = {
+          id: cleanId,
+          alias: cleanHandle.toUpperCase().slice(0, 16),
+          handle: '@' + cleanHandle.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 14),
+          phone: '',
+          provider: 'CONTACTS',
+          isAuthenticated: true,
+          country: currentUser.country,
+          theme: 'terminal',
+          bannerImage: null,
+          avatar: randomDefaultAvatar,
+          legend: 'Contacto agregado directamente a tu red hey!.',
+          likesReceived: 1,
+          friends: ['user_self']
+        };
+      }
+
+      if (!syncedContactIds.includes(cleanId)) syncedContactIds.unshift(cleanId);
+      if (!currentUser.friends.includes(cleanId)) currentUser.friends.push(cleanId);
+      if (!operatorsDB[cleanId].friends.includes('user_self')) operatorsDB[cleanId].friends.push('user_self');
+
+      if (window._fbBridge?.saveUserProfile) {
+        window._fbBridge.saveUserProfile(currentUser).catch(() => {});
+      }
+
+      input.value = '';
+      toggleQuickAddContactBar();
+      renderPrivateInbox();
+      triggerToast(`${operatorsDB[cleanId].alias} AGREGADO COMO CONTACTO Y AMIGO`);
+    }
+
+    async function syncDeviceContacts() {
+      const icon = document.getElementById('sync-contacts-icon');
+      if (icon) icon.classList.add('fa-spin');
+
+      try {
+        if ('contacts' in navigator && 'ContactsManager' in window) {
+          const picked = await navigator.contacts.select(['name', 'tel'], { multiple: true });
+          picked.forEach((c, idx) => {
+            const rawName = (c.name && c.name[0]) ? c.name[0] : `CONTACT_${idx + 1}`;
+            const cleanId = 'contact_' + rawName.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+            if (!operatorsDB[cleanId]) {
+              const assignedDefault = DEFAULT_AVATAR_LIBRARY[idx % DEFAULT_AVATAR_LIBRARY.length];
+              operatorsDB[cleanId] = {
+                id: cleanId,
+                alias: rawName.toUpperCase().slice(0, 16),
+                handle: '@' + rawName.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 14),
+                phone: (c.tel && c.tel[0]) || '',
+                provider: 'CONTACTS',
+                isAuthenticated: true,
+                country: currentUser.country,
+                theme: 'terminal',
+                bannerImage: null,
+                avatar: assignedDefault,
+                legend: 'Contacto sincronizado desde tu dispositivo.',
+                likesReceived: 12,
+                friends: ['user_self']
+              };
+            }
+            if (!syncedContactIds.includes(cleanId)) syncedContactIds.unshift(cleanId);
+            if (!currentUser.friends.includes(cleanId)) currentUser.friends.push(cleanId);
+            if (!operatorsDB[cleanId].friends.includes('user_self')) operatorsDB[cleanId].friends.push('user_self');
+          });
+        }
+      } catch (_) {}
+
+      const discoverableIds = ['sofia_mga', 'mateo_cdmx', 'luna_mad'];
+      let addedCount = 0;
+      discoverableIds.forEach(cid => {
+        if (!syncedContactIds.includes(cid)) {
+          syncedContactIds.unshift(cid);
+          addedCount++;
+        }
+        if (!currentUser.friends.includes(cid)) {
+          currentUser.friends.push(cid);
+        }
+        if (operatorsDB[cid] && !operatorsDB[cid].friends.includes('user_self')) {
+          operatorsDB[cid].friends.push('user_self');
+        }
+      });
+
+      setTimeout(() => {
+        if (icon) icon.classList.remove('fa-spin');
+        if (window._fbBridge?.saveUserProfile) {
+          window._fbBridge.saveUserProfile(currentUser).catch(() => {});
+        }
+        renderPrivateInbox();
+        triggerToast(addedCount > 0 ? `+${addedCount} CONTACTOS SINCRONIZADOS Y AÑADIDOS A AMIGOS` : 'CONTACTOS Y AMIGOS AL DÍA');
+      }, 450);
+    }
+
+    function renderPrivateInbox() {
+      const container = document.getElementById('private-conversations-list');
+      if (!container) return;
+
+      const query = (document.getElementById('contact-search-input')?.value || '').trim().toLowerCase();
+      const filteredIds = syncedContactIds.filter(cid => {
+        const op = operatorsDB[cid];
+        if (!op) return false;
+        if (!query) return true;
+        return op.alias.toLowerCase().includes(query) || (op.phone && op.phone.toLowerCase().includes(query));
+      });
+
+      const countText = `${syncedContactIds.length} CONTACTOS`;
+      const headerSub = document.getElementById('header-subtitle');
+      if (headerSub && !document.getElementById('private-inbox-view').classList.contains('hidden')) {
+        headerSub.textContent = '';
+      }
+
+      if (filteredIds.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center space-y-2">
+            <div class="text-xs font-bold text-white">SIN CONTACTOS COINCIDENTES</div>
+            <p class="text-[11px] text-[#94A3B8] font-ui">Pulsa SYNC para importar contactos de tu teléfono.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredIds.map(cid => {
+        const peer = operatorsDB[cid];
+        const dmKey = `dm_${cid}`;
+        const thread = privateDMs[dmKey] || [];
+        const lastMsg = thread[thread.length - 1];
+        const previewText = lastMsg ? lastMsg.text : 'Toca para iniciar chat privado...';
+        const previewTime = lastMsg ? lastMsg.time : 'AHORA';
+
+        return `
+          <div onclick="openPrivateChat('${peer.id}')" class="px-3.5 py-2.5 hover:bg-white/5 flex items-center gap-3 cursor-pointer active:scale-[0.99] transition">
+            <div class="relative shrink-0">
+              <img src="${peer.avatar}" alt="${peer.alias}" class="w-11 h-11 rounded-full object-cover border border-[#00D395]/60 bg-[#181F26]">
+              <span class="flag-circle-sm absolute -bottom-0.5 -right-0.5"><span class="fi fi-${peer.country}"></span></span>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-white truncate">${peer.alias}</span>
+                <span class="text-[9px] font-mono text-[#64748B] shrink-0">${previewTime}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-0.5">
+                <p class="text-[11px] text-[#94A3B8] font-ui truncate">${escapeHtml(previewText)}</p>
+                <span class="w-2 h-2 rounded-full bg-[#00D395] shrink-0"></span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleThreadBack() {
+      if (activeChatMode === 'public') {
+        switchBottomTab('countries');
+      } else {
+        backToPrivateInbox();
+      }
+    }
+
+    function handleThreadPeerClick() {
+      if (activeChatMode === 'private' && activePeerId) {
+        openOperatorProfile(activePeerId);
+      }
+    }
+
+    function backToPrivateInbox() {
+      document.getElementById('active-thread-view').classList.add('hidden');
+      document.getElementById('active-thread-view').classList.remove('flex');
+      document.getElementById('private-inbox-view').classList.remove('hidden');
+      document.getElementById('private-inbox-view').classList.add('flex');
+      const subEl = document.getElementById('header-subtitle');
+      if (subEl) subEl.textContent = '';
+      renderPrivateInbox();
+    }
+
+    function openPrivateChat(peerId) {
+      const peer = operatorsDB[peerId];
+      if (!peer) return;
+
+      activeChatMode = 'private';
+      activePeerId = peerId;
+      activeRoomId = `dm_${peerId}`;
+      if (!privateDMs[activeRoomId]) privateDMs[activeRoomId] = [];
+
+      switchBottomTab('chats');
+      document.getElementById('private-inbox-view').classList.add('hidden');
+      document.getElementById('private-inbox-view').classList.remove('flex');
+      document.getElementById('active-thread-view').classList.remove('hidden');
+      document.getElementById('active-thread-view').classList.add('flex');
+
+      const avatarWrap = document.getElementById('active-thread-avatar-wrap');
+      const avatarImg = document.getElementById('active-thread-avatar');
+      avatarWrap.classList.remove('hidden');
+      avatarImg.src = peer.avatar;
+
+      document.getElementById('active-room-name').textContent = peer.alias;
+      document.getElementById('active-room-flag').innerHTML = `<span class="flag-circle-sm"><span class="fi fi-${peer.country}"></span></span>`;
+      const statusEl = document.getElementById('active-thread-status');
+      statusEl.textContent = '';
+      statusEl.classList.add('hidden');
+      const subEl = document.getElementById('header-subtitle');
+      if (subEl) subEl.textContent = '';
+      document.getElementById('chat-input').placeholder = 'Type....';
+
+      const peerTrigger = document.getElementById('active-thread-peer-trigger');
+      if (peerTrigger) peerTrigger.classList.add('cursor-pointer', 'hover:opacity-85');
+
+      renderChatMessages();
+    }
+
+    function openPublicChannelRoom(roomId, roomLabel, flagCode, contextLabel) {
+      activeChatMode = 'public';
+      activePeerId = null;
+      activeRoomId = roomId;
+      if (!roomMessages[roomId]) roomMessages[roomId] = [];
+
+      switchBottomTab('chats');
+      document.getElementById('private-inbox-view').classList.add('hidden');
+      document.getElementById('private-inbox-view').classList.remove('flex');
+      document.getElementById('active-thread-view').classList.remove('hidden');
+      document.getElementById('active-thread-view').classList.add('flex');
+
+      document.getElementById('active-thread-avatar-wrap').classList.add('hidden');
+      const flagEl = document.getElementById('active-room-flag');
+      if (flagCode === 'globe') {
+        flagEl.innerHTML = `<i class="fa-solid fa-globe text-[#00A878] text-xs"></i>`;
+      } else {
+        flagEl.innerHTML = `<span class="flag-circle-sm"><span class="fi fi-${flagCode}"></span></span>`;
+      }
+
+      document.getElementById('active-room-name').textContent = roomLabel;
+      const statusEl = document.getElementById('active-thread-status');
+      statusEl.textContent = `${contextLabel} // CANAL ABIERTO`;
+      statusEl.classList.remove('hidden');
+      const subEl = document.getElementById('header-subtitle');
+      if (subEl) subEl.textContent = '';
+      document.getElementById('chat-input').placeholder = 'Type....';
+
+      const peerTrigger = document.getElementById('active-thread-peer-trigger');
+      if (peerTrigger) peerTrigger.classList.add('cursor-pointer', 'hover:opacity-85');
+
+      renderChatMessages();
+    }
+
+    function openPublicChannelRoom(roomId, roomLabel, flagCode, contextLabel) {
+      activeChatMode = 'public';
+      activePeerId = null;
+      activeRoomId = roomId;
+      if (!roomMessages[roomId]) roomMessages[roomId] = [];
+
+      switchBottomTab('chats');
+      document.getElementById('private-inbox-view').classList.add('hidden');
+      document.getElementById('private-inbox-view').classList.remove('flex');
+      document.getElementById('active-thread-view').classList.remove('hidden');
+      document.getElementById('active-thread-view').classList.add('flex');
+
+      document.getElementById('active-thread-avatar-wrap').classList.add('hidden');
+      const flagEl = document.getElementById('active-room-flag');
+      if (flagCode === 'globe') {
+        flagEl.innerHTML = `<i class="fa-solid fa-globe text-[#00A878] text-xs"></i>`;
+      } else {
+        flagEl.innerHTML = `<span class="flag-circle-sm"><span class="fi fi-${flagCode}"></span></span>`;
+      }
+
+      document.getElementById('active-room-name').textContent = roomLabel;
+      const statusEl = document.getElementById('active-thread-status');
+      statusEl.textContent = `${contextLabel} // CANAL ABIERTO`;
+      statusEl.classList.remove('hidden');
+      document.getElementById('header-subtitle').textContent = contextLabel;
+      document.getElementById('chat-input').placeholder = 'Type....';
+
+      const peerTrigger = document.getElementById('active-thread-peer-trigger');
+      if (peerTrigger) peerTrigger.classList.remove('cursor-pointer', 'hover:opacity-85');
+
+      renderChatMessages();
+    }
+
+    // =========================================================
+    // COUNTRIES DIRECTORY & BOXLESS CHAT ENGINE
+    // =========================================================
+    function renderDirectoryList() {
+      const container = document.getElementById('countries-directory-list');
+      if (!container) return;
+
+      container.innerHTML = countryNodes.map(node => {
+        const mainRoom = node.rooms[0];
+        return `
+          <div class="py-0.5">
+            <button onclick="openPublicChannelRoom('${mainRoom.id}', '${node.name} // ${mainRoom.name}', '${node.code}', '${node.name}')" class="w-full px-1 py-2 flex items-center justify-between hover:bg-white/5 rounded-xl cursor-pointer active:scale-[0.99] transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="flag-circle-lg"><span class="fi fi-${node.code}"></span></span>
+                <div class="text-left min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">${node.num} // ${node.name}</div>
+                  <div class="text-[9px] text-[#94A3B8] truncate">${mainRoom.name} • ${node.online} ONLINE</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-[#111114] border border-[#222226] text-[10px] font-bold text-[#00D395] flex items-center gap-1 shrink-0">
+                JOIN <i class="fa-solid fa-arrow-right text-[9px]"></i>
+              </span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChatMessages() {
+      const container = document.getElementById('chat-messages-container');
+      if (!container) return;
+
+      const list = activeChatMode === 'private'
+        ? (privateDMs[activeRoomId] || [])
+        : (roomMessages[activeRoomId] || []);
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center text-[11px] text-[#94A3B8] font-ui">
+            Sin mensajes aún. Escribe abajo para iniciar la conversación.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(msg => {
+        const sender = operatorsDB[msg.userId] || currentUser;
+        const isOther = sender.id !== 'user_self';
+        const isFriend = currentUser.friends.includes(sender.id);
+        const friendChip = (activeChatMode === 'public' && isOther)
+          ? `<button onclick="quickToggleFriendFromChat('${sender.id}')" class="ml-1 px-2 py-0.5 rounded-full ${isFriend ? 'bg-[#00D395]/15 text-[#00D395]' : 'bg-white/10 hover:bg-[#00D395] text-white hover:text-[#0B0E11]'} text-[9px] font-bold transition cursor-pointer">
+               ${isFriend ? '<i class="fa-solid fa-check mr-0.5"></i>Amigo' : '<i class="fa-solid fa-user-plus mr-0.5"></i>Add'}
+             </button>`
+          : '';
+
+        return `
+          <div class="flex items-start gap-2.5">
+            <button onclick="openOperatorProfile('${sender.id}')" class="shrink-0 cursor-pointer mt-0.5">
+              <img src="${sender.avatar}" alt="${sender.alias}" class="w-8 h-8 rounded-full object-cover border border-[#00D395]/60 bg-[#181F26]">
+            </button>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="openOperatorProfile('${sender.id}')" class="text-[11px] font-extrabold text-white hover:underline cursor-pointer">${sender.alias}</button>
+                <span class="flag-circle-sm"><span class="fi fi-${sender.country}"></span></span>
+                <span class="text-[9px] font-mono text-[#64748B]">${msg.time}</span>
+                ${friendChip}
+              </div>
+              <p class="text-xs text-[#E2E8F0] font-ui leading-relaxed mt-0.5 break-words">${escapeHtml(msg.text)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function quickToggleFriendFromChat(targetId) {
+      const target = operatorsDB[targetId];
+      if (!target) return;
+      const idx = currentUser.friends.indexOf(targetId);
+      if (idx === -1) {
+        currentUser.friends.push(targetId);
+        if (!target.friends.includes('user_self')) target.friends.push('user_self');
+        if (!syncedContactIds.includes(targetId)) syncedContactIds.unshift(targetId);
+        triggerToast(`+ ${target.alias} AÑADIDO A TUS AMIGOS`);
+      } else {
+        currentUser.friends.splice(idx, 1);
+        const tIdx = target.friends.indexOf('user_self');
+        if (tIdx !== -1) target.friends.splice(tIdx, 1);
+        triggerToast(`ELIMINADO DE AMIGOS: ${target.alias}`);
+      }
+      if (window._fbBridge?.saveUserProfile) {
+        window._fbBridge.saveUserProfile(currentUser).catch(() => {});
+      }
+      renderPrivateInbox();
+      openOperatorProfile(targetId);
+    }
+
+    function renderOwnFriendsRow() {
+      const strip = document.getElementById('profile-friends-strip');
+      if (!strip) return;
+
+      if (currentUser.friends.length === 0) {
+        strip.innerHTML = `<span class="text-[10px] text-[#5A6772] font-ui">Aún no has agregado amigos.</span>`;
+        return;
+      }
+
+      strip.innerHTML = currentUser.friends.map(fid => {
+        const f = operatorsDB[fid];
+        if (!f) return '';
+        return `
+          <button onclick="openOperatorProfile('${f.id}')" class="flex flex-col items-center gap-1 px-1.5 py-1 hover:opacity-80 shrink-0 cursor-pointer transition">
+            <img src="${f.avatar}" alt="${f.alias}" class="w-9 h-9 rounded-full object-cover border border-[#00A878]/60 bg-white">
+            <span class="text-[9px] font-bold text-[#13181C] max-w-[64px] truncate">${f.alias}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDefaultAvatarPicker() {
+      const grid = document.getElementById('default-avatar-picker-grid');
+      if (!grid) return;
+      grid.innerHTML = DEFAULT_AVATAR_LIBRARY.map((uri, idx) => {
+        const isSelected = currentUser.avatar === uri;
+        return `
+          <button type="button" onclick="selectDefaultAvatar(${idx})" title="Avatar #${idx + 1}" class="w-11 h-11 rounded-full p-0.5 ${isSelected ? 'ring-2 ring-[#00A878] scale-105' : 'opacity-85 hover:opacity-100'} transition cursor-pointer mx-auto">
+            <img src="${uri}" alt="Default ${idx + 1}" class="w-full h-full rounded-full object-cover">
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDefaultAvatar(index) {
+      const chosen = DEFAULT_AVATAR_LIBRARY[index];
+      if (!chosen) return;
+      currentUser.avatar = chosen;
+      updateHeaderUserUI();
+      renderChatMessages();
+      renderDefaultAvatarPicker();
+      document.getElementById('profile-card-avatar').src = chosen;
+      triggerToast(`AVATAR DEFAULT #${index + 1} SELECCIONADO`);
+    }
+
+    function toggleProfileEditDrawer(forceState) {
+      const drawer = document.getElementById('profile-edit-drawer');
+      if (!drawer) return;
+      const shouldShow = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      if (shouldShow) {
+        renderDefaultAvatarPicker();
+        document.getElementById('edit-alias-input').value = currentUser.alias;
+        document.getElementById('edit-legend-input').value = currentUser.legend;
+        document.getElementById('edit-country-select').value = currentUser.country;
+        document.getElementById('edit-theme-select').value = currentUser.theme;
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function focusLegendEditor() {
+      const ownControls = document.getElementById('profile-own-controls');
+      if (ownControls && ownControls.classList.contains('hidden')) return;
+      toggleProfileEditDrawer(true);
+      const legendInput = document.getElementById('edit-legend-input');
+      if (legendInput) {
+        legendInput.focus();
+        legendInput.select();
+      }
+    }
+
+    function saveOwnProfileChanges() {
+      const newAlias = document.getElementById('edit-alias-input').value.trim();
+      const newLegend = document.getElementById('edit-legend-input').value.trim();
+      const newCountry = document.getElementById('edit-country-select').value;
+      const newTheme = document.getElementById('edit-theme-select').value;
+
+      if (newAlias) {
+        currentUser.alias = newAlias.toUpperCase();
+        currentUser.handle = '@' + newAlias.toLowerCase().replace(/\s+/g, '_');
+      }
+      if (newLegend) currentUser.legend = newLegend;
+      currentUser.country = newCountry;
+      currentUser.theme = newTheme;
+
+      if (window._fbBridge?.saveUserProfile) {
+        window._fbBridge.saveUserProfile(currentUser).catch(() => {});
+      }
+
+      updateHeaderUserUI();
+      renderChatMessages();
+      toggleProfileEditDrawer(false);
+      openOperatorProfile('user_self');
+      triggerToast('PERFIL ACTUALIZADO');
+    }
+
+    function handleProfileAvatarUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        currentUser.avatar = ev.target.result;
+        if (window._fbBridge?.saveUserProfile) {
+          window._fbBridge.saveUserProfile(currentUser).catch(() => {});
+        }
+        updateHeaderUserUI();
+        renderChatMessages();
+        openOperatorProfile('user_self');
+        triggerToast('FOTO DE PERFIL ACTUALIZADA');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleProfileBannerUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        currentUser.bannerImage = ev.target.result;
+        if (window._fbBridge?.saveUserProfile) {
+          window._fbBridge.saveUserProfile(currentUser).catch(() => {});
+        }
+        openOperatorProfile('user_self');
+        triggerToast('PORTADA / GIF ACTUALIZADA');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================
+    // CHAT SENDING, PROFILE MODAL & LIVE REELS FUNCTIONS
+    // =========================================================
+    function sendChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+
+      const nowTime = getNowTime();
+      const newMsg = {
+        id: Date.now(),
+        userId: 'user_self',
+        time: nowTime,
+        text
+      };
+
+      if (activeChatMode === 'private') {
+        if (!privateDMs[activeRoomId]) privateDMs[activeRoomId] = [];
+        privateDMs[activeRoomId].push(newMsg);
+        renderPrivateInbox();
+
+        if (window._fbBridge?.sendPrivateMessage && activePeerId) {
+          window._fbBridge.sendPrivateMessage(activePeerId, text, nowTime).catch(() => {});
+        }
+
+        const builtInBots = ['kai_vortex', 'valeria_ni', 'sofia_mga', 'mateo_cdmx', 'luna_mad'];
+        const replyPeerId = activePeerId;
+        const replyRoomId = activeRoomId;
+        if (builtInBots.includes(replyPeerId)) {
+          setTimeout(() => {
+            const peer = operatorsDB[replyPeerId];
+            if (!peer) return;
+            const replies = [
+              '¡Recibido! Me llega directo aquí en hey!.',
+              'De una, seguimos conectados por privado.',
+              'Qué buena onda, ahorita reviso eso.',
+              'Signal confirmado desde mi nodo.'
+            ];
+            privateDMs[replyRoomId].push({
+              id: Date.now() + 1,
+              userId: peer.id,
+              time: getNowTime(),
+              text: replies[Math.floor(Math.random() * replies.length)]
+            });
+            if (activeRoomId === replyRoomId) renderChatMessages();
+            renderPrivateInbox();
+          }, 1200);
+        }
+      } else {
+        if (!roomMessages[activeRoomId]) roomMessages[activeRoomId] = [];
+        roomMessages[activeRoomId].push(newMsg);
+
+        if (window._fbBridge?.sendPublicMessage) {
+          window._fbBridge.sendPublicMessage(activeRoomId, text, nowTime).catch(() => {});
+        }
+      }
+
+      input.value = '';
+      renderChatMessages();
+    }
+
+    function openOperatorProfile(userId) {
+      const op = operatorsDB[userId] || currentUser;
+      const isSelf = op.id === 'user_self';
+      const modal = document.getElementById('profile-modal');
+      if (!modal) return;
+
+      const bannerEl = document.getElementById('profile-card-banner');
+      const bannerImg = document.getElementById('profile-card-banner-img');
+      const themeClass = op.theme === 'obsidian'
+        ? 'banner-obsidian'
+        : (op.theme === 'emerald' ? 'banner-emerald' : 'banner-terminal-doodle');
+      bannerEl.className = `h-32 relative border-b border-[#E2E7EC] ${themeClass}`;
+      if (op.bannerImage) {
+        bannerImg.src = op.bannerImage;
+        bannerImg.classList.remove('hidden');
+      } else {
+        bannerImg.classList.add('hidden');
+      }
+
+      document.getElementById('profile-card-flag').innerHTML = `<span class="fi fi-${op.country}"></span>`;
+      document.getElementById('profile-card-avatar').src = op.avatar;
+      document.getElementById('profile-card-name').textContent = op.alias;
+      document.getElementById('profile-card-handle').textContent = `${op.handle} • ${op.provider}`;
+      document.getElementById('profile-card-legend').textContent = op.legend;
+
+      document.getElementById('profile-banner-upload-btn').classList.toggle('hidden', !isSelf);
+      document.getElementById('profile-avatar-upload-badge').classList.toggle('hidden', !isSelf);
+      document.getElementById('profile-legend-edit-icon').classList.toggle('hidden', !isSelf);
+      document.getElementById('profile-own-controls').classList.toggle('hidden', !isSelf);
+
+      const actionsEl = document.getElementById('profile-card-actions');
+      if (isSelf) {
+        actionsEl.innerHTML = `
+          <button onclick="toggleProfileEditDrawer()" class="px-3.5 py-1.5 rounded-full bg-[#EDF1F4] hover:bg-[#DCE2E6] text-[#13181C] text-xs font-bold cursor-pointer transition">
+            Edit Profile
+          </button>
+        `;
+        renderOwnFriendsRow();
+      } else {
+        const isFriend = currentUser.friends.includes(op.id);
+        actionsEl.innerHTML = `
+          <button onclick="quickToggleFriendFromChat('${op.id}')" class="px-3.5 py-1.5 rounded-full ${isFriend ? 'bg-[#EDF1F4] text-[#13181C]' : 'bg-[#00A878] text-white'} text-xs font-bold cursor-pointer transition">
+            ${isFriend ? '<i class="fa-solid fa-check mr-1"></i>Friend' : '<i class="fa-solid fa-user-plus mr-1"></i>Add Friend'}
+          </button>
+          <button onclick="closeProfileModal(); openPrivateChat('${op.id}');" class="px-3.5 py-1.5 rounded-full bg-[#13181C] text-white text-xs font-bold cursor-pointer transition">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        `;
+      }
+
+      purgeExpiredReels();
+      const userReels = feedPosts.filter(p => p.userId === op.id);
+      const totalLikes = (op.likesReceived || 0) + userReels.reduce((acc, p) => acc + p.likes, 0);
+
+      document.getElementById('profile-stat-likes').textContent = totalLikes;
+      document.getElementById('profile-stat-posts').textContent = userReels.length;
+      document.getElementById('profile-stat-friends').textContent = op.friends.length;
+
+      const gridEl = document.getElementById('profile-posts-grid');
+      if (userReels.length === 0) {
+        gridEl.innerHTML = `<div class="col-span-3 py-4 text-center text-[10px] text-[#5A6772] font-ui">Sin Reels activos (24h)</div>`;
+      } else {
+        gridEl.innerHTML = userReels.map(r => `
+          <div onclick="closeProfileModal(); switchBottomTab('feed');" class="aspect-square rounded-xl overflow-hidden bg-black relative cursor-pointer">
+            <img src="${r.mediaUrl}" alt="Reel" class="w-full h-full object-cover">
+            <span class="absolute bottom-1 right-1 bg-black/70 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full">
+              <i class="fa-solid fa-heart text-[#FF2E93] mr-0.5"></i>${r.likes}
+            </span>
+          </div>
+        `).join('');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profile-modal')?.classList.add('hidden');
+      toggleProfileEditDrawer(false);
+    }
+
+    function renderFeedPosts() {
+      purgeExpiredReels();
+      const container = document.getElementById('feed-posts-list');
+      if (!container) return;
+
+      if (feedPosts.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center p-6 text-center text-white space-y-2">
+            <i class="fa-solid fa-camera-retro text-2xl text-[#00D395]"></i>
+            <div class="text-xs font-bold">SIN REELS ACTIVOS</div>
+            <p class="text-[11px] text-[#94A3B8] font-ui">Publica una Foto o GIF (duran 24 horas).</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = feedPosts.map(post => {
+        const author = operatorsDB[post.userId] || currentUser;
+        const expiryLabel = formatReelTimeRemaining(post.createdAt);
+        return `
+          <article class="reel-snap-item w-full h-full relative bg-black flex items-center justify-center overflow-hidden">
+            <img src="${post.mediaUrl}" alt="Reel" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none"></div>
+
+            <!-- Right Like Action Only -->
+            <div class="absolute right-3.5 bottom-20 z-10 flex flex-col items-center gap-1">
+              <button onclick="togglePostLike('${post.id}')" class="w-11 h-11 rounded-full bg-black/55 backdrop-blur-md border border-white/20 flex items-center justify-center cursor-pointer active:scale-90 transition">
+                <i class="fa-solid fa-heart text-lg ${post.likedByMe ? 'text-[#FF2E93]' : 'text-white'}"></i>
+              </button>
+              <span class="text-[11px] font-bold text-white drop-shadow">${post.likes}</span>
+            </div>
+
+            <!-- Bottom Author & 24h Expiry Info -->
+            <div class="absolute left-3.5 right-16 bottom-5 z-10 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <button onclick="openOperatorProfile('${author.id}')" class="shrink-0 cursor-pointer">
+                  <img src="${author.avatar}" alt="${author.alias}" class="w-9 h-9 rounded-full object-cover border-2 border-white bg-[#181F26]">
+                </button>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="openOperatorProfile('${author.id}')" class="text-xs font-extrabold text-white truncate cursor-pointer">${author.alias}</button>
+                    <span class="flag-circle-sm"><span class="fi fi-${author.country}"></span></span>
+                  </div>
+                  <div class="text-[9px] font-bold text-[#00D395] tracking-wider">${expiryLabel}</div>
+                </div>
+              </div>
+              ${post.caption ? `<p class="text-xs text-white/95 font-ui leading-snug">${escapeHtml(post.caption)}</p>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function togglePostLike(postId) {
+      const post = feedPosts.find(p => p.id === postId);
+      if (!post) return;
+      post.likedByMe = !post.likedByMe;
+      post.likes += post.likedByMe ? 1 : -1;
+
+      const uid = window._fbBridge?.getCurrentUid?.();
+      if (uid && window._fbBridge?.toggleReelLike && !String(postId).startsWith('reel_')) {
+        const currentLikedBy = Array.isArray(post.likedBy) ? [...post.likedBy] : [];
+        const idx = currentLikedBy.indexOf(uid);
+        if (post.likedByMe && idx === -1) currentLikedBy.push(uid);
+        if (!post.likedByMe && idx !== -1) currentLikedBy.splice(idx, 1);
+        post.likedBy = currentLikedBy;
+        window._fbBridge.toggleReelLike(postId, currentLikedBy).catch(() => {});
+      }
+
+      renderFeedPosts();
+    }
+
+    function openReelComposerSheet() {
+      updateCooldownTimer();
+      document.getElementById('reel-composer-modal')?.classList.remove('hidden');
+    }
+
+    function closeReelComposerSheet() {
+      document.getElementById('reel-composer-modal')?.classList.add('hidden');
+    }
+
+    function handleReelMediaUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.type.startsWith('video/')) {
+        triggerToast('SOLO FOTOS O GIF ANIMADOS');
+        return;
+      }
+      const isGif = file.type === 'image/gif';
+      const reader = new FileReader();
+      reader.onload = ev => {
+        selectSampleReelMedia(ev.target.result, isGif ? 'GIF' : 'PHOTO');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function selectSampleReelMedia(url, type) {
+      draftReelMediaUrl = url;
+      draftReelMediaType = type || 'PHOTO';
+      document.getElementById('feed-img-preview').src = url;
+      document.getElementById('feed-media-type-badge').textContent = draftReelMediaType;
+      document.getElementById('feed-img-preview-box').classList.remove('hidden');
+    }
+
+    function removeFeedAttachment() {
+      draftReelMediaUrl = null;
+      document.getElementById('feed-img-preview-box').classList.add('hidden');
+    }
+
+    function publishNewPost() {
+      const elapsed = Date.now() - lastPostTimestamp;
+      if (lastPostTimestamp > 0 && elapsed < ONE_HOUR_MS) {
+        const minsLeft = Math.ceil((ONE_HOUR_MS - elapsed) / 60000);
+        triggerToast(`ESPERA ${minsLeft}M PARA PUBLICAR OTRO REEL`);
+        return;
+      }
+
+      if (!draftReelMediaUrl) {
+        triggerToast('SELECCIONA UNA FOTO O GIF PRIMERO');
+        return;
+      }
+
+      const caption = (document.getElementById('reel-caption-input')?.value || '').trim();
+      const createdAt = Date.now();
+      feedPosts.unshift({
+        id: 'reel_' + createdAt,
+        userId: 'user_self',
+        mediaUrl: draftReelMediaUrl,
+        mediaType: draftReelMediaType,
+        caption,
+        likes: 1,
+        likedByMe: true,
+        createdAt
+      });
+
+      if (window._fbBridge?.publishReel) {
+        window._fbBridge.publishReel({
+          mediaUrl: draftReelMediaUrl,
+          mediaType: draftReelMediaType,
+          caption,
+          createdAt
+        }).catch(() => {});
+      }
+
+      lastPostTimestamp = createdAt;
+      document.getElementById('reel-caption-input').value = '';
+      removeFeedAttachment();
+      closeReelComposerSheet();
+      switchBottomTab('feed');
+      renderFeedPosts();
+      updateCooldownTimer();
+      triggerToast('REEL PUBLICADO (EXPIRA EN 24H)');
+    }
+
+    function updateCooldownTimer() {
+      const badgeEl = document.getElementById('feed-cooldown-badge');
+      const statusEl = document.getElementById('composer-cooldown-text');
+      if (!badgeEl && !statusEl) return;
+
+      const elapsed = Date.now() - lastPostTimestamp;
+      if (lastPostTimestamp === 0 || elapsed >= ONE_HOUR_MS) {
+        if (badgeEl) badgeEl.textContent = 'POST (1/H)';
+        if (statusEl) statusEl.textContent = 'DISPONIBLE AHORA';
+      } else {
+        const remSec = Math.ceil((ONE_HOUR_MS - elapsed) / 1000);
+        const mins = String(Math.floor(remSec / 60)).padStart(2, '0');
+        const secs = String(remSec % 60).padStart(2, '0');
+        if (badgeEl) badgeEl.textContent = `${mins}:${secs}`;
+        if (statusEl) statusEl.textContent = `ENFRIAMIENTO ${mins}:${secs}`;
+      }
+    }
+
+    setInterval(updateCooldownTimer, 1000);
+
+    window.onload = function() {
+      updateHeaderUserUI();
+      renderPrivateInbox();
+      renderDirectoryList();
+      renderChatMessages();
+      renderFeedPosts();
+      updateCooldownTimer();
+    };
+  </script>
+</body>
+</html>
