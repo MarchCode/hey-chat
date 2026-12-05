@@ -1,5 +1,10 @@
-name: Build Android APK
-on: [push, workflow_dispatch]
+name: Build Hey! Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,10 +17,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: npm install
-      - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - name: Install & Sync Capacitor
+        run: |
+          npm install
+          npx cap sync android
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: hey-chat-debug-apk
+          name: hey-app-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk

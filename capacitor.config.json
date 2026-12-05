@@ -1,5 +1,5 @@
 {
-  "appId": "com.hey.chatapp",
+  "appId": "com.hey.chat",
   "appName": "Hey!",
-  "webDir": "www"
+  "webDir": "public"
 }
