@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.web.hey_4bc35.twa",
+        "sha256_cert_fingerprints": ["D1:09:96:0E:D2:85:4B:2C:99:D3:C5:BB:32:37:DE:5B:4A:EB:5B:C9:CF:E1:F9:68:2D:F8:5D:B2:B2:0A:97:C7"]
+      }
+    }]
