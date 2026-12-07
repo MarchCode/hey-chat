@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Hey! // Global <title>Hey! // Global & Private Chat</title> Private Chat</title>
+  <title>Hey! // Global &amp; Private Chat</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#000000" />
 
@@ -62,7 +62,6 @@
     .font-ui { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .font-mono { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
 
-    /* Mobile Device Viewport Frame (390x844 on Desktop, 100% on Mobile) */
     #mobile-device-shell {
       width: 100%;
       height: 100dvh;
@@ -87,13 +86,11 @@
       }
     }
 
-    /* Solid Pure-Black Background */
     .lab-dot-grid {
       background-color: #000000;
       color: #F8FAFC;
     }
 
-    /* Circular Flag Badges */
     .flag-circle-sm {
       width: 16px;
       height: 16px;
@@ -132,7 +129,6 @@
       background-position: center;
     }
 
-    /* Animated Logo */
     @keyframes relayFloat {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
@@ -145,14 +141,9 @@
     .relay-logo-float {
       animation: bubblePopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, relayFloat 3.4s ease-in-out 0.55s infinite;
     }
-    .relay-logo-float:hover {
-      transform: scale(1.04);
-    }
-    .relay-logo-float:active {
-      transform: scale(0.95);
-    }
+    .relay-logo-float:hover { transform: scale(1.04); }
+    .relay-logo-float:active { transform: scale(0.95); }
 
-    /* Live Reels Vertical Snap Scroll */
     .reels-snap-container {
       scroll-snap-type: y mandatory;
       overflow-y: scroll;
@@ -162,7 +153,6 @@
       scroll-snap-stop: always;
     }
 
-    /* Profile Card Mesh Banners */
     .banner-terminal-doodle {
       background-color: #FAFAFA;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23FAFAFA'/%3E%3Ccircle cx='35' cy='25' r='1' fill='%2394A3B8'/%3E%3Ccircle cx='125' cy='60' r='1' fill='%2394A3B8'/%3E%3Ccircle cx='80' cy='140' r='1' fill='%2394A3B8'/%3E%3Ccircle cx='145' cy='125' r='1' fill='%2394A3B8'/%3E%3C/svg%3E");
@@ -181,8 +171,6 @@
         radial-gradient(circle at 85% 75%, #00A878 0%, transparent 50%),
         linear-gradient(135deg, #0F1317 0%, #1D252C 60%, #11161B 100%);
     }
-
-    /* 10 temas sutiles para la portada de tarjeta de perfil */
     .banner-theme-candies {
       background-color: #FFF7FA;
       background-image:
@@ -266,7 +254,6 @@
       background-size: 64px 64px;
     }
 
-    /* Hide Scrollbars Cleanly */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -283,13 +270,11 @@
     </div>
 
     <!-- =========================================================
-         VIEW 1: PITCH-BLACK LANDING / SPLASH PAGE ("Hey!" LOGO + AUTH)
+         VIEW 1: PITCH-BLACK LANDING / SPLASH PAGE
          ========================================================= -->
     <section id="landing-view" class="flex-1 flex flex-col items-center justify-between bg-[#000000] px-7 py-8 relative overflow-y-auto no-scrollbar">
-      <!-- Top Spacer -->
       <div class="w-full h-2 shrink-0"></div>
 
-      <!-- Centerpiece Clickable Animated 3D Layered Script Logo ("Hey!") -->
       <div class="flex flex-col items-center gap-2 relative z-10 w-full px-2 my-1">
         <button onclick="handleLogoTap()" aria-label="Entrar a Hey!" class="relay-logo-float relative cursor-pointer focus:outline-none group w-full flex justify-center">
           <svg viewBox="0 0 320 185" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-[230px] h-auto overflow-visible">
@@ -307,14 +292,12 @@
           </svg>
         </button>
 
-        <!-- Splash Loading Indicator -->
         <div id="landing-loader" class="flex items-center gap-2 text-[11px] font-semibold text-[#00D395] tracking-wider">
           <i class="fa-solid fa-circle-notch fa-spin"></i>
-          <span id="landing-loader-text">CARGANDO HEY!...</span>
+          <span id="landing-loader-text">CONECTANDO A HEY!...</span>
         </div>
       </div>
 
-      <!-- Bottom Auth Controls -->
       <div id="landing-auth-box" class="hidden w-full max-w-[310px] space-y-2.5 relative z-10 pb-2">
         <form id="email-auth-form" onsubmit="loginWithEmailPassword(event)" class="space-y-2 pb-1">
           <input
@@ -354,7 +337,6 @@
           <div class="h-px flex-1 bg-[#1E242B]"></div>
         </div>
 
-        <!-- Google OAuth Button -->
         <button type="button" onclick="loginWithSocial('Google')" class="w-full bg-white hover:bg-[#F1F5F9] text-[#0B0E11] font-ui font-semibold text-xs py-2.5 px-5 rounded-xl flex items-center justify-center gap-3 transition active:scale-[0.98] cursor-pointer shadow-md">
           <svg class="w-4 h-4" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
@@ -365,7 +347,6 @@
           <span>Continue with Google</span>
         </button>
 
-        <!-- Facebook OAuth Button -->
         <button type="button" onclick="loginWithSocial('Facebook')" class="w-full bg-[#1877F2] hover:bg-[#166FE5] text-white font-ui font-semibold text-xs py-2.5 px-5 rounded-xl flex items-center justify-center gap-3 transition active:scale-[0.98] cursor-pointer shadow-md">
           <i class="fa-brands fa-facebook text-base"></i>
           <span>Continue with Facebook</span>
@@ -396,10 +377,20 @@
           </svg>
         </button>
 
-        <button onclick="openOperatorProfile('user_self')" title="Mi Perfil" class="relative cursor-pointer transition hover:opacity-85 shrink-0">
-          <img id="header-user-avatar" src="" alt="Perfil" class="w-8 h-8 rounded-full object-cover border border-[#00D395] bg-[#111113]">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#00D395] border border-[#000000] absolute bottom-0 right-0"></span>
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="header-handle-pill" class="text-[10px] font-bold text-[#00D395] bg-[#111114] border border-[#222226] px-2 py-0.5 rounded-full">@op_9283</span>
+
+          <!-- NOTIFICATIONS BELL BUTTON -->
+          <button onclick="openNotificationsModal()" title="Notificaciones" class="relative w-8 h-8 rounded-full bg-[#111114] hover:bg-[#1C1C21] border border-[#222226] text-white flex items-center justify-center cursor-pointer transition">
+            <i class="fa-solid fa-bell text-xs text-[#00D395]"></i>
+            <span id="notif-unread-badge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-[#FF2E93] text-white text-[9px] font-extrabold flex items-center justify-center absolute -top-1 -right-1">0</span>
+          </button>
+
+          <button onclick="openOperatorProfile('user_self')" title="Mi Perfil" class="relative cursor-pointer transition hover:opacity-85 shrink-0">
+            <img id="header-user-avatar" src="" alt="Perfil" class="w-8 h-8 rounded-full object-cover border border-[#00D395] bg-[#111113]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#00D395] border border-[#000000] absolute bottom-0 right-0"></span>
+          </button>
+        </div>
       </header>
 
       <!-- TAB 1: PRIVATE CHATS & CONTACTS HUB -->
@@ -413,7 +404,7 @@
                   id="contact-search-input"
                   type="text"
                   oninput="renderPrivateInbox()"
-                  placeholder="Buscar contacto o chat privado..."
+                  placeholder="Buscar amigo o @username..."
                   class="w-full bg-[#111114] border border-[#222226] focus:border-[#00D395] rounded-full pl-8 pr-3 py-1.5 text-xs text-white placeholder-[#64748B] outline-none font-ui"
                 />
               </div>
@@ -423,22 +414,26 @@
                 <span>SYNC</span>
               </button>
 
-              <button onclick="toggleQuickAddContactBar()" title="Agregar contacto por @alias" class="w-8 h-8 rounded-full bg-[#00D395] hover:bg-[#00B882] text-[#000000] flex items-center justify-center shrink-0 cursor-pointer transition shadow-xs">
+              <button onclick="toggleQuickAddContactBar()" title="Buscar usuario único (@username) y enviar solicitud" class="w-8 h-8 rounded-full bg-[#00D395] hover:bg-[#00B882] text-[#000000] flex items-center justify-center shrink-0 cursor-pointer transition shadow-xs">
                 <i class="fa-solid fa-user-plus text-xs"></i>
               </button>
             </div>
 
-            <form id="quick-add-contact-form" onsubmit="addManualContactAsFriend(event)" class="hidden flex items-center gap-2 pt-0.5">
-              <input
-                id="quick-contact-alias-input"
-                type="text"
-                maxlength="18"
-                placeholder="Alias del contacto (ej. @neo_ni)..."
-                class="flex-1 bg-[#111114] border border-[#00D395]/60 rounded-full px-3.5 py-1.5 text-xs text-white placeholder-[#64748B] outline-none font-ui"
-              />
-              <button type="submit" class="px-3 py-1.5 rounded-full bg-[#00D395] hover:bg-[#00B882] text-[#000000] text-[10px] font-extrabold tracking-wider cursor-pointer shrink-0">
-                AGREGAR
-              </button>
+            <!-- UNIQUE USERNAME SEARCH & FRIEND REQUEST BAR -->
+            <form id="quick-add-contact-form" onsubmit="searchAndRequestUsername(event)" class="hidden space-y-1.5 pt-0.5">
+              <div class="flex items-center gap-2">
+                <input
+                  id="quick-contact-alias-input"
+                  type="text"
+                  maxlength="20"
+                  placeholder="Buscar @username único en la base..."
+                  class="flex-1 bg-[#111114] border border-[#00D395]/60 rounded-full px-3.5 py-1.5 text-xs text-white placeholder-[#64748B] outline-none font-ui"
+                />
+                <button type="submit" class="px-3 py-1.5 rounded-full bg-[#00D395] hover:bg-[#00B882] text-[#000000] text-[10px] font-extrabold tracking-wider cursor-pointer shrink-0">
+                  BUSCAR
+                </button>
+              </div>
+              <div id="username-search-result-box" class="hidden"></div>
             </form>
           </div>
 
@@ -497,7 +492,7 @@
                   <span class="px-1.5 py-0.2 bg-[#00D395] text-[#000000] text-[8px] font-extrabold rounded-xs">OPEN</span>
                   <span class="text-xs font-extrabold tracking-tight text-white truncate">GLOBAL CHAT</span>
                 </div>
-                <div id="global-online-count-label" class="text-[9px] text-[#8E8E93] truncate">Sin restricción de país • 1 activos</div>
+                <div id="global-online-count-label" class="text-[9px] text-[#8E8E93] truncate">Sala global en vivo • Firestore Sync</div>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -571,6 +566,25 @@
       </nav>
     </section>
 
+    <!-- NOTIFICATIONS MODAL -->
+    <div id="notifications-modal" class="hidden absolute inset-0 z-40 bg-black/80 backdrop-blur-xs flex flex-col justify-end">
+      <div class="bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] max-h-[82%] flex flex-col p-4 space-y-3 text-white shadow-2xl">
+        <div class="flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-bell text-[#00D395] text-sm"></i>
+            <span class="text-xs font-extrabold tracking-wider">NOTIFICACIONES</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="markAllNotificationsRead()" class="text-[10px] font-bold text-[#00D395] hover:underline cursor-pointer">Marcar leídas</button>
+            <button onclick="closeNotificationsModal()" class="w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
+              <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+          </div>
+        </div>
+        <div id="notifications-list-container" class="flex-1 overflow-y-auto space-y-2 no-scrollbar pb-2"></div>
+      </div>
+    </div>
+
     <!-- PROFILE MODAL -->
     <div id="profile-modal" class="hidden absolute inset-0 z-40 bg-black/70 backdrop-blur-xs flex flex-col justify-end">
       <div class="bg-white rounded-t-[28px] max-h-[92%] overflow-y-auto no-scrollbar p-4 space-y-4 shadow-2xl">
@@ -593,7 +607,6 @@
           </button>
         </div>
 
-        <div class="rounded-3xl border border-[#DCE2E6] bg-white shadow-sm overflow-hidden">
         <div id="profile-card-shell" class="rounded-3xl border border-[#DCE2E6] banner-theme-candies shadow-sm overflow-hidden">
           <div id="profile-card-banner" class="h-32 bg-transparent relative border-b border-[#E2E7EC]/60">
             <img id="profile-card-banner-img" src="" alt="Header" class="hidden w-full h-full object-cover">
@@ -711,7 +724,7 @@
       </div>
     </div>
 
-    <!-- PÁGINA INDIVIDUAL DE EDITAR PERFIL -->
+    <!-- PÁGINA INDIVIDUAL DE EDITAR PERFIL (INCLUYE @USERNAME ÚNICO) -->
     <section id="edit-profile-page" class="hidden absolute inset-0 z-50 bg-[#000000] flex flex-col">
       <div class="h-14 bg-[#000000] border-b border-[#1A1A1D] px-3.5 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -743,8 +756,17 @@
         </div>
 
         <div>
-          <label class="text-[10px] font-bold text-[#8E8E93] block mb-1">CALLSIGN / NOMBRE</label>
+          <label class="text-[10px] font-bold text-[#8E8E93] block mb-1">CALLSIGN / NOMBRE VISIBLE</label>
           <input id="edit-alias-input" type="text" maxlength="18" class="w-full bg-[#111114] border border-[#222226] focus:border-[#00D395] rounded-xl px-3.5 py-2 text-xs font-ui outline-none text-white">
+        </div>
+
+        <div>
+          <label class="text-[10px] font-bold text-[#00D395] block mb-1">USERNAME ÚNICO (@HANDLE PARA BUSCARTE)</label>
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 text-xs font-bold text-[#00D395]">@</span>
+            <input id="edit-username-input" type="text" maxlength="18" placeholder="tu_usuario_unico" class="w-full bg-[#111114] border border-[#00D395]/50 focus:border-[#00D395] rounded-xl pl-7 pr-3.5 py-2 text-xs font-ui outline-none text-white lowercase">
+          </div>
+          <p class="text-[10px] text-[#64748B] mt-1">Solo letras minúsculas, números y guion bajo (3–18 caracteres).</p>
         </div>
 
         <div>
@@ -797,6 +819,7 @@
 
   </div>
 
+  <!-- FIREBASE AUTH + FIRESTORE REAL-TIME SYNC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
@@ -805,10 +828,32 @@
       GoogleAuthProvider,
       FacebookAuthProvider,
       signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signInAnonymously,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       signOut
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      addDoc,
+      query,
+      orderBy,
+      limit,
+      where,
+      getDocs,
+      onSnapshot,
+      serverTimestamp,
+      arrayUnion,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const DEFAULT_HEY_FIREBASE_CONFIG = {
       apiKey: "AIzaSyDDhEK_zD8Q77aKlUL-BrGg_mwhlU8qebk",
@@ -820,42 +865,358 @@
     };
 
     let fbAuth = null;
+    let fbDb = null;
+    let activeMsgUnsub = null;
+    let notifUnsub = null;
+    let profileUnsub = null;
+    let reelsUnsub = null;
+
     try {
       const app = initializeApp(DEFAULT_HEY_FIREBASE_CONFIG);
       fbAuth = getAuth(app);
+      fbDb = getFirestore(app);
+      getRedirectResult(fbAuth).catch(() => {});
     } catch (_) {}
 
+    const isCapacitorNative = () =>
+      Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+
+    function getDmPairId(uid1, uid2) {
+      return [uid1, uid2].sort().join("__");
+    }
+
     window._fbBridge = {
-      isReady: () => Boolean(fbAuth),
+      isReady: () => Boolean(fbAuth && fbDb),
+      getCurrentUid: () => fbAuth?.currentUser?.uid || null,
+
       signInGoogle: async () => {
         if (!fbAuth) return null;
-        return await signInWithPopup(fbAuth, new GoogleAuthProvider());
+        const provider = new GoogleAuthProvider();
+        if (isCapacitorNative()) {
+          await signInWithRedirect(fbAuth, provider);
+          return null;
+        }
+        return await signInWithPopup(fbAuth, provider);
       },
+
       signInFacebook: async () => {
         if (!fbAuth) return null;
-        return await signInWithPopup(fbAuth, new FacebookAuthProvider());
+        const provider = new FacebookAuthProvider();
+        if (isCapacitorNative()) {
+          await signInWithRedirect(fbAuth, provider);
+          return null;
+        }
+        return await signInWithPopup(fbAuth, provider);
       },
+
       signInEmail: async (email, password, isSignUp) => {
         if (!fbAuth) return null;
         return isSignUp
           ? await createUserWithEmailAndPassword(fbAuth, email, password)
           : await signInWithEmailAndPassword(fbAuth, email, password);
       },
+
+      signInGuest: async () => {
+        if (!fbAuth) return null;
+        return await signInAnonymously(fbAuth);
+      },
+
       signOutUser: async () => {
+        if (activeMsgUnsub) { activeMsgUnsub(); activeMsgUnsub = null; }
+        if (notifUnsub) { notifUnsub(); notifUnsub = null; }
+        if (profileUnsub) { profileUnsub(); profileUnsub = null; }
         if (fbAuth) await signOut(fbAuth);
+      },
+
+      ensureUserProfile: async (fbUser, localUser) => {
+        if (!fbDb || !fbUser?.uid) return null;
+        const uid = fbUser.uid;
+        const userRef = doc(fbDb, "users", uid);
+        const snap = await getDoc(userRef);
+
+        if (snap.exists()) {
+          return { uid, ...snap.data() };
+        }
+
+        const baseHandle = (localUser.handle || "@op_" + uid.slice(0, 5))
+          .replace(/^@/, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9_]/g, "_")
+          .slice(0, 14) || ("op_" + uid.slice(0, 5).toLowerCase());
+
+        for (let attempt = 0; attempt < 5; attempt++) {
+          const candidate = attempt === 0 ? baseHandle : `${baseHandle.slice(0, 11)}_${Math.floor(10 + Math.random() * 89)}`;
+          try {
+            await runTransaction(fbDb, async (tx) => {
+              const unameRef = doc(fbDb, "usernames", candidate);
+              const uSnap = await tx.get(unameRef);
+              if (uSnap.exists() && uSnap.data().uid !== uid) {
+                throw new Error("TAKEN");
+              }
+              tx.set(unameRef, { uid, handle: candidate, updatedAt: serverTimestamp() });
+              tx.set(userRef, {
+                uid,
+                alias: localUser.alias,
+                username: candidate,
+                handle: "@" + candidate,
+                provider: localUser.provider,
+                country: localUser.country || "ni",
+                theme: localUser.theme || "candies",
+                avatar: localUser.avatar,
+                bannerImage: localUser.bannerImage || null,
+                legend: localUser.legend,
+                friends: [],
+                updatedAt: serverTimestamp()
+              });
+            });
+            break;
+          } catch (_) {}
+        }
+
+        const created = await getDoc(userRef);
+        return created.exists() ? { uid, ...created.data() } : null;
+      },
+
+      saveUserProfile: async (uid, updates, oldUsername) => {
+        if (!fbDb || !uid) return { ok: true };
+        const cleanUsername = String(updates.username || "")
+          .replace(/^@/, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9_]/g, "");
+
+        if (cleanUsername.length < 3) {
+          return { ok: false, error: "USERNAME MÍNIMO 3 CARACTERES" };
+        }
+
+        try {
+          await runTransaction(fbDb, async (tx) => {
+            const newUnameRef = doc(fbDb, "usernames", cleanUsername);
+            const newSnap = await tx.get(newUnameRef);
+            if (newSnap.exists() && newSnap.data().uid !== uid) {
+              throw new Error("USERNAME YA ESTÁ EN USO");
+            }
+
+            if (oldUsername && oldUsername !== cleanUsername) {
+              const oldUnameRef = doc(fbDb, "usernames", oldUsername);
+              const oldSnap = await tx.get(oldUnameRef);
+              if (oldSnap.exists() && oldSnap.data().uid === uid) {
+                tx.delete(oldUnameRef);
+              }
+            }
+
+            tx.set(newUnameRef, { uid, handle: cleanUsername, updatedAt: serverTimestamp() });
+            tx.set(doc(fbDb, "users", uid), {
+              ...updates,
+              username: cleanUsername,
+              handle: "@" + cleanUsername,
+              updatedAt: serverTimestamp()
+            }, { merge: true });
+          });
+          return { ok: true, username: cleanUsername };
+        } catch (err) {
+          return { ok: false, error: err?.message || "ERROR AL GUARDAR" };
+        }
+      },
+
+      findUserByUsername: async (rawHandle) => {
+        if (!fbDb) return null;
+        const clean = String(rawHandle || "").replace(/^@/, "").trim().toLowerCase();
+        if (!clean) return null;
+
+        const unameSnap = await getDoc(doc(fbDb, "usernames", clean));
+        if (unameSnap.exists()) {
+          const targetUid = unameSnap.data().uid;
+          const userSnap = await getDoc(doc(fbDb, "users", targetUid));
+          if (userSnap.exists()) return { uid: targetUid, ...userSnap.data() };
+        }
+
+        const q = query(collection(fbDb, "users"), where("username", "==", clean), limit(1));
+        const qSnap = await getDocs(q);
+        if (!qSnap.empty) {
+          const d = qSnap.docs[0];
+          return { uid: d.id, ...d.data() };
+        }
+        return null;
+      },
+
+      fetchUserByUid: async (targetUid) => {
+        if (!fbDb || !targetUid) return null;
+        const s = await getDoc(doc(fbDb, "users", targetUid));
+        return s.exists() ? { uid: targetUid, ...s.data() } : null;
+      },
+
+      sendFriendRequest: async (fromUser, toUser) => {
+        if (!fbDb || !fromUser?.uid || !toUser?.uid) return;
+        const notifRef = doc(fbDb, "users", toUser.uid, "notifications", `fr_${fromUser.uid}`);
+        await setDoc(notifRef, {
+          type: "friend_request",
+          status: "pending",
+          fromUid: fromUser.uid,
+          fromAlias: fromUser.alias,
+          fromHandle: fromUser.handle,
+          fromAvatar: fromUser.avatar,
+          fromCountry: fromUser.country || "ni",
+          message: `${fromUser.alias} (${fromUser.handle}) te envió una solicitud de amistad`,
+          read: false,
+          createdAt: serverTimestamp()
+        });
+      },
+
+      acceptFriendRequest: async (myUser, notif) => {
+        if (!fbDb || !myUser?.uid || !notif?.fromUid) return;
+        await updateDoc(doc(fbDb, "users", myUser.uid), {
+          friends: arrayUnion(notif.fromUid)
+        });
+        await updateDoc(doc(fbDb, "users", notif.fromUid), {
+          friends: arrayUnion(myUser.uid)
+        });
+        await updateDoc(doc(fbDb, "users", myUser.uid, "notifications", notif.id), {
+          status: "accepted",
+          read: true
+        });
+        await addDoc(collection(fbDb, "users", notif.fromUid, "notifications"), {
+          type: "friend_accepted",
+          fromUid: myUser.uid,
+          fromAlias: myUser.alias,
+          fromHandle: myUser.handle,
+          fromAvatar: myUser.avatar,
+          message: `${myUser.alias} (${myUser.handle}) aceptó tu solicitud de amistad`,
+          read: false,
+          createdAt: serverTimestamp()
+        });
+      },
+
+      declineFriendRequest: async (myUid, notifId) => {
+        if (!fbDb || !myUid || !notifId) return;
+        await deleteDoc(doc(fbDb, "users", myUid, "notifications", notifId));
+      },
+
+      subscribeNotifications: (uid, onUpdate) => {
+        if (!fbDb || !uid) return;
+        if (notifUnsub) notifUnsub();
+        const q = query(collection(fbDb, "users", uid, "notifications"), orderBy("createdAt", "desc"), limit(30));
+        notifUnsub = onSnapshot(q, (snap) => {
+          const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          onUpdate(items);
+        }, () => {});
+      },
+
+      markAllNotificationsRead: async (uid, notifIds) => {
+        if (!fbDb || !uid) return;
+        for (const id of notifIds) {
+          await updateDoc(doc(fbDb, "users", uid, "notifications", id), { read: true }).catch(() => {});
+        }
+      },
+
+      subscribeUserProfile: (uid, onProfile) => {
+        if (!fbDb || !uid) return;
+        if (profileUnsub) profileUnsub();
+        profileUnsub = onSnapshot(doc(fbDb, "users", uid), (snap) => {
+          if (snap.exists()) onProfile({ uid, ...snap.data() });
+        }, () => {});
+      },
+
+      subscribeRoomMessages: (roomId, onMessages) => {
+        if (!fbDb || !roomId) return;
+        if (activeMsgUnsub) activeMsgUnsub();
+        const q = query(collection(fbDb, "rooms", roomId, "messages"), orderBy("createdAt", "asc"), limit(80));
+        activeMsgUnsub = onSnapshot(q, (snap) => {
+          const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          onMessages(list);
+        }, () => {});
+      },
+
+      sendRoomMessage: async (roomId, sender, text) => {
+        if (!fbDb || !roomId) return;
+        await addDoc(collection(fbDb, "rooms", roomId, "messages"), {
+          uid: sender.uid,
+          alias: sender.alias,
+          handle: sender.handle,
+          avatar: sender.avatar,
+          country: sender.country || "ni",
+          text,
+          time: new Date().toTimeString().slice(0, 5),
+          createdAt: serverTimestamp()
+        });
+      },
+
+      subscribePrivateMessages: (myUid, peerUid, onMessages) => {
+        if (!fbDb || !myUid || !peerUid) return;
+        if (activeMsgUnsub) activeMsgUnsub();
+        const pairId = getDmPairId(myUid, peerUid);
+        const q = query(collection(fbDb, "dms", pairId, "messages"), orderBy("createdAt", "asc"), limit(80));
+        activeMsgUnsub = onSnapshot(q, (snap) => {
+          const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          onMessages(list);
+        }, () => {});
+      },
+
+      sendPrivateMessage: async (sender, peerUid, text) => {
+        if (!fbDb || !sender?.uid || !peerUid) return;
+        const pairId = getDmPairId(sender.uid, peerUid);
+        await addDoc(collection(fbDb, "dms", pairId, "messages"), {
+          uid: sender.uid,
+          alias: sender.alias,
+          handle: sender.handle,
+          avatar: sender.avatar,
+          country: sender.country || "ni",
+          text,
+          time: new Date().toTimeString().slice(0, 5),
+          createdAt: serverTimestamp()
+        });
+
+        await addDoc(collection(fbDb, "users", peerUid, "notifications"), {
+          type: "dm_message",
+          fromUid: sender.uid,
+          fromAlias: sender.alias,
+          fromHandle: sender.handle,
+          fromAvatar: sender.avatar,
+          message: `${sender.alias}: ${text.slice(0, 55)}`,
+          read: false,
+          createdAt: serverTimestamp()
+        });
+      },
+
+      subscribeReels: (onReels) => {
+        if (!fbDb) return;
+        if (reelsUnsub) reelsUnsub();
+        const q = query(collection(fbDb, "reels"), orderBy("createdAtMs", "desc"), limit(30));
+        reelsUnsub = onSnapshot(q, (snap) => {
+          const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          onReels(items);
+        }, () => {});
+      },
+
+      publishReel: async (reel) => {
+        if (!fbDb) return;
+        await addDoc(collection(fbDb, "reels"), reel);
       }
     };
 
     if (fbAuth) {
       onAuthStateChanged(fbAuth, (user) => {
-        if (user && !user.isAnonymous) {
-          window.applyAuthenticatedUser(user);
+        if (user) {
+          if (typeof window.applyAuthenticatedUser === "function") {
+            window.applyAuthenticatedUser(user);
+          } else {
+            window._pendingAuthUser = user;
+          }
         } else {
-          window.revealLandingAuthOptions();
+          if (typeof window.revealLandingAuthOptions === "function") {
+            window.revealLandingAuthOptions();
+          } else {
+            window._pendingRevealAuth = true;
+          }
         }
       });
     } else {
-      setTimeout(() => window.revealLandingAuthOptions(), 300);
+      setTimeout(() => {
+        if (typeof window.revealLandingAuthOptions === "function") {
+          window.revealLandingAuthOptions();
+        } else {
+          window._pendingRevealAuth = true;
+        }
+      }, 300);
     }
   </script>
 
@@ -877,18 +1238,20 @@
     const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
     const countryNodes = [
-      { code: 'ni', num: '01', name: 'NICARAGUA', online: 1, rooms: [{ id: 'ni_general', name: '#NICARAGUA-MAIN' }] },
-      { code: 'us', num: '02', name: 'UNITED STATES', online: 0, rooms: [{ id: 'us_general', name: '#USA-MAIN' }] },
-      { code: 'mx', num: '03', name: 'MEXICO', online: 0, rooms: [{ id: 'mx_general', name: '#MEXICO-MAIN' }] },
-      { code: 'es', num: '04', name: 'SPAIN', online: 0, rooms: [{ id: 'es_general', name: '#SPAIN-MAIN' }] },
-      { code: 'jp', num: '05', name: 'JAPAN', online: 0, rooms: [{ id: 'jp_general', name: '#JAPAN-MAIN' }] },
-      { code: 'br', num: '06', name: 'BRAZIL', online: 0, rooms: [{ id: 'br_general', name: '#BRAZIL-MAIN' }] }
+      { code: 'ni', num: '01', name: 'NICARAGUA', rooms: [{ id: 'ni_general', name: '#NICARAGUA-MAIN' }] },
+      { code: 'us', num: '02', name: 'UNITED STATES', rooms: [{ id: 'us_general', name: '#USA-MAIN' }] },
+      { code: 'mx', num: '03', name: 'MEXICO', rooms: [{ id: 'mx_general', name: '#MEXICO-MAIN' }] },
+      { code: 'es', num: '04', name: 'SPAIN', rooms: [{ id: 'es_general', name: '#SPAIN-MAIN' }] },
+      { code: 'jp', num: '05', name: 'JAPAN', rooms: [{ id: 'jp_general', name: '#JAPAN-MAIN' }] },
+      { code: 'br', num: '06', name: 'BRAZIL', rooms: [{ id: 'br_general', name: '#BRAZIL-MAIN' }] }
     ];
 
     const operatorsDB = {
       user_self: {
         id: 'user_self',
+        uid: null,
         alias: 'OP-9283',
+        username: 'op_9283',
         handle: '@op_9283',
         provider: 'GUEST',
         isAuthenticated: false,
@@ -910,6 +1273,8 @@
     const privateDMs = {};
     const roomMessages = {};
     let feedPosts = [];
+    let userNotifications = [];
+    let seenNotifIds = new Set();
     let lastPostTimestamp = 0;
     let draftReelMediaUrl = null;
     let draftReelMediaType = 'PHOTO';
@@ -940,7 +1305,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str)
+      return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -954,14 +1319,16 @@
       textEl.textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2500);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
     }
 
     function updateHeaderUserUI() {
       const hAvatar = document.getElementById('header-user-avatar');
       const rAvatar = document.getElementById('reels-user-avatar');
+      const hPill = document.getElementById('header-handle-pill');
       if (hAvatar) hAvatar.src = currentUser.avatar;
       if (rAvatar) rAvatar.src = currentUser.avatar;
+      if (hPill) hPill.textContent = currentUser.handle;
     }
 
     function revealLandingAuthOptions() {
@@ -969,23 +1336,100 @@
       document.getElementById('landing-auth-box')?.classList.remove('hidden');
     }
 
+    async function hydrateFriendsFromFirestore(friendUids) {
+      for (const fUid of (friendUids || [])) {
+        if (!fUid || fUid === currentUser.uid) continue;
+        if (!operatorsDB[fUid]) {
+          const remote = await window._fbBridge?.fetchUserByUid?.(fUid);
+          if (remote) {
+            operatorsDB[fUid] = {
+              id: fUid,
+              uid: fUid,
+              alias: remote.alias || 'USER',
+              username: remote.username || 'user',
+              handle: remote.handle || '@user',
+              provider: remote.provider || 'HEY',
+              country: remote.country || 'ni',
+              theme: remote.theme || 'candies',
+              bannerImage: remote.bannerImage || null,
+              avatar: remote.avatar || DEFAULT_AVATAR_LIBRARY[0],
+              legend: remote.legend || 'En Hey!',
+              friends: remote.friends || []
+            };
+          }
+        }
+        if (operatorsDB[fUid] && !syncedContactIds.includes(fUid)) {
+          syncedContactIds.push(fUid);
+        }
+      }
+      renderPrivateInbox();
+    }
+
     async function applyAuthenticatedUser(fbUser) {
       currentUser.isAuthenticated = true;
-      const providerId = fbUser?.providerData?.[0]?.providerId || 'email';
+      currentUser.uid = fbUser?.uid || ('local_' + Date.now());
+      const providerId = fbUser?.providerData?.[0]?.providerId || (fbUser?.isAnonymous ? 'guest' : 'email');
       currentUser.provider = providerId.includes('google')
         ? 'GOOGLE'
-        : (providerId.includes('facebook') ? 'FACEBOOK' : 'EMAIL');
+        : (providerId.includes('facebook') ? 'FACEBOOK' : (fbUser?.isAnonymous ? 'GUEST' : 'EMAIL'));
 
       const rawName = fbUser?.displayName || (fbUser?.email ? fbUser.email.split('@')[0] : currentUser.alias);
       currentUser.alias = String(rawName).toUpperCase().slice(0, 16);
-      currentUser.handle = '@' + String(rawName).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 14);
+      const cleanU = String(rawName).toLowerCase().replace(/[^a-z0-9_]+/g, '_').slice(0, 14) || ('op_' + currentUser.uid.slice(0, 5));
+      currentUser.username = cleanU;
+      currentUser.handle = '@' + cleanU;
       if (fbUser?.photoURL) currentUser.avatar = fbUser.photoURL;
+
+      if (window._fbBridge?.isReady?.() && fbUser?.uid) {
+        const dbProfile = await window._fbBridge.ensureUserProfile(fbUser, currentUser);
+        if (dbProfile) {
+          currentUser.alias = dbProfile.alias || currentUser.alias;
+          currentUser.username = dbProfile.username || currentUser.username;
+          currentUser.handle = dbProfile.handle || ('@' + currentUser.username);
+          currentUser.country = dbProfile.country || currentUser.country;
+          currentUser.theme = dbProfile.theme || currentUser.theme;
+          currentUser.avatar = dbProfile.avatar || currentUser.avatar;
+          currentUser.bannerImage = dbProfile.bannerImage || null;
+          currentUser.legend = dbProfile.legend || currentUser.legend;
+          currentUser.friends = dbProfile.friends || [];
+          await hydrateFriendsFromFirestore(currentUser.friends);
+        }
+
+        window._fbBridge.subscribeUserProfile(fbUser.uid, async (liveProf) => {
+          currentUser.friends = liveProf.friends || [];
+          await hydrateFriendsFromFirestore(currentUser.friends);
+        });
+
+        window._fbBridge.subscribeNotifications(fbUser.uid, (items) => {
+          userNotifications = items;
+          renderNotificationsUI();
+          const newest = items[0];
+          if (newest && !newest.read && !seenNotifIds.has(newest.id)) {
+            seenNotifIds.add(newest.id);
+            triggerToast(newest.message.toUpperCase().slice(0, 44));
+          }
+        });
+
+        window._fbBridge.subscribeReels((items) => {
+          feedPosts = items;
+          renderFeedPosts();
+        });
+      }
 
       enterGlobalAsGuest(true);
     }
 
     window.applyAuthenticatedUser = applyAuthenticatedUser;
     window.revealLandingAuthOptions = revealLandingAuthOptions;
+
+    if (window._pendingAuthUser) {
+      const pendingUser = window._pendingAuthUser;
+      window._pendingAuthUser = null;
+      applyAuthenticatedUser(pendingUser);
+    } else if (window._pendingRevealAuth) {
+      window._pendingRevealAuth = false;
+      revealLandingAuthOptions();
+    }
 
     function handleLogoTap() {
       if (currentUser.isAuthenticated) {
@@ -1010,7 +1454,14 @@
 
     function isSandboxAuthError(err) {
       const code = err?.code || '';
-      return code === 'auth/unauthorized-domain' || code === 'auth/popup-blocked' || code === 'auth/operation-not-allowed';
+      return (
+        code === 'auth/unauthorized-domain' ||
+        code === 'auth/popup-blocked' ||
+        code === 'auth/popup-closed-by-user' ||
+        code === 'auth/cancelled-popup-request' ||
+        code === 'auth/operation-not-allowed' ||
+        code === 'auth/internal-error'
+      );
     }
 
     async function loginWithEmailPassword(e) {
@@ -1064,15 +1515,18 @@
           triggerToast(`PREVIEW // ${provider.toUpperCase()}`);
           return;
         }
-        triggerToast((err?.code || 'ERROR DE POPUP').toUpperCase());
+        triggerToast((err?.code || 'ERROR DE ACCESO').toUpperCase());
         return;
       }
-
-      await applyAuthenticatedUser({ displayName: `${provider}_USER` });
-      triggerToast(`AUTENTICADO VÍA ${provider.toUpperCase()}`);
     }
 
-    function enterGlobalAsGuest(fromAuth = false) {
+    async function enterGlobalAsGuest(fromAuth = false) {
+      if (!fromAuth && window._fbBridge?.isReady?.() && !window._fbBridge.getCurrentUid()) {
+        try {
+          await window._fbBridge.signInGuest();
+          return;
+        } catch (_) {}
+      }
       document.getElementById('landing-view').classList.add('hidden');
       const appView = document.getElementById('main-app-view');
       appView.classList.remove('hidden');
@@ -1080,15 +1534,20 @@
       updateHeaderUserUI();
       switchBottomTab('chats');
       backToPrivateInbox();
-      if (!fromAuth) triggerToast('MODO INVITADO // HEY!');
+      if (!fromAuth) triggerToast('CONECTADO EN VIVO // HEY!');
     }
 
     async function signOutUserSession() {
       try { await window._fbBridge?.signOutUser?.(); } catch (_) {}
       currentUser.isAuthenticated = false;
+      currentUser.uid = null;
       currentUser.provider = 'GUEST';
       currentUser.alias = 'OP-9283';
+      currentUser.username = 'op_9283';
       currentUser.handle = '@op_9283';
+      currentUser.friends = [];
+      syncedContactIds = [];
+      userNotifications = [];
       document.getElementById('edit-profile-page')?.classList.add('hidden');
       closeProfileModal();
       exitToLanding();
@@ -1129,57 +1588,158 @@
 
     function toggleQuickAddContactBar() {
       const form = document.getElementById('quick-add-contact-form');
+      const resBox = document.getElementById('username-search-result-box');
       if (!form) return;
       form.classList.toggle('hidden');
+      if (resBox) resBox.classList.add('hidden');
       if (!form.classList.contains('hidden')) {
         document.getElementById('quick-contact-alias-input')?.focus();
       }
     }
 
-    function addManualContactAsFriend(e) {
+    async function searchAndRequestUsername(e) {
       e.preventDefault();
       const input = document.getElementById('quick-contact-alias-input');
+      const resBox = document.getElementById('username-search-result-box');
       const raw = (input?.value || '').trim();
-      if (!raw) return;
+      if (!raw || !resBox) return;
 
-      const cleanHandle = raw.startsWith('@') ? raw.slice(1) : raw;
-      const cleanId = 'contact_' + cleanHandle.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `<div class="text-[11px] text-[#94A3B8] px-3 py-2">Buscando @${escapeHtml(raw.replace(/^@/, ''))}...</div>`;
 
-      if (!operatorsDB[cleanId]) {
-        operatorsDB[cleanId] = {
-          id: cleanId,
-          alias: cleanHandle.toUpperCase().slice(0, 16),
-          handle: '@' + cleanHandle.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 14),
-          provider: 'CONTACTS',
-          isAuthenticated: true,
-          country: currentUser.country,
-          theme: 'candies',
-          bannerImage: null,
-          avatar: DEFAULT_AVATAR_LIBRARY[Math.floor(Math.random() * DEFAULT_AVATAR_LIBRARY.length)],
-          legend: 'Contacto en Hey!',
-          likesReceived: 0,
-          friends: ['user_self'],
-          isOnline: true
-        };
+      const found = await window._fbBridge?.findUserByUsername?.(raw);
+      if (!found) {
+        resBox.innerHTML = `<div class="text-[11px] text-[#F87171] bg-[#111114] border border-[#222226] rounded-xl px-3 py-2">No existe ningún usuario con ese @username.</div>`;
+        return;
       }
 
-      if (!syncedContactIds.includes(cleanId)) syncedContactIds.unshift(cleanId);
-      if (!currentUser.friends.includes(cleanId)) currentUser.friends.push(cleanId);
+      if (found.uid === currentUser.uid) {
+        resBox.innerHTML = `<div class="text-[11px] text-[#00D395] bg-[#111114] border border-[#222226] rounded-xl px-3 py-2">Ese es tu propio @username (${escapeHtml(found.handle)}).</div>`;
+        return;
+      }
 
-      input.value = '';
-      toggleQuickAddContactBar();
-      renderPrivateInbox();
-      triggerToast(`${operatorsDB[cleanId].alias} AGREGADO`);
+      operatorsDB[found.uid] = {
+        id: found.uid,
+        uid: found.uid,
+        alias: found.alias,
+        username: found.username,
+        handle: found.handle,
+        provider: found.provider || 'HEY',
+        country: found.country || 'ni',
+        theme: found.theme || 'candies',
+        bannerImage: found.bannerImage || null,
+        avatar: found.avatar || DEFAULT_AVATAR_LIBRARY[0],
+        legend: found.legend || 'En Hey!',
+        friends: found.friends || []
+      };
+
+      const alreadyFriend = currentUser.friends.includes(found.uid);
+      resBox.innerHTML = `
+        <div class="bg-[#111114] border border-[#00D395]/50 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${found.avatar || DEFAULT_AVATAR_LIBRARY[0]}" class="w-9 h-9 rounded-full object-cover border border-[#00D395]">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">${escapeHtml(found.alias)}</div>
+              <div class="text-[10px] text-[#00D395] truncate">${escapeHtml(found.handle)}</div>
+            </div>
+          </div>
+          ${alreadyFriend
+            ? `<button type="button" onclick="openPrivateChat('${found.uid}')" class="px-3 py-1.5 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">CHATEAR</button>`
+            : `<button type="button" onclick="triggerFriendRequest('${found.uid}')" class="px-3 py-1.5 rounded-full bg-[#00D395] hover:bg-[#00B882] text-black text-[10px] font-extrabold cursor-pointer">ENVIAR SOLICITUD</button>`
+          }
+        </div>
+      `;
     }
 
-    function syncDeviceContacts() {
+    async function triggerFriendRequest(targetUid) {
+      const target = operatorsDB[targetUid];
+      if (!target) return;
+      await window._fbBridge?.sendFriendRequest?.(currentUser, target);
+      triggerToast(`SOLICITUD ENVIADA A ${target.handle.toUpperCase()}`);
+      document.getElementById('username-search-result-box')?.classList.add('hidden');
+      document.getElementById('quick-add-contact-form')?.classList.add('hidden');
+    }
+
+    async function syncDeviceContacts() {
       const icon = document.getElementById('sync-contacts-icon');
       if (icon) icon.classList.add('fa-spin');
+      await hydrateFriendsFromFirestore(currentUser.friends);
       setTimeout(() => {
         if (icon) icon.classList.remove('fa-spin');
         renderPrivateInbox();
-        triggerToast('CONTACTOS SINCRONIZADOS');
-      }, 350);
+        triggerToast('AMIGOS SINCRONIZADOS');
+      }, 300);
+    }
+
+    function renderNotificationsUI() {
+      const badge = document.getElementById('notif-unread-badge');
+      const unreadCount = userNotifications.filter(n => !n.read).length;
+      if (badge) {
+        badge.textContent = unreadCount;
+        badge.classList.toggle('hidden', unreadCount === 0);
+      }
+
+      const listEl = document.getElementById('notifications-list-container');
+      if (!listEl) return;
+
+      if (userNotifications.length === 0) {
+        listEl.innerHTML = `<div class="py-10 text-center text-[11px] text-[#8E8E93]">No tienes notificaciones aún.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = userNotifications.map(n => {
+        const isPendingReq = n.type === 'friend_request' && n.status === 'pending';
+        return `
+          <div class="p-3 rounded-2xl bg-[#111114] border ${n.read ? 'border-[#1E1E22]' : 'border-[#00D395]/60'} space-y-2">
+            <div class="flex items-center gap-2.5">
+              <img src="${n.fromAvatar || DEFAULT_AVATAR_LIBRARY[0]}" class="w-9 h-9 rounded-full object-cover border border-[#00D395]/60 shrink-0">
+              <div class="flex-1 min-w-0">
+                <p class="text-xs text-white leading-snug">${escapeHtml(n.message)}</p>
+                <span class="text-[9px] text-[#64748B] uppercase">${escapeHtml(n.type.replace('_', ' '))}</span>
+              </div>
+            </div>
+            ${isPendingReq ? `
+              <div class="flex items-center gap-2 pl-11">
+                <button onclick="handleAcceptFriendReq('${n.id}')" class="px-3 py-1 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">ACEPTAR</button>
+                <button onclick="handleDeclineFriendReq('${n.id}')" class="px-3 py-1 rounded-full bg-[#1C1C21] text-[#94A3B8] text-[10px] font-bold cursor-pointer">RECHAZAR</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openNotificationsModal() {
+      renderNotificationsUI();
+      document.getElementById('notifications-modal')?.classList.remove('hidden');
+    }
+
+    function closeNotificationsModal() {
+      document.getElementById('notifications-modal')?.classList.add('hidden');
+    }
+
+    async function markAllNotificationsRead() {
+      const unreadIds = userNotifications.filter(n => !n.read).map(n => n.id);
+      if (unreadIds.length > 0 && currentUser.uid) {
+        await window._fbBridge?.markAllNotificationsRead?.(currentUser.uid, unreadIds);
+      }
+    }
+
+    async function handleAcceptFriendReq(notifId) {
+      const notif = userNotifications.find(n => n.id === notifId);
+      if (!notif) return;
+      await window._fbBridge?.acceptFriendRequest?.(currentUser, notif);
+      if (!currentUser.friends.includes(notif.fromUid)) {
+        currentUser.friends.push(notif.fromUid);
+      }
+      await hydrateFriendsFromFirestore(currentUser.friends);
+      triggerToast(`AHORA ERES AMIGO DE ${notif.fromAlias}`);
+    }
+
+    async function handleDeclineFriendReq(notifId) {
+      if (!currentUser.uid) return;
+      await window._fbBridge?.declineFriendRequest?.(currentUser.uid, notifId);
+      triggerToast('SOLICITUD RECHAZADA');
     }
 
     function renderPrivateInbox() {
@@ -1190,14 +1750,14 @@
       const list = syncedContactIds.filter(cid => {
         const op = operatorsDB[cid];
         if (!op) return false;
-        return !query || op.alias.toLowerCase().includes(query);
+        return !query || op.alias.toLowerCase().includes(query) || op.handle.toLowerCase().includes(query);
       });
 
       if (list.length === 0) {
         container.innerHTML = `
           <div class="p-8 text-center space-y-1.5">
-            <div class="text-xs font-bold text-white">SIN CONTACTOS AÚN</div>
-            <p class="text-[11px] text-[#8E8E93]">Toca el ícono + arriba para añadir un contacto.</p>
+            <div class="text-xs font-bold text-white">SIN AMIGOS AÚN</div>
+            <p class="text-[11px] text-[#8E8E93]">Toca el botón verde <span class="text-[#00D395] font-bold">+</span> arriba para buscar un @username y enviar solicitud.</p>
           </div>
         `;
         return;
@@ -1215,10 +1775,10 @@
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold text-white truncate">${peer.alias}</span>
+                <span class="text-xs font-extrabold text-white truncate">${peer.alias} <span class="text-[10px] font-normal text-[#00D395]">${peer.handle}</span></span>
                 <span class="text-[9px] text-[#64748B]">${lastMsg ? lastMsg.time : 'AHORA'}</span>
               </div>
-              <p class="text-[11px] text-[#94A3B8] truncate mt-0.5">${escapeHtml(lastMsg ? lastMsg.text : 'Toca para iniciar chat privado...')}</p>
+              <p class="text-[11px] text-[#94A3B8] truncate mt-0.5">${escapeHtml(lastMsg ? lastMsg.text : 'Toca para chatear en privado...')}</p>
             </div>
           </div>
         `;
@@ -1260,9 +1820,16 @@
 
       document.getElementById('active-thread-avatar-wrap').classList.remove('hidden');
       document.getElementById('active-thread-avatar').src = peer.avatar;
-      document.getElementById('active-room-name').textContent = peer.alias;
+      document.getElementById('active-room-name').textContent = `${peer.alias} (${peer.handle})`;
       document.getElementById('active-room-flag').innerHTML = `<span class="flag-circle-sm"><span class="fi fi-${peer.country}"></span></span>`;
       document.getElementById('active-thread-status').classList.add('hidden');
+
+      if (window._fbBridge?.isReady?.() && currentUser.uid) {
+        window._fbBridge.subscribePrivateMessages(currentUser.uid, peerId, (msgs) => {
+          privateDMs[activeRoomId] = msgs;
+          renderChatMessages();
+        });
+      }
       renderChatMessages();
     }
 
@@ -1284,15 +1851,21 @@
         : `<span class="flag-circle-sm"><span class="fi fi-${flagCode}"></span></span>`;
       document.getElementById('active-room-name').textContent = roomLabel;
       const statusEl = document.getElementById('active-thread-status');
-      statusEl.textContent = `${contextLabel} // CANAL ABIERTO`;
+      statusEl.textContent = `${contextLabel} // EN VIVO`;
       statusEl.classList.remove('hidden');
+
+      if (window._fbBridge?.isReady?.()) {
+        window._fbBridge.subscribeRoomMessages(roomId, (msgs) => {
+          roomMessages[roomId] = msgs;
+          renderChatMessages();
+        });
+      }
       renderChatMessages();
     }
 
     function renderDirectoryList() {
       const container = document.getElementById('countries-directory-list');
       if (!container) return;
-      document.getElementById('global-online-count-label').textContent = 'Sin restricción de país • 1 activos';
 
       container.innerHTML = countryNodes.map(node => {
         const mainRoom = node.rooms[0];
@@ -1303,7 +1876,7 @@
                 <span class="flag-circle-lg"><span class="fi fi-${node.code}"></span></span>
                 <div class="text-left min-w-0">
                   <div class="text-xs font-extrabold text-white truncate">${node.num} // ${node.name}</div>
-                  <div class="text-[9px] text-[#94A3B8] truncate">${mainRoom.name} • ${node.online || 0} ONLINE</div>
+                  <div class="text-[9px] text-[#94A3B8] truncate">${mainRoom.name} • SALA EN VIVO</div>
                 </div>
               </div>
               <span class="px-2.5 py-1 rounded-full bg-[#111114] border border-[#222226] text-[10px] font-bold text-[#00D395] flex items-center gap-1 shrink-0">
@@ -1326,17 +1899,41 @@
       }
 
       container.innerHTML = list.map(msg => {
-        const sender = operatorsDB[msg.userId] || currentUser;
+        const senderUid = msg.uid || msg.userId;
+        const isMe = senderUid === currentUser.uid || senderUid === 'user_self';
+        const senderAlias = isMe ? currentUser.alias : (msg.alias || 'USER');
+        const senderHandle = isMe ? currentUser.handle : (msg.handle || '');
+        const senderAvatar = isMe ? currentUser.avatar : (msg.avatar || DEFAULT_AVATAR_LIBRARY[0]);
+        const senderCountry = isMe ? currentUser.country : (msg.country || 'ni');
+        const profileTarget = isMe ? 'user_self' : senderUid;
+
+        if (!isMe && senderUid && !operatorsDB[senderUid]) {
+          operatorsDB[senderUid] = {
+            id: senderUid,
+            uid: senderUid,
+            alias: senderAlias,
+            username: senderHandle.replace(/^@/, ''),
+            handle: senderHandle,
+            provider: 'HEY',
+            country: senderCountry,
+            theme: 'candies',
+            avatar: senderAvatar,
+            legend: 'En Hey!',
+            friends: []
+          };
+        }
+
         return `
           <div class="flex items-start gap-2.5">
-            <button onclick="openOperatorProfile('${sender.id}')" class="shrink-0 cursor-pointer mt-0.5">
-              <img src="${sender.avatar}" alt="${sender.alias}" class="w-8 h-8 rounded-full object-cover border border-[#00D395]/60 bg-[#181F26]">
+            <button onclick="openOperatorProfile('${profileTarget}')" class="shrink-0 cursor-pointer mt-0.5">
+              <img src="${senderAvatar}" alt="${escapeHtml(senderAlias)}" class="w-8 h-8 rounded-full object-cover border border-[#00D395]/60 bg-[#181F26]">
             </button>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5">
-                <button onclick="openOperatorProfile('${sender.id}')" class="text-[11px] font-extrabold text-white hover:underline cursor-pointer">${sender.alias}</button>
-                <span class="flag-circle-sm"><span class="fi fi-${sender.country}"></span></span>
-                <span class="text-[9px] text-[#64748B]">${msg.time}</span>
+                <button onclick="openOperatorProfile('${profileTarget}')" class="text-[11px] font-extrabold text-white hover:underline cursor-pointer">${escapeHtml(senderAlias)}</button>
+                <span class="text-[9px] text-[#00D395]">${escapeHtml(senderHandle)}</span>
+                <span class="flag-circle-sm"><span class="fi fi-${senderCountry}"></span></span>
+                <span class="text-[9px] text-[#64748B]">${escapeHtml(msg.time || '')}</span>
               </div>
               <p class="text-xs text-[#E2E8F0] leading-relaxed mt-0.5 break-words">${escapeHtml(msg.text)}</p>
             </div>
@@ -1346,11 +1943,21 @@
       container.scrollTop = container.scrollHeight;
     }
 
-    function sendChatMessage(e) {
+    async function sendChatMessage(e) {
       e.preventDefault();
       const input = document.getElementById('chat-input');
       const text = (input?.value || '').trim();
       if (!text) return;
+      input.value = '';
+
+      if (window._fbBridge?.isReady?.() && currentUser.uid) {
+        if (activeChatMode === 'private' && activePeerId) {
+          await window._fbBridge.sendPrivateMessage(currentUser, activePeerId, text);
+        } else if (activeRoomId) {
+          await window._fbBridge.sendRoomMessage(activeRoomId, currentUser, text);
+        }
+        return;
+      }
 
       const msg = { id: Date.now(), userId: 'user_self', time: getNowTime(), text };
       if (activeChatMode === 'private') {
@@ -1361,15 +1968,12 @@
         if (!roomMessages[activeRoomId]) roomMessages[activeRoomId] = [];
         roomMessages[activeRoomId].push(msg);
       }
-
-      input.value = '';
       renderChatMessages();
     }
 
     function openOperatorProfile(userId) {
-      document.getElementById('edit-profile-page')?.classList.add('hidden');
       const op = operatorsDB[userId] || currentUser;
-      const isSelf = op.id === 'user_self';
+      const isSelf = op.id === 'user_self' || op.uid === currentUser.uid;
       const modal = document.getElementById('profile-modal');
       if (!modal) return;
 
@@ -1391,28 +1995,31 @@
         }
       }
 
-      document.getElementById('profile-card-flag').innerHTML = `<span class="fi fi-${op.country}"></span>`;
-      document.getElementById('profile-card-avatar').src = op.avatar;
+      document.getElementById('profile-card-flag').innerHTML = `<span class="fi fi-${op.country || 'ni'}"></span>`;
+      document.getElementById('profile-card-avatar').src = op.avatar || DEFAULT_AVATAR_LIBRARY[0];
       document.getElementById('profile-card-name').textContent = op.alias;
-      document.getElementById('profile-card-handle').textContent = `${op.handle} • ${op.provider}`;
-      document.getElementById('profile-card-legend').textContent = op.legend;
+      document.getElementById('profile-card-handle').textContent = `${op.handle} • ${op.provider || 'HEY'}`;
+      document.getElementById('profile-card-legend').textContent = op.legend || 'En Hey!';
 
       document.getElementById('profile-banner-upload-btn').classList.toggle('hidden', !isSelf);
       document.getElementById('profile-avatar-upload-badge').classList.toggle('hidden', !isSelf);
       document.getElementById('profile-legend-edit-icon').classList.toggle('hidden', !isSelf);
       document.getElementById('profile-own-controls').classList.toggle('hidden', !isSelf);
 
+      const isFriend = !isSelf && currentUser.friends.includes(op.uid || op.id);
       const actionsEl = document.getElementById('profile-card-actions');
-      if (actionsEl) {
-        actionsEl.innerHTML = isSelf
-          ? `<button type="button" onclick="openEditProfilePage()" class="px-3.5 py-1.5 rounded-full bg-[#EDF1F4] hover:bg-[#DCE2E6] text-[#13181C] text-xs font-bold cursor-pointer">Edit Profile</button>`
-          : `<button type="button" onclick="closeProfileModal(); openPrivateChat('${op.id}');" class="px-3.5 py-1.5 rounded-full bg-[#13181C] text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-paper-plane"></i></button>`;
+      if (isSelf) {
+        actionsEl.innerHTML = `<button onclick="openEditProfilePage()" class="px-3.5 py-1.5 rounded-full bg-[#EDF1F4] hover:bg-[#DCE2E6] text-[#13181C] text-xs font-bold cursor-pointer">Edit Profile</button>`;
+      } else if (isFriend) {
+        actionsEl.innerHTML = `<button onclick="closeProfileModal(); openPrivateChat('${op.uid || op.id}');" class="px-3.5 py-1.5 rounded-full bg-[#13181C] text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-paper-plane mr-1"></i>Chat</button>`;
+      } else {
+        actionsEl.innerHTML = `<button onclick="triggerFriendRequest('${op.uid || op.id}')" class="px-3.5 py-1.5 rounded-full bg-[#00A878] text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-user-plus mr-1"></i>Agregar</button>`;
       }
 
-      const userReels = feedPosts.filter(p => p.userId === op.id);
-      document.getElementById('profile-stat-likes').textContent = userReels.reduce((a, p) => a + p.likes, 0);
+      const userReels = feedPosts.filter(p => p.uid === (op.uid || currentUser.uid) || p.userId === op.id);
+      document.getElementById('profile-stat-likes').textContent = userReels.reduce((a, p) => a + (p.likes || 0), 0);
       document.getElementById('profile-stat-posts').textContent = userReels.length;
-      document.getElementById('profile-stat-friends').textContent = op.friends.length;
+      document.getElementById('profile-stat-friends').textContent = (op.friends || []).length;
 
       const strip = document.getElementById('profile-friends-strip');
       strip.innerHTML = currentUser.friends.length === 0
@@ -1425,7 +2032,7 @@
       const gridEl = document.getElementById('profile-posts-grid');
       gridEl.innerHTML = userReels.length === 0
         ? `<div class="col-span-3 py-4 text-center text-[10px] text-[#5A6772]">Sin Reels activos (24h)</div>`
-        : userReels.map(r => `<div onclick="closeProfileModal(); switchBottomTab('feed');" class="aspect-square rounded-xl overflow-hidden bg-black relative cursor-pointer"><img src="${r.mediaUrl}" class="w-full h-full object-cover"><span class="absolute bottom-1 right-1 bg-black/70 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full"><i class="fa-solid fa-heart text-[#FF2E93] mr-0.5"></i>${r.likes}</span></div>`).join('');
+        : userReels.map(r => `<div onclick="closeProfileModal(); switchBottomTab('feed');" class="aspect-square rounded-xl overflow-hidden bg-black relative cursor-pointer"><img src="${r.mediaUrl}" class="w-full h-full object-cover"><span class="absolute bottom-1 right-1 bg-black/70 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full"><i class="fa-solid fa-heart text-[#FF2E93] mr-0.5"></i>${r.likes || 0}</span></div>`).join('');
 
       modal.classList.remove('hidden');
     }
@@ -1453,9 +2060,7 @@
       if (previewEl) {
         previewEl.className = `h-24 w-full rounded-2xl ${meta.css} border border-[#222226] relative overflow-hidden flex items-end p-2.5`;
       }
-      if (labelEl) {
-        labelEl.textContent = meta.label;
-      }
+      if (labelEl) labelEl.textContent = meta.label;
       if (imgEl) {
         if (currentUser.bannerImage) {
           imgEl.src = currentUser.bannerImage;
@@ -1467,31 +2072,19 @@
     }
 
     function openEditProfilePage() {
-      const modal = document.getElementById('profile-modal');
-      if (modal) modal.classList.add('hidden');
+      closeProfileModal();
       renderEditAvatarGrid();
-      const aliasInput = document.getElementById('edit-alias-input');
-      const legendInput = document.getElementById('edit-legend-input');
-      const countrySelect = document.getElementById('edit-country-select');
-      const themeSelect = document.getElementById('edit-theme-select');
-      if (aliasInput) aliasInput.value = currentUser.alias;
-      if (legendInput) legendInput.value = currentUser.legend;
-      if (countrySelect) countrySelect.value = currentUser.country;
-      if (themeSelect) themeSelect.value = currentUser.theme || 'candies';
+      document.getElementById('edit-alias-input').value = currentUser.alias;
+      document.getElementById('edit-username-input').value = currentUser.username || currentUser.handle.replace(/^@/, '');
+      document.getElementById('edit-legend-input').value = currentUser.legend;
+      document.getElementById('edit-country-select').value = currentUser.country;
+      document.getElementById('edit-theme-select').value = currentUser.theme || 'candies';
       updateEditPageCoverPreview();
-      const editPage = document.getElementById('edit-profile-page');
-      if (editPage) {
-        editPage.classList.remove('hidden');
-        editPage.classList.add('flex');
-      }
+      document.getElementById('edit-profile-page')?.classList.remove('hidden');
     }
 
     function closeEditProfilePage() {
-      const editPage = document.getElementById('edit-profile-page');
-      if (editPage) {
-        editPage.classList.add('hidden');
-        editPage.classList.remove('flex');
-      }
+      document.getElementById('edit-profile-page')?.classList.add('hidden');
       openOperatorProfile('user_self');
     }
 
@@ -1508,26 +2101,51 @@
       setTimeout(() => document.getElementById('edit-legend-input')?.focus(), 50);
     }
 
-    function saveOwnProfileChanges() {
+    async function saveOwnProfileChanges() {
       const alias = (document.getElementById('edit-alias-input')?.value || '').trim();
+      const rawUsername = (document.getElementById('edit-username-input')?.value || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
       const legend = (document.getElementById('edit-legend-input')?.value || '').trim();
       const country = document.getElementById('edit-country-select')?.value || 'ni';
       const theme = document.getElementById('edit-theme-select')?.value || 'candies';
-      if (alias) {
-        currentUser.alias = alias.toUpperCase();
-        currentUser.handle = '@' + alias.toLowerCase().replace(/\s+/g, '_');
+
+      if (rawUsername.length < 3) {
+        triggerToast('USERNAME ÚNICO MÍNIMO 3 LETRAS');
+        return;
       }
+
+      const isLocalPreviewUid = !currentUser.uid || String(currentUser.uid).startsWith('local_');
+      if (window._fbBridge?.isReady?.() && !isLocalPreviewUid) {
+        try {
+          const res = await window._fbBridge.saveUserProfile(
+            currentUser.uid,
+            {
+              alias: (alias || currentUser.alias).toUpperCase(),
+              username: rawUsername,
+              legend,
+              country,
+              theme,
+              avatar: currentUser.avatar,
+              bannerImage: currentUser.bannerImage || null
+            },
+            currentUser.username
+          );
+          if (!res.ok) {
+            triggerToast(res.error);
+            return;
+          }
+        } catch (_) {}
+      }
+
+      if (alias) currentUser.alias = alias.toUpperCase();
+      currentUser.username = rawUsername;
+      currentUser.handle = '@' + rawUsername;
       currentUser.legend = legend;
       currentUser.country = country;
       currentUser.theme = theme;
       updateHeaderUserUI();
-      const editPage = document.getElementById('edit-profile-page');
-      if (editPage) {
-        editPage.classList.add('hidden');
-        editPage.classList.remove('flex');
-      }
+      document.getElementById('edit-profile-page')?.classList.add('hidden');
       openOperatorProfile('user_self');
-      triggerToast('PERFIL ACTUALIZADO');
+      triggerToast(`PERFIL GUARDADO (${currentUser.handle})`);
     }
 
     function handleProfileAvatarUpload(e) {
@@ -1555,7 +2173,7 @@
 
     function renderFeedPosts() {
       const now = Date.now();
-      feedPosts = feedPosts.filter(p => (now - p.createdAt) < TWENTY_FOUR_HOURS_MS);
+      feedPosts = feedPosts.filter(p => (now - (p.createdAtMs || p.createdAt || now)) < TWENTY_FOUR_HOURS_MS);
       const container = document.getElementById('feed-posts-list');
       if (!container) return;
 
@@ -1571,7 +2189,8 @@
       }
 
       container.innerHTML = feedPosts.map(post => {
-        const author = operatorsDB[post.userId] || currentUser;
+        const authorAlias = post.alias || currentUser.alias;
+        const authorAvatar = post.avatar || currentUser.avatar;
         return `
           <article class="reel-snap-item w-full h-full relative bg-black flex items-center justify-center overflow-hidden">
             <img src="${post.mediaUrl}" alt="Reel" class="w-full h-full object-cover">
@@ -1579,13 +2198,13 @@
               <button onclick="togglePostLike('${post.id}')" class="w-11 h-11 rounded-full bg-black/55 border border-white/20 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-heart text-lg ${post.likedByMe ? 'text-[#FF2E93]' : 'text-white'}"></i>
               </button>
-              <span class="text-[11px] font-bold text-white">${post.likes}</span>
+              <span class="text-[11px] font-bold text-white">${post.likes || 0}</span>
             </div>
             <div class="absolute left-3.5 right-16 bottom-5 z-10 space-y-1">
               <div class="flex items-center gap-2">
-                <img src="${author.avatar}" class="w-9 h-9 rounded-full object-cover border-2 border-white">
+                <img src="${authorAvatar}" class="w-9 h-9 rounded-full object-cover border-2 border-white">
                 <div>
-                  <div class="text-xs font-extrabold text-white">${author.alias}</div>
+                  <div class="text-xs font-extrabold text-white">${escapeHtml(authorAlias)}</div>
                   <div class="text-[9px] font-bold text-[#00D395]">ACTIVO 24H</div>
                 </div>
               </div>
@@ -1600,7 +2219,7 @@
       const post = feedPosts.find(p => p.id === postId);
       if (!post) return;
       post.likedByMe = !post.likedByMe;
-      post.likes += post.likedByMe ? 1 : -1;
+      post.likes = (post.likes || 0) + (post.likedByMe ? 1 : -1);
       renderFeedPosts();
     }
 
@@ -1632,7 +2251,7 @@
       document.getElementById('feed-img-preview-box').classList.add('hidden');
     }
 
-    function publishNewPost() {
+    async function publishNewPost() {
       const elapsed = Date.now() - lastPostTimestamp;
       if (lastPostTimestamp > 0 && elapsed < ONE_HOUR_MS) {
         triggerToast(`ESPERA ${Math.ceil((ONE_HOUR_MS - elapsed) / 60000)}M`);
@@ -1644,24 +2263,40 @@
       }
 
       const caption = (document.getElementById('reel-caption-input')?.value || '').trim();
-      const createdAt = Date.now();
-      feedPosts.unshift({
-        id: 'reel_' + createdAt,
+      const createdAtMs = Date.now();
+      const newReel = {
+        uid: currentUser.uid || 'user_self',
         userId: 'user_self',
+        alias: currentUser.alias,
+        avatar: currentUser.avatar,
         mediaUrl: draftReelMediaUrl,
         mediaType: draftReelMediaType,
         caption,
         likes: 1,
-        likedByMe: true,
-        createdAt
-      });
-      lastPostTimestamp = createdAt;
+        createdAtMs
+      };
+
+      const isLocalPreviewUid = !currentUser.uid || String(currentUser.uid).startsWith('local_');
+      let publishedRemote = false;
+      if (window._fbBridge?.isReady?.() && !isLocalPreviewUid) {
+        try {
+          await window._fbBridge.publishReel(newReel);
+          publishedRemote = true;
+        } catch (_) {}
+      }
+
+      if (!publishedRemote) {
+        feedPosts.unshift({ id: 'reel_' + createdAtMs, likedByMe: true, ...newReel });
+      }
+
+      lastPostTimestamp = createdAtMs;
       document.getElementById('reel-caption-input').value = '';
       removeFeedAttachment();
       closeReelComposerSheet();
       switchBottomTab('feed');
       renderFeedPosts();
       updateCooldownTimer();
+      triggerToast('REEL PUBLICADO (24H)');
     }
 
     function updateCooldownTimer() {
@@ -1688,8 +2323,9 @@
       renderDirectoryList();
       renderChatMessages();
       renderFeedPosts();
+      renderNotificationsUI();
       updateCooldownTimer();
-      revealLandingAuthOptions();
+      setTimeout(() => revealLandingAuthOptions(), 250);
     };
   </script>
 </body>
