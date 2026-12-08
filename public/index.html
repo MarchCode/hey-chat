@@ -346,11 +346,6 @@
           </svg>
           <span>Continue with Google</span>
         </button>
-
-        <button type="button" onclick="loginWithSocial('Facebook')" class="w-full bg-[#1877F2] hover:bg-[#166FE5] text-white font-ui font-semibold text-xs py-2.5 px-5 rounded-xl flex items-center justify-center gap-3 transition active:scale-[0.98] cursor-pointer shadow-md">
-          <i class="fa-brands fa-facebook text-base"></i>
-          <span>Continue with Facebook</span>
-        </button>
       </div>
     </section>
 
@@ -826,7 +821,6 @@
       getAuth,
       onAuthStateChanged,
       GoogleAuthProvider,
-      FacebookAuthProvider,
       signInWithPopup,
       signInWithRedirect,
       getRedirectResult,
@@ -892,16 +886,6 @@
       signInGoogle: async () => {
         if (!fbAuth) return null;
         const provider = new GoogleAuthProvider();
-        if (isCapacitorNative()) {
-          await signInWithRedirect(fbAuth, provider);
-          return null;
-        }
-        return await signInWithPopup(fbAuth, provider);
-      },
-
-      signInFacebook: async () => {
-        if (!fbAuth) return null;
-        const provider = new FacebookAuthProvider();
         if (isCapacitorNative()) {
           await signInWithRedirect(fbAuth, provider);
           return null;
@@ -1371,7 +1355,7 @@
       const providerId = fbUser?.providerData?.[0]?.providerId || (fbUser?.isAnonymous ? 'guest' : 'email');
       currentUser.provider = providerId.includes('google')
         ? 'GOOGLE'
-        : (providerId.includes('facebook') ? 'FACEBOOK' : (fbUser?.isAnonymous ? 'GUEST' : 'EMAIL'));
+        : (fbUser?.isAnonymous ? 'GUEST' : 'EMAIL');
 
       const rawName = fbUser?.displayName || (fbUser?.email ? fbUser.email.split('@')[0] : currentUser.alias);
       currentUser.alias = String(rawName).toUpperCase().slice(0, 16);
@@ -1499,9 +1483,7 @@
     async function loginWithSocial(provider) {
       try {
         if (window._fbBridge?.isReady?.()) {
-          const result = provider === 'Google'
-            ? await window._fbBridge.signInGoogle()
-            : await window._fbBridge.signInFacebook();
+          const result = await window._fbBridge.signInGoogle();
           if (result?.user) {
             await applyAuthenticatedUser(result.user);
             triggerToast(`AUTENTICADO VÍA ${provider.toUpperCase()}`);
@@ -1510,8 +1492,7 @@
         }
       } catch (err) {
         if (isSandboxAuthError(err)) {
-          const mockName = provider === 'Google' ? 'GOOGLE_USER' : 'FB_USER';
-          await applyAuthenticatedUser({ displayName: mockName });
+          await applyAuthenticatedUser({ displayName: 'GOOGLE_USER' });
           triggerToast(`PREVIEW // ${provider.toUpperCase()}`);
           return;
         }
