@@ -299,6 +299,8 @@
       </div>
 
       <div id="landing-auth-box" class="hidden w-full max-w-[310px] space-y-2.5 relative z-10 pb-2">
+        <div id="auth-error-banner" class="hidden bg-[#240B10] border border-[#F87171]/60 text-[#FCA5A5] rounded-xl px-3 py-2 text-[11px] leading-snug font-ui break-words"></div>
+
         <form id="email-auth-form" onsubmit="loginWithEmailPassword(event)" class="space-y-2 pb-1">
           <input
             id="auth-email-input"
@@ -759,9 +761,12 @@
           <label class="text-[10px] font-bold text-[#00D395] block mb-1">USERNAME ÚNICO (@HANDLE PARA BUSCARTE)</label>
           <div class="relative flex items-center">
             <span class="absolute left-3.5 text-xs font-bold text-[#00D395]">@</span>
-            <input id="edit-username-input" type="text" maxlength="18" placeholder="tu_usuario_unico" class="w-full bg-[#111114] border border-[#00D395]/50 focus:border-[#00D395] rounded-xl pl-7 pr-3.5 py-2 text-xs font-ui outline-none text-white lowercase">
+            <input id="edit-username-input" type="text" maxlength="18" oninput="checkUsernameAvailabilityLive()" placeholder="tu_usuario_unico" class="w-full bg-[#111114] border border-[#00D395]/50 focus:border-[#00D395] rounded-xl pl-7 pr-3.5 py-2 text-xs font-ui outline-none text-white lowercase">
           </div>
-          <p class="text-[10px] text-[#64748B] mt-1">Solo letras minúsculas, números y guion bajo (3–18 caracteres).</p>
+          <div class="flex items-center justify-between gap-2 mt-1">
+            <p class="text-[10px] text-[#64748B]">Solo letras minúsculas, números y guion bajo (3–18 caracteres).</p>
+            <span id="username-availability-status" class="text-[10px] font-bold text-[#64748B] shrink-0"></span>
+          </div>
         </div>
 
         <div>
@@ -864,6 +869,25 @@
     let notifUnsub = null;
     let profileUnsub = null;
     let reelsUnsub = null;
+    let usernameCheckTimer = null;
+
+    function withTimeout(promise, ms = 4000) {
+      return Promise.race([
+        promise.catch((err) => {
+          throw err;
+        }),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("FIRESTORE_TIMEOUT")), ms))
+      ]);
+    }
+
+    function normalizeUsername(rawHandle) {
+      return String(rawHandle || "")
+        .replace(/^@/, "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_]/g, "")
+        .slice(0, 18);
+    }
 
     try {
       const app = initializeApp(DEFAULT_HEY_FIREBASE_CONFIG);
@@ -894,7 +918,10 @@
         try {
           return await signInWithPopup(fbAuth, provider);
         } catch (err) {
-          if (err?.code === "auth/popup-blocked" || err?.code === "auth/cancelled-popup-request") {
+          if (fbAuth.currentUser) {
+            return { user: fbAuth.currentUser };
+          }
+          if (err?.code === "auth/popup-blocked") {
             await signInWithRedirect(fbAuth, provider);
             return null;
           }
@@ -918,130 +945,180 @@
         if (activeMsgUnsub) { activeMsgUnsub(); activeMsgUnsub = null; }
         if (notifUnsub) { notifUnsub(); notifUnsub = null; }
         if (profileUnsub) { profileUnsub(); profileUnsub = null; }
-        if (fbAuth) await signOut(fbAuth);
+        if (fbAuth) await signOut(fbAuth).catch(() => {});
+      },
+
+      isUsernameTaken: async (rawHandle, excludeUid = null) => {
+        const clean = normalizeUsername(rawHandle);
+        if (!fbDb || clean.length < 3) return { taken: false, clean };
+
+        try {
+          const unameSnap = await withTimeout(getDoc(doc(fbDb, "usernames", clean)), 3500);
+          if (unameSnap.exists()) {
+            const ownerUid = unameSnap.data()?.uid;
+            if (!excludeUid || ownerUid !== excludeUid) {
+              return { taken: true, clean };
+            }
+          }
+
+          const q = query(collection(fbDb, "users"), where("username", "==", clean), limit(1));
+          const qSnap = await withTimeout(getDocs(q), 3500);
+          if (!qSnap.empty) {
+            const foundDoc = qSnap.docs[0];
+            if (!excludeUid || foundDoc.id !== excludeUid) {
+              return { taken: true, clean };
+            }
+          }
+        } catch (_) {}
+
+        return { taken: false, clean };
       },
 
       ensureUserProfile: async (fbUser, localUser) => {
         if (!fbDb || !fbUser?.uid) return null;
         const uid = fbUser.uid;
         const userRef = doc(fbDb, "users", uid);
-        const snap = await getDoc(userRef);
+        const snap = await withTimeout(getDoc(userRef), 4500);
 
         if (snap.exists()) {
-          return { uid, ...snap.data() };
+          const existing = { uid, ...snap.data() };
+          if (existing.username) {
+            await setDoc(doc(fbDb, "usernames", existing.username), {
+              uid,
+              handle: existing.username,
+              updatedAt: serverTimestamp()
+            }, { merge: true }).catch(() => {});
+          }
+          return existing;
         }
 
-        const baseHandle = (localUser.handle || "@op_" + uid.slice(0, 5))
-          .replace(/^@/, "")
-          .toLowerCase()
-          .replace(/[^a-z0-9_]/g, "_")
-          .slice(0, 14) || ("op_" + uid.slice(0, 5).toLowerCase());
-
-        for (let attempt = 0; attempt < 5; attempt++) {
+        const baseHandle = normalizeUsername(localUser.handle || ("op_" + uid.slice(0, 6))).slice(0, 14) || ("op_" + uid.slice(0, 6));
+        for (let attempt = 0; attempt < 6; attempt++) {
           const candidate = attempt === 0 ? baseHandle : `${baseHandle.slice(0, 11)}_${Math.floor(10 + Math.random() * 89)}`;
           try {
-            await runTransaction(fbDb, async (tx) => {
-              const unameRef = doc(fbDb, "usernames", candidate);
-              const uSnap = await tx.get(unameRef);
-              if (uSnap.exists() && uSnap.data().uid !== uid) {
-                throw new Error("TAKEN");
-              }
-              tx.set(unameRef, { uid, handle: candidate, updatedAt: serverTimestamp() });
-              tx.set(userRef, {
-                uid,
-                alias: localUser.alias,
-                username: candidate,
-                handle: "@" + candidate,
-                provider: localUser.provider,
-                country: localUser.country || "ni",
-                theme: localUser.theme || "candies",
-                avatar: localUser.avatar,
-                bannerImage: localUser.bannerImage || null,
-                legend: localUser.legend,
-                friends: [],
-                updatedAt: serverTimestamp()
-              });
-            });
-            break;
-          } catch (_) {}
+            await withTimeout(
+              runTransaction(fbDb, async (tx) => {
+                const unameRef = doc(fbDb, "usernames", candidate);
+                const uSnap = await tx.get(unameRef);
+                if (uSnap.exists() && uSnap.data()?.uid !== uid) {
+                  throw new Error("USERNAME_TAKEN");
+                }
+                tx.set(unameRef, { uid, handle: candidate, updatedAt: serverTimestamp() });
+                tx.set(userRef, {
+                  uid,
+                  alias: localUser.alias,
+                  username: candidate,
+                  handle: "@" + candidate,
+                  provider: localUser.provider,
+                  country: localUser.country || "ni",
+                  theme: localUser.theme || "candies",
+                  avatar: localUser.avatar,
+                  bannerImage: localUser.bannerImage || null,
+                  legend: localUser.legend,
+                  friends: [],
+                  updatedAt: serverTimestamp()
+                });
+              }),
+              4500
+            );
+            const createdSnap = await getDoc(userRef);
+            return createdSnap.exists() ? { uid, ...createdSnap.data() } : null;
+          } catch (err) {
+            if (err?.message === "USERNAME_TAKEN" && attempt < 5) continue;
+            throw err;
+          }
         }
-
-        const created = await getDoc(userRef);
-        return created.exists() ? { uid, ...created.data() } : null;
+        return null;
       },
 
       saveUserProfile: async (uid, updates, oldUsername) => {
         if (!fbDb || !uid) return { ok: true };
-        const cleanUsername = String(updates.username || "")
-          .replace(/^@/, "")
-          .toLowerCase()
-          .replace(/[^a-z0-9_]/g, "");
+        const cleanUsername = normalizeUsername(updates.username);
 
         if (cleanUsername.length < 3) {
           return { ok: false, error: "USERNAME MÍNIMO 3 CARACTERES" };
         }
 
         try {
-          await runTransaction(fbDb, async (tx) => {
-            const newUnameRef = doc(fbDb, "usernames", cleanUsername);
-            const newSnap = await tx.get(newUnameRef);
-            if (newSnap.exists() && newSnap.data().uid !== uid) {
-              throw new Error("USERNAME YA ESTÁ EN USO");
-            }
-
-            if (oldUsername && oldUsername !== cleanUsername) {
-              const oldUnameRef = doc(fbDb, "usernames", oldUsername);
-              const oldSnap = await tx.get(oldUnameRef);
-              if (oldSnap.exists() && oldSnap.data().uid === uid) {
-                tx.delete(oldUnameRef);
+          await withTimeout(
+            runTransaction(fbDb, async (tx) => {
+              const newUnameRef = doc(fbDb, "usernames", cleanUsername);
+              const newSnap = await tx.get(newUnameRef);
+              if (newSnap.exists() && newSnap.data()?.uid !== uid) {
+                throw new Error("ESE @USERNAME YA EXISTE, ELIGE OTRO");
               }
-            }
 
-            tx.set(newUnameRef, { uid, handle: cleanUsername, updatedAt: serverTimestamp() });
-            tx.set(doc(fbDb, "users", uid), {
-              ...updates,
-              username: cleanUsername,
-              handle: "@" + cleanUsername,
-              updatedAt: serverTimestamp()
-            }, { merge: true });
-          });
+              const existingUsersQuery = query(collection(fbDb, "users"), where("username", "==", cleanUsername), limit(2));
+              const existingUsersSnap = await getDocs(existingUsersQuery);
+              const conflictingUser = existingUsersSnap.docs.find((d) => d.id !== uid);
+              if (conflictingUser) {
+                throw new Error("ESE @USERNAME YA EXISTE, ELIGE OTRO");
+              }
+
+              const cleanOld = normalizeUsername(oldUsername);
+              if (cleanOld && cleanOld !== cleanUsername) {
+                const oldUnameRef = doc(fbDb, "usernames", cleanOld);
+                const oldSnap = await tx.get(oldUnameRef);
+                if (oldSnap.exists() && oldSnap.data()?.uid === uid) {
+                  tx.delete(oldUnameRef);
+                }
+              }
+
+              tx.set(newUnameRef, { uid, handle: cleanUsername, updatedAt: serverTimestamp() });
+              tx.set(doc(fbDb, "users", uid), {
+                ...updates,
+                username: cleanUsername,
+                handle: "@" + cleanUsername,
+                updatedAt: serverTimestamp()
+              }, { merge: true });
+            }),
+            4500
+          );
           return { ok: true, username: cleanUsername };
         } catch (err) {
-          return { ok: false, error: err?.message || "ERROR AL GUARDAR" };
+          return { ok: false, error: err?.message || "ERROR AL GUARDAR @USERNAME" };
         }
       },
 
       findUserByUsername: async (rawHandle) => {
         if (!fbDb) return null;
-        const clean = String(rawHandle || "").replace(/^@/, "").trim().toLowerCase();
+        const clean = normalizeUsername(rawHandle);
         if (!clean) return null;
 
-        const unameSnap = await getDoc(doc(fbDb, "usernames", clean));
-        if (unameSnap.exists()) {
-          const targetUid = unameSnap.data().uid;
-          const userSnap = await getDoc(doc(fbDb, "users", targetUid));
-          if (userSnap.exists()) return { uid: targetUid, ...userSnap.data() };
-        }
+        try {
+          const unameSnap = await withTimeout(getDoc(doc(fbDb, "usernames", clean)), 3500);
+          if (unameSnap.exists()) {
+            const targetUid = unameSnap.data()?.uid;
+            if (targetUid) {
+              const userSnap = await withTimeout(getDoc(doc(fbDb, "users", targetUid)), 3500);
+              if (userSnap.exists()) return { uid: targetUid, ...userSnap.data() };
+            }
+          }
 
-        const q = query(collection(fbDb, "users"), where("username", "==", clean), limit(1));
-        const qSnap = await getDocs(q);
-        if (!qSnap.empty) {
-          const d = qSnap.docs[0];
-          return { uid: d.id, ...d.data() };
-        }
+          const q = query(collection(fbDb, "users"), where("username", "==", clean), limit(1));
+          const qSnap = await withTimeout(getDocs(q), 3500);
+          if (!qSnap.empty) {
+            const d = qSnap.docs[0];
+            return { uid: d.id, ...d.data() };
+          }
+        } catch (_) {}
         return null;
       },
 
       fetchUserByUid: async (targetUid) => {
         if (!fbDb || !targetUid) return null;
-        const s = await getDoc(doc(fbDb, "users", targetUid));
-        return s.exists() ? { uid: targetUid, ...s.data() } : null;
+        try {
+          const s = await withTimeout(getDoc(doc(fbDb, "users", targetUid)), 3500);
+          return s.exists() ? { uid: targetUid, ...s.data() } : null;
+        } catch (_) {
+          return null;
+        }
       },
 
       sendFriendRequest: async (fromUser, toUser) => {
-        if (!fbDb || !fromUser?.uid || !toUser?.uid) return;
+        if (!fbDb || !fromUser?.uid || !toUser?.uid) return false;
         const notifRef = doc(fbDb, "users", toUser.uid, "notifications", `fr_${fromUser.uid}`);
-        await setDoc(notifRef, {
+        await withTimeout(setDoc(notifRef, {
           type: "friend_request",
           status: "pending",
           fromUid: fromUser.uid,
@@ -1052,22 +1129,23 @@
           message: `${fromUser.alias} (${fromUser.handle}) te envió una solicitud de amistad`,
           read: false,
           createdAt: serverTimestamp()
-        });
+        }), 4000);
+        return true;
       },
 
       acceptFriendRequest: async (myUser, notif) => {
-        if (!fbDb || !myUser?.uid || !notif?.fromUid) return;
-        await updateDoc(doc(fbDb, "users", myUser.uid), {
+        if (!fbDb || !myUser?.uid || !notif?.fromUid) return false;
+        await withTimeout(setDoc(doc(fbDb, "users", myUser.uid), {
           friends: arrayUnion(notif.fromUid)
-        });
-        await updateDoc(doc(fbDb, "users", notif.fromUid), {
+        }, { merge: true }), 4000);
+        await withTimeout(setDoc(doc(fbDb, "users", notif.fromUid), {
           friends: arrayUnion(myUser.uid)
-        });
-        await updateDoc(doc(fbDb, "users", myUser.uid, "notifications", notif.id), {
+        }, { merge: true }), 4000);
+        await withTimeout(updateDoc(doc(fbDb, "users", myUser.uid, "notifications", notif.id), {
           status: "accepted",
           read: true
-        });
-        await addDoc(collection(fbDb, "users", notif.fromUid, "notifications"), {
+        }), 4000);
+        await withTimeout(addDoc(collection(fbDb, "users", notif.fromUid, "notifications"), {
           type: "friend_accepted",
           fromUid: myUser.uid,
           fromAlias: myUser.alias,
@@ -1076,12 +1154,13 @@
           message: `${myUser.alias} (${myUser.handle}) aceptó tu solicitud de amistad`,
           read: false,
           createdAt: serverTimestamp()
-        });
+        }), 4000);
+        return true;
       },
 
       declineFriendRequest: async (myUid, notifId) => {
         if (!fbDb || !myUid || !notifId) return;
-        await deleteDoc(doc(fbDb, "users", myUid, "notifications", notifId));
+        await withTimeout(deleteDoc(doc(fbDb, "users", myUid, "notifications", notifId)), 4000);
       },
 
       subscribeNotifications: (uid, onUpdate) => {
@@ -1097,7 +1176,7 @@
       markAllNotificationsRead: async (uid, notifIds) => {
         if (!fbDb || !uid) return;
         for (const id of notifIds) {
-          await updateDoc(doc(fbDb, "users", uid, "notifications", id), { read: true }).catch(() => {});
+          updateDoc(doc(fbDb, "users", uid, "notifications", id), { read: true }).catch(() => {});
         }
       },
 
@@ -1112,7 +1191,7 @@
       subscribeRoomMessages: (roomId, onMessages) => {
         if (!fbDb || !roomId) return;
         if (activeMsgUnsub) activeMsgUnsub();
-        const q = query(collection(fbDb, "rooms", roomId, "messages"), orderBy("createdAt", "asc"), limit(80));
+        const q = query(collection(fbDb, "rooms", roomId, "messages"), orderBy("createdAt", "asc"), limit(100));
         activeMsgUnsub = onSnapshot(q, (snap) => {
           const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           onMessages(list);
@@ -1120,9 +1199,10 @@
       },
 
       sendRoomMessage: async (roomId, sender, text) => {
-        if (!fbDb || !roomId) return;
-        await addDoc(collection(fbDb, "rooms", roomId, "messages"), {
-          uid: sender.uid,
+        if (!fbDb || !roomId) return false;
+        const senderUid = sender.uid || fbAuth?.currentUser?.uid || "user_self";
+        await withTimeout(addDoc(collection(fbDb, "rooms", roomId, "messages"), {
+          uid: senderUid,
           alias: sender.alias,
           handle: sender.handle,
           avatar: sender.avatar,
@@ -1130,14 +1210,15 @@
           text,
           time: new Date().toTimeString().slice(0, 5),
           createdAt: serverTimestamp()
-        });
+        }), 4000);
+        return true;
       },
 
       subscribePrivateMessages: (myUid, peerUid, onMessages) => {
         if (!fbDb || !myUid || !peerUid) return;
         if (activeMsgUnsub) activeMsgUnsub();
         const pairId = getDmPairId(myUid, peerUid);
-        const q = query(collection(fbDb, "dms", pairId, "messages"), orderBy("createdAt", "asc"), limit(80));
+        const q = query(collection(fbDb, "dms", pairId, "messages"), orderBy("createdAt", "asc"), limit(100));
         activeMsgUnsub = onSnapshot(q, (snap) => {
           const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           onMessages(list);
@@ -1145,9 +1226,9 @@
       },
 
       sendPrivateMessage: async (sender, peerUid, text) => {
-        if (!fbDb || !sender?.uid || !peerUid) return;
+        if (!fbDb || !sender?.uid || !peerUid) return false;
         const pairId = getDmPairId(sender.uid, peerUid);
-        await addDoc(collection(fbDb, "dms", pairId, "messages"), {
+        await withTimeout(addDoc(collection(fbDb, "dms", pairId, "messages"), {
           uid: sender.uid,
           alias: sender.alias,
           handle: sender.handle,
@@ -1156,9 +1237,9 @@
           text,
           time: new Date().toTimeString().slice(0, 5),
           createdAt: serverTimestamp()
-        });
+        }), 4000);
 
-        await addDoc(collection(fbDb, "users", peerUid, "notifications"), {
+        addDoc(collection(fbDb, "users", peerUid, "notifications"), {
           type: "dm_message",
           fromUid: sender.uid,
           fromAlias: sender.alias,
@@ -1167,7 +1248,8 @@
           message: `${sender.alias}: ${text.slice(0, 55)}`,
           read: false,
           createdAt: serverTimestamp()
-        });
+        }).catch(() => {});
+        return true;
       },
 
       subscribeReels: (onReels) => {
@@ -1182,7 +1264,7 @@
 
       publishReel: async (reel) => {
         if (!fbDb) return;
-        await addDoc(collection(fbDb, "reels"), reel);
+        await withTimeout(addDoc(collection(fbDb, "reels"), reel), 4000);
       }
     };
 
@@ -1209,7 +1291,7 @@
         } else {
           window._pendingRevealAuth = true;
         }
-      }, 300);
+      }, 200);
     }
   </script>
 
@@ -1312,8 +1394,23 @@
       textEl.textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
     }
+
+    function showAuthError(msg) {
+      revealLandingAuthOptions();
+      const banner = document.getElementById('auth-error-banner');
+      if (!banner) return;
+      if (!msg) {
+        banner.textContent = '';
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    window.showAuthError = showAuthError;
 
     function updateHeaderUserUI() {
       const hAvatar = document.getElementById('header-user-avatar');
@@ -1358,42 +1455,32 @@
       renderPrivateInbox();
     }
 
-    async function applyAuthenticatedUser(fbUser) {
-      currentUser.isAuthenticated = true;
-      currentUser.uid = fbUser?.uid || ('local_' + Date.now());
-      const providerId = fbUser?.providerData?.[0]?.providerId || (fbUser?.isAnonymous ? 'guest' : 'email');
-      currentUser.provider = providerId.includes('google')
-        ? 'GOOGLE'
-        : (fbUser?.isAnonymous ? 'GUEST' : 'EMAIL');
+    function startBackgroundSync(fbUser) {
+      if (!window._fbBridge?.isReady?.() || !fbUser?.uid) return;
+      const uid = fbUser.uid;
 
-      const rawName = fbUser?.displayName || (fbUser?.email ? fbUser.email.split('@')[0] : currentUser.alias);
-      currentUser.alias = String(rawName).toUpperCase().slice(0, 16);
-      const cleanU = String(rawName).toLowerCase().replace(/[^a-z0-9_]+/g, '_').slice(0, 14) || ('op_' + currentUser.uid.slice(0, 5));
-      currentUser.username = cleanU;
-      currentUser.handle = '@' + cleanU;
-      if (fbUser?.photoURL) currentUser.avatar = fbUser.photoURL;
+      window._fbBridge.ensureUserProfile(fbUser, currentUser).then((dbProfile) => {
+        if (!dbProfile) return;
+        currentUser.alias = dbProfile.alias || currentUser.alias;
+        currentUser.username = dbProfile.username || currentUser.username;
+        currentUser.handle = dbProfile.handle || ('@' + currentUser.username);
+        currentUser.country = dbProfile.country || currentUser.country;
+        currentUser.theme = dbProfile.theme || currentUser.theme;
+        currentUser.avatar = dbProfile.avatar || currentUser.avatar;
+        currentUser.bannerImage = dbProfile.bannerImage || null;
+        currentUser.legend = dbProfile.legend || currentUser.legend;
+        currentUser.friends = dbProfile.friends || [];
+        updateHeaderUserUI();
+        hydrateFriendsFromFirestore(currentUser.friends);
+      }).catch(() => {});
 
-      if (window._fbBridge?.isReady?.() && fbUser?.uid) {
-        const dbProfile = await window._fbBridge.ensureUserProfile(fbUser, currentUser);
-        if (dbProfile) {
-          currentUser.alias = dbProfile.alias || currentUser.alias;
-          currentUser.username = dbProfile.username || currentUser.username;
-          currentUser.handle = dbProfile.handle || ('@' + currentUser.username);
-          currentUser.country = dbProfile.country || currentUser.country;
-          currentUser.theme = dbProfile.theme || currentUser.theme;
-          currentUser.avatar = dbProfile.avatar || currentUser.avatar;
-          currentUser.bannerImage = dbProfile.bannerImage || null;
-          currentUser.legend = dbProfile.legend || currentUser.legend;
-          currentUser.friends = dbProfile.friends || [];
-          await hydrateFriendsFromFirestore(currentUser.friends);
-        }
-
-        window._fbBridge.subscribeUserProfile(fbUser.uid, async (liveProf) => {
+      try {
+        window._fbBridge.subscribeUserProfile(uid, (liveProf) => {
           currentUser.friends = liveProf.friends || [];
-          await hydrateFriendsFromFirestore(currentUser.friends);
+          hydrateFriendsFromFirestore(currentUser.friends);
         });
 
-        window._fbBridge.subscribeNotifications(fbUser.uid, (items) => {
+        window._fbBridge.subscribeNotifications(uid, (items) => {
           userNotifications = items;
           renderNotificationsUI();
           const newest = items[0];
@@ -1407,9 +1494,32 @@
           feedPosts = items;
           renderFeedPosts();
         });
+      } catch (_) {}
+    }
+
+    function applyAuthenticatedUser(fbUser) {
+      if (!fbUser) return;
+      if (currentUser.isAuthenticated && currentUser.uid === fbUser.uid) {
+        return;
       }
 
+      showAuthError('');
+      currentUser.isAuthenticated = true;
+      currentUser.uid = fbUser.uid || ('local_' + Date.now());
+      const providerId = fbUser?.providerData?.[0]?.providerId || (fbUser?.isAnonymous ? 'guest' : 'email');
+      currentUser.provider = providerId.includes('google')
+        ? 'GOOGLE'
+        : (fbUser?.isAnonymous ? 'GUEST' : 'EMAIL');
+
+      const rawName = fbUser?.displayName || (fbUser?.email ? fbUser.email.split('@')[0] : currentUser.alias);
+      currentUser.alias = String(rawName).toUpperCase().slice(0, 16);
+      const cleanU = String(rawName).toLowerCase().replace(/[^a-z0-9_]+/g, '_').slice(0, 14) || ('op_' + currentUser.uid.slice(0, 5));
+      currentUser.username = cleanU;
+      currentUser.handle = '@' + cleanU;
+      if (fbUser?.photoURL) currentUser.avatar = fbUser.photoURL;
+
       enterGlobalAsGuest(true);
+      startBackgroundSync(fbUser);
     }
 
     window.applyAuthenticatedUser = applyAuthenticatedUser;
@@ -1450,8 +1560,6 @@
       return (
         code === 'auth/unauthorized-domain' ||
         code === 'auth/popup-blocked' ||
-        code === 'auth/popup-closed-by-user' ||
-        code === 'auth/cancelled-popup-request' ||
         code === 'auth/operation-not-allowed' ||
         code === 'auth/internal-error'
       );
@@ -1459,10 +1567,11 @@
 
     async function loginWithEmailPassword(e) {
       e.preventDefault();
+      showAuthError('');
       const email = (document.getElementById('auth-email-input')?.value || '').trim();
       const password = (document.getElementById('auth-password-input')?.value || '').trim();
       if (!email || password.length < 6) {
-        triggerToast('INGRESA EMAIL Y CONTRASEÑA (6+)');
+        showAuthError('Ingresa email y contraseña (mín. 6 caracteres).');
         return;
       }
 
@@ -1470,52 +1579,50 @@
         if (window._fbBridge?.isReady?.()) {
           const cred = await window._fbBridge.signInEmail(email, password, isSignUpEmailMode);
           if (cred?.user) {
-            await applyAuthenticatedUser(cred.user);
+            applyAuthenticatedUser(cred.user);
             triggerToast('SESIÓN INICIADA');
             return;
           }
         }
       } catch (err) {
         if (isSandboxAuthError(err)) {
-          await applyAuthenticatedUser({ email });
+          applyAuthenticatedUser({ email });
           triggerToast('PREVIEW // ACCESO CON EMAIL');
           return;
         }
-        triggerToast((err?.code || 'ERROR DE ACCESO').toUpperCase());
+        showAuthError(`${err?.code || 'auth-error'}: ${err?.message || 'Error al iniciar sesión'}`);
         return;
       }
 
-      await applyAuthenticatedUser({ email });
+      applyAuthenticatedUser({ email });
       triggerToast('SESIÓN INICIADA');
     }
 
     async function loginWithSocial(provider) {
+      showAuthError('');
       try {
         if (window._fbBridge?.isReady?.()) {
           const result = await window._fbBridge.signInGoogle();
           if (result?.user) {
-            await applyAuthenticatedUser(result.user);
+            applyAuthenticatedUser(result.user);
             triggerToast(`AUTENTICADO VÍA ${provider.toUpperCase()}`);
             return;
           }
         }
       } catch (err) {
         if (isSandboxAuthError(err)) {
-          await applyAuthenticatedUser({ displayName: 'GOOGLE_USER' });
+          applyAuthenticatedUser({ displayName: 'GOOGLE_USER' });
           triggerToast(`PREVIEW // ${provider.toUpperCase()}`);
           return;
         }
-        triggerToast((err?.code || 'ERROR DE ACCESO').toUpperCase());
+        showAuthError(`${err?.code || 'google-auth-error'}: ${err?.message || 'No se pudo iniciar sesión con Google'}`);
         return;
       }
     }
 
-    async function enterGlobalAsGuest(fromAuth = false) {
+    function enterGlobalAsGuest(fromAuth = false) {
       if (!fromAuth && window._fbBridge?.isReady?.() && !window._fbBridge.getCurrentUid()) {
-        try {
-          await window._fbBridge.signInGuest();
-          return;
-        } catch (_) {}
+        window._fbBridge.signInGuest?.().catch(() => {});
       }
       document.getElementById('landing-view').classList.add('hidden');
       const appView = document.getElementById('main-app-view');
@@ -1592,14 +1699,15 @@
       const input = document.getElementById('quick-contact-alias-input');
       const resBox = document.getElementById('username-search-result-box');
       const raw = (input?.value || '').trim();
-      if (!raw || !resBox) return;
+      const clean = normalizeUsername(raw);
+      if (!clean || !resBox) return;
 
       resBox.classList.remove('hidden');
-      resBox.innerHTML = `<div class="text-[11px] text-[#94A3B8] px-3 py-2">Buscando @${escapeHtml(raw.replace(/^@/, ''))}...</div>`;
+      resBox.innerHTML = `<div class="text-[11px] text-[#94A3B8] px-3 py-2">Buscando @${escapeHtml(clean)}...</div>`;
 
-      const found = await window._fbBridge?.findUserByUsername?.(raw);
+      const found = await window._fbBridge?.findUserByUsername?.(clean);
       if (!found) {
-        resBox.innerHTML = `<div class="text-[11px] text-[#F87171] bg-[#111114] border border-[#222226] rounded-xl px-3 py-2">No existe ningún usuario con ese @username.</div>`;
+        resBox.innerHTML = `<div class="text-[11px] text-[#F87171] bg-[#111114] border border-[#222226] rounded-xl px-3 py-2">No existe ningún usuario con @${escapeHtml(clean)}.</div>`;
         return;
       }
 
@@ -1644,74 +1752,13 @@
     async function triggerFriendRequest(targetUid) {
       const target = operatorsDB[targetUid];
       if (!target) return;
-      await window._fbBridge?.sendFriendRequest?.(currentUser, target);
-      triggerToast(`SOLICITUD ENVIADA A ${target.handle.toUpperCase()}`);
-      document.getElementById('username-search-result-box')?.classList.add('hidden');
-      document.getElementById('quick-add-contact-form')?.classList.add('hidden');
-    }
-
-    async function syncDeviceContacts() {
-      const icon = document.getElementById('sync-contacts-icon');
-      if (icon) icon.classList.add('fa-spin');
-      await hydrateFriendsFromFirestore(currentUser.friends);
-      setTimeout(() => {
-        if (icon) icon.classList.remove('fa-spin');
-        renderPrivateInbox();
-        triggerToast('AMIGOS SINCRONIZADOS');
-      }, 300);
-    }
-
-    function renderNotificationsUI() {
-      const badge = document.getElementById('notif-unread-badge');
-      const unreadCount = userNotifications.filter(n => !n.read).length;
-      if (badge) {
-        badge.textContent = unreadCount;
-        badge.classList.toggle('hidden', unreadCount === 0);
-      }
-
-      const listEl = document.getElementById('notifications-list-container');
-      if (!listEl) return;
-
-      if (userNotifications.length === 0) {
-        listEl.innerHTML = `<div class="py-10 text-center text-[11px] text-[#8E8E93]">No tienes notificaciones aún.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = userNotifications.map(n => {
-        const isPendingReq = n.type === 'friend_request' && n.status === 'pending';
-        return `
-          <div class="p-3 rounded-2xl bg-[#111114] border ${n.read ? 'border-[#1E1E22]' : 'border-[#00D395]/60'} space-y-2">
-            <div class="flex items-center gap-2.5">
-              <img src="${n.fromAvatar || DEFAULT_AVATAR_LIBRARY[0]}" class="w-9 h-9 rounded-full object-cover border border-[#00D395]/60 shrink-0">
-              <div class="flex-1 min-w-0">
-                <p class="text-xs text-white leading-snug">${escapeHtml(n.message)}</p>
-                <span class="text-[9px] text-[#64748B] uppercase">${escapeHtml(n.type.replace('_', ' '))}</span>
-              </div>
-            </div>
-            ${isPendingReq ? `
-              <div class="flex items-center gap-2 pl-11">
-                <button onclick="handleAcceptFriendReq('${n.id}')" class="px-3 py-1 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">ACEPTAR</button>
-                <button onclick="handleDeclineFriendReq('${n.id}')" class="px-3 py-1 rounded-full bg-[#1C1C21] text-[#94A3B8] text-[10px] font-bold cursor-pointer">RECHAZAR</button>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openNotificationsModal() {
-      renderNotificationsUI();
-      document.getElementById('notifications-modal')?.classList.remove('hidden');
-    }
-
-    function closeNotificationsModal() {
-      document.getElementById('notifications-modal')?.classList.add('hidden');
-    }
-
-    async function markAllNotificationsRead() {
-      const unreadIds = userNotifications.filter(n => !n.read).map(n => n.id);
-      if (unreadIds.length > 0 && currentUser.uid) {
-        await window._fbBridge?.markAllNotificationsRead?.(currentUser.uid, unreadIds);
+      try {
+        await window._fbBridge?.sendFriendRequest?.(currentUser, target);
+        triggerToast(`SOLICITUD ENVIADA A ${target.handle.toUpperCase()}`);
+        document.getElementById('username-search-result-box')?.classList.add('hidden');
+        document.getElementById('quick-add-contact-form')?.classList.add('hidden');
+      } catch (_) {
+        triggerToast('ERROR DE CONEXIÓN AL ENVIAR SOLICITUD');
       }
     }
 
@@ -1775,6 +1822,16 @@
       }).join('');
     }
 
+    function backToPrivateInbox() {
+      activeRoomId = null;
+      activePeerId = null;
+      document.getElementById('active-thread-view').classList.add('hidden');
+      document.getElementById('active-thread-view').classList.remove('flex');
+      document.getElementById('private-inbox-view').classList.remove('hidden');
+      document.getElementById('private-inbox-view').classList.add('flex');
+      renderPrivateInbox();
+    }
+
     function handleThreadBack() {
       if (activeChatMode === 'public') switchBottomTab('countries');
       else backToPrivateInbox();
@@ -1786,15 +1843,16 @@
       }
     }
 
-    function backToPrivateInbox() {
-      document.getElementById('active-thread-view').classList.add('hidden');
-      document.getElementById('active-thread-view').classList.remove('flex');
-      document.getElementById('private-inbox-view').classList.remove('hidden');
-      document.getElementById('private-inbox-view').classList.add('flex');
-      renderPrivateInbox();
+    function syncDeviceContacts() {
+      const icon = document.getElementById('sync-contacts-icon');
+      icon?.classList.add('fa-spin');
+      hydrateFriendsFromFirestore(currentUser.friends).finally(() => {
+        setTimeout(() => icon?.classList.remove('fa-spin'), 450);
+        triggerToast('CONTACTOS SINCRONIZADOS');
+      });
     }
 
-    function openPrivateChat(peerId) {
+    async function openPrivateChat(peerId) {
       const peer = operatorsDB[peerId];
       if (!peer) return;
       activeChatMode = 'private';
@@ -1814,8 +1872,17 @@
       document.getElementById('active-room-flag').innerHTML = `<span class="flag-circle-sm"><span class="fi fi-${peer.country}"></span></span>`;
       document.getElementById('active-thread-status').classList.add('hidden');
 
-      if (window._fbBridge?.isReady?.() && currentUser.uid) {
-        window._fbBridge.subscribePrivateMessages(currentUser.uid, peerId, (msgs) => {
+      let myUid = currentUser.uid;
+      if ((!myUid || String(myUid).startsWith('local_')) && window._fbBridge?.isReady?.() && !window._fbBridge.getCurrentUid()) {
+        try {
+          const anon = await window._fbBridge.signInGuest?.();
+          if (anon?.user) applyAuthenticatedUser(anon.user);
+          myUid = window._fbBridge.getCurrentUid();
+        } catch (_) {}
+      }
+
+      if (window._fbBridge?.isReady?.() && myUid) {
+        window._fbBridge.subscribePrivateMessages(myUid, peerId, (msgs) => {
           privateDMs[activeRoomId] = msgs;
           renderChatMessages();
         });
@@ -1823,7 +1890,7 @@
       renderChatMessages();
     }
 
-    function openPublicChannelRoom(roomId, roomLabel, flagCode, contextLabel) {
+    async function openPublicChannelRoom(roomId, roomLabel, flagCode, contextLabel) {
       activeChatMode = 'public';
       activePeerId = null;
       activeRoomId = roomId;
@@ -1845,6 +1912,11 @@
       statusEl.classList.remove('hidden');
 
       if (window._fbBridge?.isReady?.()) {
+        if (!window._fbBridge.getCurrentUid()) {
+          window._fbBridge.signInGuest?.().then((anon) => {
+            if (anon?.user) applyAuthenticatedUser(anon.user);
+          }).catch(() => {});
+        }
         window._fbBridge.subscribeRoomMessages(roomId, (msgs) => {
           roomMessages[roomId] = msgs;
           renderChatMessages();
@@ -1938,17 +2010,39 @@
       const input = document.getElementById('chat-input');
       const text = (input?.value || '').trim();
       if (!text) return;
-      input.value = '';
 
-      if (window._fbBridge?.isReady?.() && currentUser.uid) {
-        if (activeChatMode === 'private' && activePeerId) {
-          await window._fbBridge.sendPrivateMessage(currentUser, activePeerId, text);
-        } else if (activeRoomId) {
-          await window._fbBridge.sendRoomMessage(activeRoomId, currentUser, text);
-        }
-        return;
+      let myUid = currentUser.uid || window._fbBridge?.getCurrentUid?.();
+      if ((!myUid || String(myUid).startsWith('local_')) && window._fbBridge?.isReady?.() && !window._fbBridge.getCurrentUid()) {
+        try {
+          const anon = await window._fbBridge.signInGuest?.();
+          if (anon?.user) {
+            applyAuthenticatedUser(anon.user);
+            myUid = anon.user.uid;
+          }
+        } catch (_) {}
       }
 
+      const senderPayload = {
+        ...currentUser,
+        uid: myUid || currentUser.uid
+      };
+
+      if (window._fbBridge?.isReady?.() && senderPayload.uid) {
+        try {
+          if (activeChatMode === 'private' && activePeerId) {
+            await window._fbBridge.sendPrivateMessage(senderPayload, activePeerId, text);
+          } else if (activeRoomId) {
+            await window._fbBridge.sendRoomMessage(activeRoomId, senderPayload, text);
+          }
+          input.value = '';
+          return;
+        } catch (_) {
+          triggerToast('REINTENTANDO CONEXIÓN ONLINE...');
+          return;
+        }
+      }
+
+      input.value = '';
       const msg = { id: Date.now(), userId: 'user_self', time: getNowTime(), text };
       if (activeChatMode === 'private') {
         if (!privateDMs[activeRoomId]) privateDMs[activeRoomId] = [];
@@ -1959,6 +2053,62 @@
         roomMessages[activeRoomId].push(msg);
       }
       renderChatMessages();
+    }
+
+    function renderNotificationsUI() {
+      const badge = document.getElementById('notif-unread-badge');
+      const unreadCount = userNotifications.filter(n => !n.read).length;
+      if (badge) {
+        badge.textContent = unreadCount;
+        badge.classList.toggle('hidden', unreadCount === 0);
+      }
+
+      const container = document.getElementById('notifications-list-container');
+      if (!container) return;
+
+      if (userNotifications.length === 0) {
+        container.innerHTML = `<div class="py-10 text-center text-xs text-[#8E8E93]">Sin notificaciones recientes.</div>`;
+        return;
+      }
+
+      container.innerHTML = userNotifications.map(n => {
+        const isPendingReq = n.type === 'friend_request' && n.status === 'pending';
+        return `
+          <div class="bg-[#111114] border ${n.read ? 'border-[#1E1E22]' : 'border-[#00D395]/50'} rounded-2xl p-3 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${n.fromAvatar || DEFAULT_AVATAR_LIBRARY[0]}" class="w-9 h-9 rounded-full object-cover border border-[#00D395]/50 shrink-0">
+              <div class="min-w-0">
+                <p class="text-xs text-white leading-snug break-words">${escapeHtml(n.message)}</p>
+                ${n.type === 'friend_request' && n.status === 'accepted' ? `<span class="text-[10px] font-bold text-[#00D395]">AMISTAD ACEPTADA</span>` : ''}
+              </div>
+            </div>
+            ${isPendingReq ? `
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="handleAcceptFriendReq('${n.id}')" class="px-2.5 py-1.5 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">ACEPTAR</button>
+                <button onclick="handleDeclineFriendReq('${n.id}')" class="w-7 h-7 rounded-full bg-[#1C1C21] text-[#F87171] flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark text-xs"></i></button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openNotificationsModal() {
+      renderNotificationsUI();
+      document.getElementById('notifications-modal')?.classList.remove('hidden');
+    }
+
+    function closeNotificationsModal() {
+      document.getElementById('notifications-modal')?.classList.add('hidden');
+    }
+
+    function markAllNotificationsRead() {
+      const unreadIds = userNotifications.filter(n => !n.read).map(n => n.id);
+      userNotifications.forEach(n => n.read = true);
+      renderNotificationsUI();
+      if (currentUser.uid && unreadIds.length > 0) {
+        window._fbBridge?.markAllNotificationsRead?.(currentUser.uid, unreadIds);
+      }
     }
 
     function openOperatorProfile(userId) {
@@ -2034,22 +2184,20 @@
     function renderEditAvatarGrid() {
       const grid = document.getElementById('default-avatar-picker-grid');
       if (!grid) return;
-      grid.innerHTML = DEFAULT_AVATAR_LIBRARY.map((uri, idx) => `
-        <button type="button" onclick="selectDefaultAvatar(${idx})" class="w-11 h-11 rounded-full p-0.5 ${currentUser.avatar === uri ? 'ring-2 ring-[#00D395]' : 'opacity-80'} cursor-pointer mx-auto">
-          <img src="${uri}" class="w-full h-full rounded-full object-cover">
-        </button>
-      `).join('');
+      grid.innerHTML = DEFAULT_AVATAR_LIBRARY.map((src, idx) => {
+        const selected = currentUser.avatar === src;
+        return `<button type="button" onclick="selectDefaultAvatar(${idx})" class="aspect-square rounded-full p-0.5 border-2 ${selected ? 'border-[#00D395] scale-105' : 'border-transparent opacity-80'} cursor-pointer"><img src="${src}" class="w-full h-full rounded-full object-cover bg-white"></button>`;
+      }).join('');
     }
 
     function updateEditPageCoverPreview() {
-      const selectedTheme = document.getElementById('edit-theme-select')?.value || currentUser.theme || 'candies';
-      const meta = PROFILE_THEME_META[selectedTheme] || PROFILE_THEME_META.candies;
+      const selectEl = document.getElementById('edit-theme-select');
       const previewEl = document.getElementById('edit-page-cover-preview');
       const labelEl = document.getElementById('edit-page-cover-label');
       const imgEl = document.getElementById('edit-page-cover-img');
-      if (previewEl) {
-        previewEl.className = `h-24 w-full rounded-2xl ${meta.css} border border-[#222226] relative overflow-hidden flex items-end p-2.5`;
-      }
+      if (!selectEl || !previewEl) return;
+      const meta = PROFILE_THEME_META[selectEl.value] || PROFILE_THEME_META.candies;
+      previewEl.className = `h-24 w-full rounded-2xl ${meta.css} border border-[#222226] relative overflow-hidden flex items-end p-2.5`;
       if (labelEl) labelEl.textContent = meta.label;
       if (imgEl) {
         if (currentUser.bannerImage) {
@@ -2061,6 +2209,43 @@
       }
     }
 
+    async function checkUsernameAvailabilityLive() {
+      const input = document.getElementById('edit-username-input');
+      const statusEl = document.getElementById('username-availability-status');
+      if (!input || !statusEl) return;
+
+      const clean = normalizeUsername(input.value);
+      input.value = clean;
+
+      if (clean.length < 3) {
+        statusEl.textContent = clean.length > 0 ? 'MÍN. 3' : '';
+        statusEl.className = 'text-[10px] font-bold text-[#94A3B8] shrink-0';
+        return;
+      }
+
+      if (clean === normalizeUsername(currentUser.username)) {
+        statusEl.textContent = 'TU @ACTUAL';
+        statusEl.className = 'text-[10px] font-bold text-[#00D395] shrink-0';
+        return;
+      }
+
+      clearTimeout(usernameCheckTimer);
+      statusEl.textContent = 'VERIFICANDO...';
+      statusEl.className = 'text-[10px] font-bold text-[#94A3B8] shrink-0';
+
+      usernameCheckTimer = setTimeout(async () => {
+        const res = await window._fbBridge?.isUsernameTaken?.(clean, currentUser.uid);
+        if (!res) return;
+        if (res.taken) {
+          statusEl.textContent = 'YA EN USO';
+          statusEl.className = 'text-[10px] font-bold text-[#F87171] shrink-0';
+        } else {
+          statusEl.textContent = 'DISPONIBLE';
+          statusEl.className = 'text-[10px] font-bold text-[#00D395] shrink-0';
+        }
+      }, 250);
+    }
+
     function openEditProfilePage() {
       closeProfileModal();
       renderEditAvatarGrid();
@@ -2070,6 +2255,7 @@
       document.getElementById('edit-country-select').value = currentUser.country;
       document.getElementById('edit-theme-select').value = currentUser.theme || 'candies';
       updateEditPageCoverPreview();
+      checkUsernameAvailabilityLive();
       document.getElementById('edit-profile-page')?.classList.remove('hidden');
     }
 
@@ -2093,7 +2279,7 @@
 
     async function saveOwnProfileChanges() {
       const alias = (document.getElementById('edit-alias-input')?.value || '').trim();
-      const rawUsername = (document.getElementById('edit-username-input')?.value || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+      const rawUsername = normalizeUsername(document.getElementById('edit-username-input')?.value || '');
       const legend = (document.getElementById('edit-legend-input')?.value || '').trim();
       const country = document.getElementById('edit-country-select')?.value || 'ni';
       const theme = document.getElementById('edit-theme-select')?.value || 'candies';
@@ -2105,25 +2291,24 @@
 
       const isLocalPreviewUid = !currentUser.uid || String(currentUser.uid).startsWith('local_');
       if (window._fbBridge?.isReady?.() && !isLocalPreviewUid) {
-        try {
-          const res = await window._fbBridge.saveUserProfile(
-            currentUser.uid,
-            {
-              alias: (alias || currentUser.alias).toUpperCase(),
-              username: rawUsername,
-              legend,
-              country,
-              theme,
-              avatar: currentUser.avatar,
-              bannerImage: currentUser.bannerImage || null
-            },
-            currentUser.username
-          );
-          if (!res.ok) {
-            triggerToast(res.error);
-            return;
-          }
-        } catch (_) {}
+        const res = await window._fbBridge.saveUserProfile(
+          currentUser.uid,
+          {
+            alias: (alias || currentUser.alias).toUpperCase(),
+            username: rawUsername,
+            legend,
+            country,
+            theme,
+            avatar: currentUser.avatar,
+            bannerImage: currentUser.bannerImage || null
+          },
+          currentUser.username
+        );
+        if (!res.ok) {
+          triggerToast(res.error);
+          checkUsernameAvailabilityLive();
+          return;
+        }
       }
 
       if (alias) currentUser.alias = alias.toUpperCase();
@@ -2315,7 +2500,7 @@
       renderFeedPosts();
       renderNotificationsUI();
       updateCooldownTimer();
-      setTimeout(() => revealLandingAuthOptions(), 250);
+      setTimeout(() => revealLandingAuthOptions(), 200);
     };
   </script>
 </body>
