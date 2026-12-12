@@ -794,14 +794,17 @@
     <!-- NOTIFICATIONS MODAL -->
     <div id="notifications-modal" class="hidden absolute inset-0 z-40 bg-black/85 backdrop-blur-xs flex flex-col justify-end">
       <div id="notifications-sheet" class="bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] max-h-[82%] flex flex-col p-4 text-white shadow-2xl space-y-3 transition-colors duration-200">
-        <div class="flex items-center justify-between shrink-0">
-          <div class="flex items-center gap-2">
-            <i class="fa-solid fa-bell text-[#00D395] text-sm"></i>
-            <span class="text-xs font-extrabold tracking-wider">NOTIFICACIONES</span>
+        <div class="flex items-center justify-between shrink-0 gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <i class="fa-solid fa-bell text-[#00D395] text-sm shrink-0"></i>
+            <span class="text-xs font-extrabold tracking-wider truncate">NOTIFICACIONES</span>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="markAllNotificationsRead()" class="notif-read-btn px-2.5 py-1 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-[10px] font-bold text-[#00D395] cursor-pointer">
-              Marcar leídas
+              Leídas
+            </button>
+            <button type="button" onclick="clearAllUserNotifications()" class="notif-clear-btn px-2.5 py-1 rounded-full bg-[#241215] hover:bg-[#38181D] text-[10px] font-bold text-[#F87171] cursor-pointer">
+              Borrar todas
             </button>
             <button type="button" onclick="closeNotificationsModal()" class="notif-close-btn w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
               <i class="fa-solid fa-xmark text-xs"></i>
@@ -1752,19 +1755,18 @@
         );
       },
 
-      subscribeRoomMessages: (roomId, onMessages, onError) => {
-        if (!fbDb || !roomId) return;
-        if (activeMsgUnsub) activeMsgUnsub();
-        const q = query(collection(fbDb, "rooms", roomId, "messages"), limit(120));
-        activeMsgUnsub = onSnapshot(q, (snap) => {
-          const list = snap.docs
-            .map(d => ({ id: d.id, ...d.data() }))
-            .sort((a, b) => (a.createdAtMs || a.createdAt?.toMillis?.() || 0) - (b.createdAtMs || b.createdAt?.toMillis?.() || 0));
-          onMessages(list);
-        }, (err) => {
-          console.warn("Room messages error:", err?.code, err?.message);
-          if (typeof onError === "function") onError(err);
-        });
+      deleteNotification: async (uid, notifId) => {
+        if (!fbDb || !uid || !notifId) return;
+        await deleteDoc(doc(fbDb, "users", uid, "notifications", notifId)).catch(() => {});
+      },
+
+      deleteAllNotifications: async (uid, notifIds) => {
+        if (!fbDb || !uid || !Array.isArray(notifIds)) return;
+        await Promise.all(
+          notifIds.map((nid) =>
+            deleteDoc(doc(fbDb, "users", uid, "notifications", nid)).catch(() => {})
+          )
+        );
       },
 
       sendRoomMessage: async (roomId, sender, text) => {
@@ -1899,10 +1901,10 @@
         }
         const actorUid = fbAuth?.currentUser?.uid || uid;
         if (!actorUid || String(actorUid).startsWith("local_")) return;
-        await withTimeout(updateDoc(doc(fbDb, "reels", reelId), {
+        await withTimeout(setDoc(doc(fbDb, "reels", reelId), {
           likes: increment(shouldLike ? 1 : -1),
           likedBy: shouldLike ? arrayUnion(actorUid) : arrayRemove(actorUid)
-        }), 5000);
+        }, { merge: true }), 5000);
       },
 
       addReelComment: async (reelId, commentObj) => {
@@ -1912,9 +1914,9 @@
         }
         const actorUid = fbAuth?.currentUser?.uid || commentObj.uid;
         if (!actorUid || String(actorUid).startsWith("local_")) return;
-        await withTimeout(updateDoc(doc(fbDb, "reels", reelId), {
+        await withTimeout(setDoc(doc(fbDb, "reels", reelId), {
           comments: arrayUnion({ ...commentObj, uid: actorUid })
-        }), 5000);
+        }, { merge: true }), 5000);
       }
     };
 
@@ -2298,10 +2300,10 @@
           ? 'notif-read-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-[#00A878] cursor-pointer'
           : 'notif-read-btn px-2.5 py-1 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-[10px] font-bold text-[#00D395] cursor-pointer';
       });
-      document.querySelectorAll('#notifications-sheet .notif-close-btn').forEach(el => {
+      document.querySelectorAll('#notifications-sheet .notif-clear-btn').forEach(el => {
         el.className = isWhite
-          ? 'notif-close-btn w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0F172A] flex items-center justify-center cursor-pointer'
-          : 'notif-close-btn w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer';
+          ? 'notif-clear-btn px-2.5 py-1 rounded-full bg-red-50 hover:bg-red-100 text-[10px] font-bold text-[#DC2626] cursor-pointer'
+          : 'notif-clear-btn px-2.5 py-1 rounded-full bg-[#241215] hover:bg-[#38181D] text-[10px] font-bold text-[#F87171] cursor-pointer';
       });
 
       const composerSheet = document.getElementById('reel-composer-sheet');
@@ -3560,7 +3562,7 @@
           : (isDmMsg ? `onclick="openDmFromNotification('${n.id}', '${n.fromUid}')"` : '');
         return `
           <div ${clickAttr} class="${isWhite ? 'bg-slate-100' : 'bg-[#111114]'} border ${n.read ? (isWhite ? 'border-slate-200' : 'border-[#1E1E22]') : 'border-[#00D395]/50'} rounded-2xl p-3 flex items-center justify-between gap-2.5 ${(isFriendReel || isDmMsg) ? (isWhite ? 'cursor-pointer hover:bg-slate-200/70' : 'cursor-pointer hover:bg-[#18181D]') : ''}">
-            <div class="flex items-center gap-2.5 min-w-0">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
               <img src="${n.fromAvatar || DEFAULT_AVATAR_LIBRARY[0]}" class="w-9 h-9 rounded-full object-cover border border-[#00D395]/50 shrink-0">
               <div class="min-w-0">
                 <p class="text-xs ${isWhite ? 'text-[#0F172A]' : 'text-white'} leading-snug break-words">${escapeHtml(n.message)}</p>
@@ -3570,14 +3572,61 @@
               </div>
             </div>
             ${isPendingReq ? `
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="handleAcceptFriendReq('${n.id}')" class="px-2.5 py-1.5 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">ACEPTAR</button>
-                <button onclick="handleDeclineFriendReq('${n.id}')" class="w-7 h-7 rounded-full ${isWhite ? 'bg-slate-200' : 'bg-[#1C1C21]'} text-[#F87171] flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark text-xs"></i></button>
+              <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                <button type="button" onclick="handleAcceptFriendReq('${n.id}')" class="px-2.5 py-1.5 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">ACEPTAR</button>
+                <button type="button" onclick="handleDeclineFriendReq('${n.id}')" title="Rechazar y borrar" class="w-7 h-7 rounded-full ${isWhite ? 'bg-slate-200' : 'bg-[#1C1C21]'} text-[#F87171] flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark text-xs"></i></button>
               </div>
-            ` : ''}
+            ` : `
+              <button type="button" onclick="event.stopPropagation(); deleteSingleNotification('${n.id}')" title="Borrar notificación" class="w-7 h-7 rounded-full ${isWhite ? 'bg-slate-200/80 hover:bg-red-100 text-slate-500 hover:text-red-600' : 'bg-[#18181D] hover:bg-[#2A1519] text-[#8E8E93] hover:text-[#F87171]'} flex items-center justify-center shrink-0 cursor-pointer transition">
+                <i class="fa-solid fa-trash-can text-[10px]"></i>
+              </button>
+            `}
           </div>
         `;
       }).join('');
+    }
+
+    function openNotificationsModal() {
+      updateSystemPushPermissionUI();
+      renderNotificationsUI();
+      document.getElementById('notifications-modal')?.classList.remove('hidden');
+    }
+
+    function closeNotificationsModal() {
+      document.getElementById('notifications-modal')?.classList.add('hidden');
+    }
+
+    function markAllNotificationsRead() {
+      const unreadIds = userNotifications.filter(n => !n.read).map(n => n.id);
+      userNotifications.forEach(n => n.read = true);
+      renderNotificationsUI();
+      if (currentUser.uid && unreadIds.length > 0) {
+        window._fbBridge?.markAllNotificationsRead?.(currentUser.uid, unreadIds);
+      }
+    }
+
+    async function deleteSingleNotification(notifId) {
+      if (!notifId) return;
+      userNotifications = userNotifications.filter(n => n.id !== notifId);
+      seenNotifIds.delete(notifId);
+      renderNotificationsUI();
+      const activeUid = window._fbBridge?.getCurrentUid?.() || currentUser.uid;
+      if (activeUid && !String(activeUid).startsWith('local_')) {
+        await window._fbBridge?.deleteNotification?.(activeUid, notifId);
+      }
+    }
+
+    async function clearAllUserNotifications() {
+      if (userNotifications.length === 0) return;
+      const allIds = userNotifications.map(n => n.id);
+      userNotifications = [];
+      seenNotifIds.clear();
+      renderNotificationsUI();
+      const activeUid = window._fbBridge?.getCurrentUid?.() || currentUser.uid;
+      if (activeUid && !String(activeUid).startsWith('local_')) {
+        await window._fbBridge?.deleteAllNotifications?.(activeUid, allIds);
+      }
+      triggerToast('NOTIFICACIONES BORRADAS');
     }
 
     function openNotificationsModal() {
@@ -4241,117 +4290,17 @@
       }
     }
 
-    async function handleToggleReelLike(reelId, forceLike = false) {
-      const reel = feedPosts.find(r => r.id === reelId);
-      if (!reel) return;
-      const myActorId = currentUser.uid || 'user_self';
-      if (!Array.isArray(reel.likedBy)) reel.likedBy = [];
-      const alreadyLiked = reel.likedBy.includes(myActorId);
-      if (forceLike && alreadyLiked) return;
-
-      const shouldLike = forceLike ? true : !alreadyLiked;
-      if (shouldLike) {
-        if (!reel.likedBy.includes(myActorId)) reel.likedBy.push(myActorId);
-        reel.likes = (Number(reel.likes) || 0) + 1;
-      } else {
-        reel.likedBy = reel.likedBy.filter(id => id !== myActorId);
-        reel.likes = Math.max(0, (Number(reel.likes) || 0) - 1);
-      }
-      renderFeedPosts();
-
-      if (window._fbBridge?.isReady?.() && currentUser.uid && !String(reelId).startsWith('local_')) {
-        try {
-          await window._fbBridge.toggleReelLike(reelId, currentUser.uid, shouldLike);
-        } catch (_) {}
-      }
-    }
-
-    function openReelCommentsModal(reelId) {
-      activeCommentsReelId = reelId;
-      renderReelCommentsModal();
-      document.getElementById('reel-comments-modal')?.classList.remove('hidden');
-      setTimeout(() => document.getElementById('reel-comment-input')?.focus(), 50);
-    }
-
-    function closeReelCommentsModal() {
-      activeCommentsReelId = null;
-      document.getElementById('reel-comments-modal')?.classList.add('hidden');
-    }
-
-    function renderReelCommentsModal() {
-      const container = document.getElementById('reel-comments-list');
-      if (!container || !activeCommentsReelId) return;
-      const reel = feedPosts.find(r => r.id === activeCommentsReelId);
-      const comments = Array.isArray(reel?.comments) ? reel.comments : [];
-
-      if (comments.length === 0) {
-        container.innerHTML = `<div class="py-8 text-center text-xs text-white/75 drop-shadow">Sé el primero en comentar este Reel.</div>`;
-        return;
-      }
-
-      container.innerHTML = comments.map(c => {
-        const rawHandle = c.handle || (c.alias ? '@' + normalizeUsername(c.alias) : '@user');
-        const formattedHandle = rawHandle.startsWith('@') ? rawHandle : '@' + rawHandle;
-        return `
-        <div class="flex items-start gap-2.5 py-0.5">
-          <img src="${c.avatar || DEFAULT_AVATAR_LIBRARY[0]}" class="w-7 h-7 rounded-full object-cover border border-[#00D395]/70 shrink-0 mt-0.5">
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="text-[11px] font-extrabold text-[#00D395] drop-shadow truncate">${escapeHtml(formattedHandle)}</span>
-              <span class="text-[9px] text-white/60">${escapeHtml(c.time || '')}</span>
-            </div>
-            <p class="text-xs text-white drop-shadow mt-0.5 leading-snug break-words">${escapeHtml(c.text || '')}</p>
-          </div>
-        </div>
-      `;
-      }).join('');
-      container.scrollTop = container.scrollHeight;
-    }
-
-    async function submitReelComment(e) {
-      e.preventDefault();
-      if (!activeCommentsReelId) return;
-      const input = document.getElementById('reel-comment-input');
-      const text = (input?.value || '').trim();
-      if (!text) return;
-
-      const reel = feedPosts.find(r => r.id === activeCommentsReelId);
-      if (!reel) return;
-      if (!Array.isArray(reel.comments)) reel.comments = [];
-
-      const commentObj = {
-        uid: currentUser.uid || 'user_self',
-        alias: currentUser.alias,
-        handle: currentUser.handle,
-        avatar: currentUser.avatar,
-        text,
-        time: getNowTime(),
-        createdAtMs: Date.now()
-      };
-
-      reel.comments.push(commentObj);
-      input.value = '';
-      renderReelCommentsModal();
-      renderFeedPosts();
-
-      if (window._fbBridge?.isReady?.() && currentUser.uid && !String(reel.id).startsWith('local_')) {
-        try {
-          await window._fbBridge.addReelComment(reel.id, commentObj);
-        } catch (_) {}
-      }
-    }
-
     function renderFeedPosts() {
       const container = document.getElementById('feed-posts-list');
       if (!container) return;
       const now = Date.now();
-      const myActorId = currentUser.uid || 'user_self';
+      const myActorId = window._fbBridge?.getCurrentUid?.() || currentUser.uid || 'user_self';
       const friendSet = new Set(currentUser.friends || []);
 
       const activeReels = feedPosts.filter(r => {
         if (r.expiresAtMs && r.expiresAtMs <= now) return false;
         const authorUid = r.uid || r.userId;
-        return authorUid === myActorId || authorUid === 'user_self' || friendSet.has(authorUid);
+        return authorUid === myActorId || authorUid === currentUser.uid || authorUid === 'user_self' || friendSet.has(authorUid);
       });
 
       if (activeReels.length === 0) {
@@ -4368,7 +4317,7 @@
       container.innerHTML = activeReels.map(r => {
         const likedByList = Array.isArray(r.likedBy) ? r.likedBy : [];
         const commentsList = Array.isArray(r.comments) ? r.comments : [];
-        const isLiked = likedByList.includes(myActorId);
+        const isLiked = likedByList.includes(myActorId) || likedByList.includes(currentUser.uid);
         const likeCount = Number(r.likes) || 0;
         const commentCount = commentsList.length;
         const authorTarget = (r.uid === currentUser.uid || r.userId === 'user_self') ? 'user_self' : (r.uid || r.userId || 'user_self');
