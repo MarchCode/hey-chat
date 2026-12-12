@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Hey! // Global &amp; Private Chat</title>
   <link rel="manifest" href="/manifest.json" />
+  <link id="hey-favicon" rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link id="hey-apple-icon" rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
   <meta name="theme-color" content="#000000" />
 
   <!-- Tailwind CSS -->
@@ -1857,6 +1859,9 @@
 
       publishReel: async (reel, friendUids = []) => {
         if (!fbDb) throw new Error("FIRESTORE_NOT_READY");
+        if (!fbAuth?.currentUser) {
+          await signInAnonymously(fbAuth).catch(() => {});
+        }
         const activeUid = fbAuth?.currentUser?.uid || reel.uid;
         if (!activeUid || String(activeUid).startsWith("local_")) {
           throw new Error("NO_AUTH_SESSION");
@@ -1867,7 +1872,7 @@
           likes: 0,
           likedBy: [],
           comments: []
-        }), 6000);
+        }), 8000);
 
         for (const fUid of friendUids) {
           if (!fUid || fUid === activeUid) continue;
@@ -1888,18 +1893,28 @@
       },
 
       toggleReelLike: async (reelId, uid, shouldLike) => {
-        if (!fbDb || !reelId || !uid || String(reelId).startsWith("local_")) return;
+        if (!fbDb || !reelId || String(reelId).startsWith("local_")) return;
+        if (!fbAuth?.currentUser) {
+          await signInAnonymously(fbAuth).catch(() => {});
+        }
+        const actorUid = fbAuth?.currentUser?.uid || uid;
+        if (!actorUid || String(actorUid).startsWith("local_")) return;
         await withTimeout(updateDoc(doc(fbDb, "reels", reelId), {
           likes: increment(shouldLike ? 1 : -1),
-          likedBy: shouldLike ? arrayUnion(uid) : arrayRemove(uid)
-        }), 4000);
+          likedBy: shouldLike ? arrayUnion(actorUid) : arrayRemove(actorUid)
+        }), 5000);
       },
 
       addReelComment: async (reelId, commentObj) => {
         if (!fbDb || !reelId || !commentObj || String(reelId).startsWith("local_")) return;
+        if (!fbAuth?.currentUser) {
+          await signInAnonymously(fbAuth).catch(() => {});
+        }
+        const actorUid = fbAuth?.currentUser?.uid || commentObj.uid;
+        if (!actorUid || String(actorUid).startsWith("local_")) return;
         await withTimeout(updateDoc(doc(fbDb, "reels", reelId), {
-          comments: arrayUnion(commentObj)
-        }), 4000);
+          comments: arrayUnion({ ...commentObj, uid: actorUid })
+        }), 5000);
       }
     };
 
@@ -2133,10 +2148,11 @@
         ? `${notif.fromAlias || 'Amigo'} en Hey!`
         : (notif.type === 'friend_reel' ? `Nuevo Reel de ${notif.fromAlias || 'tu amigo'}` : 'Hey!');
       const body = notif.message || 'Tienes un nuevo mensaje';
+      const heyLogoIcon = window._heyOriginalLogoPng || notif.fromAvatar || '/icon-192.png';
       const options = {
         body,
-        icon: notif.fromAvatar || '/icon-192.png',
-        badge: '/icon-192.png',
+        icon: heyLogoIcon,
+        badge: heyLogoIcon,
         tag: notif.fromUid ? `hey_dm_${notif.fromUid}` : `hey_${notif.id || Date.now()}`,
         renotify: true,
         vibrate: [180, 80, 180],
@@ -4050,8 +4066,12 @@
           expiresAtMs: now + TWENTY_FOUR_HOURS_MS
         };
 
-        if (window._fbBridge?.isReady?.() && window._fbBridge?.getCurrentUid?.()) {
-          await window._fbBridge.publishReel(newReel, currentUser.friends || []);
+        if (window._fbBridge?.isReady?.()) {
+          const newId = await window._fbBridge.publishReel(newReel, currentUser.friends || []);
+          if (!feedPosts.some(r => r.id === newId)) {
+            feedPosts.unshift({ id: newId, ...newReel });
+            renderFeedPosts();
+          }
         } else {
           feedPosts.unshift({ id: 'local_' + now, ...newReel });
           renderFeedPosts();
@@ -4070,6 +4090,8 @@
           friendly = 'PERMISO DENEGADO: Ve a Firebase Console → Firestore → Reglas y haz clic en PUBLICAR.';
         } else if (msg.includes('exceeds the maximum allowed size') || code === 'invalid-argument') {
           friendly = 'El GIF pesa más de 1 MB (límite de Firestore). Sube un GIF más liviano.';
+        } else if (msg === 'FIRESTORE_TIMEOUT') {
+          friendly = 'TIEMPO AGOTADO: Revisa tu conexión o que Firestore esté habilitado en hey-4bc35.';
         }
         showReelError(friendly);
         triggerToast('ERROR AL PUBLICAR REEL');
@@ -4077,6 +4099,144 @@
         if (pubBtn) {
           pubBtn.disabled = false;
           pubBtn.textContent = 'PUBLICAR REEL';
+        }
+      }
+    }
+
+    async function handleToggleReelLike(reelId, forceLike = false) {
+      const reel = feedPosts.find(r => r.id === reelId);
+      if (!reel) return;
+      let myActorId = window._fbBridge?.getCurrentUid?.() || currentUser.uid || 'user_self';
+      if ((!myActorId || String(myActorId).startsWith('local_')) && window._fbBridge?.isReady?.()) {
+        const anon = await window._fbBridge.signInGuest?.().catch(() => null);
+        if (anon?.user) {
+          applyAuthenticatedUser(anon.user);
+          myActorId = anon.user.uid;
+        }
+      }
+
+      if (!Array.isArray(reel.likedBy)) reel.likedBy = [];
+      const alreadyLiked = reel.likedBy.includes(myActorId) || reel.likedBy.includes(currentUser.uid);
+      if (forceLike && alreadyLiked) return;
+
+      const prevLikedBy = [...reel.likedBy];
+      const prevLikes = Number(reel.likes) || 0;
+      const shouldLike = forceLike ? true : !alreadyLiked;
+
+      if (shouldLike) {
+        if (!reel.likedBy.includes(myActorId)) reel.likedBy.push(myActorId);
+        reel.likes = prevLikes + 1;
+      } else {
+        reel.likedBy = reel.likedBy.filter(id => id !== myActorId && id !== currentUser.uid);
+        reel.likes = Math.max(0, prevLikes - 1);
+      }
+      renderFeedPosts();
+
+      if (window._fbBridge?.isReady?.() && !String(reelId).startsWith('local_')) {
+        try {
+          await window._fbBridge.toggleReelLike(reelId, myActorId, shouldLike);
+        } catch (err) {
+          reel.likedBy = prevLikedBy;
+          reel.likes = prevLikes;
+          renderFeedPosts();
+          if (err?.code === 'permission-denied') {
+            triggerToast('ACTUALIZA REGLAS FIRESTORE PARA DAR LIKE');
+          } else {
+            triggerToast('NO SE PUDO GUARDAR EL LIKE');
+          }
+        }
+      }
+    }
+
+    function openReelCommentsModal(reelId) {
+      activeCommentsReelId = reelId;
+      renderReelCommentsModal();
+      document.getElementById('reel-comments-modal')?.classList.remove('hidden');
+      setTimeout(() => document.getElementById('reel-comment-input')?.focus(), 50);
+    }
+
+    function closeReelCommentsModal() {
+      activeCommentsReelId = null;
+      document.getElementById('reel-comments-modal')?.classList.add('hidden');
+    }
+
+    function renderReelCommentsModal() {
+      const container = document.getElementById('reel-comments-list');
+      if (!container || !activeCommentsReelId) return;
+      const reel = feedPosts.find(r => r.id === activeCommentsReelId);
+      const comments = Array.isArray(reel?.comments) ? reel.comments : [];
+
+      if (comments.length === 0) {
+        container.innerHTML = `<div class="py-8 text-center text-xs text-white/75 drop-shadow">Sé el primero en comentar este Reel.</div>`;
+        return;
+      }
+
+      container.innerHTML = comments.map(c => {
+        const rawHandle = c.handle || (c.alias ? '@' + normalizeUsername(c.alias) : '@user');
+        const formattedHandle = rawHandle.startsWith('@') ? rawHandle : '@' + rawHandle;
+        return `
+        <div class="flex items-start gap-2.5 py-0.5">
+          <img src="${c.avatar || DEFAULT_AVATAR_LIBRARY[0]}" class="w-7 h-7 rounded-full object-cover border border-[#00D395]/70 shrink-0 mt-0.5">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-extrabold text-[#00D395] drop-shadow truncate">${escapeHtml(formattedHandle)}</span>
+              <span class="text-[9px] text-white/60">${escapeHtml(c.time || '')}</span>
+            </div>
+            <p class="text-xs text-white drop-shadow mt-0.5 leading-snug break-words">${escapeHtml(c.text || '')}</p>
+          </div>
+        </div>
+      `;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function submitReelComment(e) {
+      e.preventDefault();
+      if (!activeCommentsReelId) return;
+      const input = document.getElementById('reel-comment-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+
+      const reel = feedPosts.find(r => r.id === activeCommentsReelId);
+      if (!reel) return;
+      if (!Array.isArray(reel.comments)) reel.comments = [];
+
+      let myActorId = window._fbBridge?.getCurrentUid?.() || currentUser.uid || 'user_self';
+      if ((!myActorId || String(myActorId).startsWith('local_')) && window._fbBridge?.isReady?.()) {
+        const anon = await window._fbBridge.signInGuest?.().catch(() => null);
+        if (anon?.user) {
+          applyAuthenticatedUser(anon.user);
+          myActorId = anon.user.uid;
+        }
+      }
+
+      const commentObj = {
+        uid: myActorId,
+        alias: currentUser.alias,
+        handle: currentUser.handle,
+        avatar: currentUser.avatar,
+        text,
+        time: getNowTime(),
+        createdAtMs: Date.now()
+      };
+
+      reel.comments.push(commentObj);
+      input.value = '';
+      renderReelCommentsModal();
+      renderFeedPosts();
+
+      if (window._fbBridge?.isReady?.() && !String(reel.id).startsWith('local_')) {
+        try {
+          await window._fbBridge.addReelComment(reel.id, commentObj);
+        } catch (err) {
+          reel.comments = reel.comments.filter(c => c !== commentObj);
+          renderReelCommentsModal();
+          renderFeedPosts();
+          if (err?.code === 'permission-denied') {
+            triggerToast('ACTUALIZA REGLAS FIRESTORE PARA COMENTAR');
+          } else {
+            triggerToast('ERROR AL ENVIAR COMENTARIO');
+          }
         }
       }
     }
@@ -4254,7 +4414,37 @@
       }).join('');
     }
 
+    function generateOriginalHeyAppIcons() {
+      try {
+        const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 185"><g transform="rotate(-7 160 95)"><g transform="translate(8, 11)" opacity="0.55"><text x="155" y="128" text-anchor="middle" font-family="Pacifico, cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">Hey!</text></g><g transform="translate(4, 6)"><text x="155" y="128" text-anchor="middle" font-family="Pacifico, cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="25" stroke-linejoin="round" stroke-linecap="round">Hey!</text></g><text x="155" y="128" text-anchor="middle" font-family="Pacifico, cursive" font-size="108" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">Hey!</text><text x="155" y="128" text-anchor="middle" font-family="Pacifico, cursive" font-size="108" fill="#000000" stroke="#000000" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">Hey!</text><text x="155" y="128" text-anchor="middle" font-family="Pacifico, cursive" font-size="108" fill="#FFFFFF">Hey!</text></g></svg>`;
+        const renderSize = (size) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, size, size);
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, size * 0.08, size * 0.24, size * 0.84, size * 0.52);
+            const dataUrl = canvas.toDataURL('image/png');
+            if (size === 192) {
+              window._heyOriginalLogoPng = dataUrl;
+              const fav = document.getElementById('hey-favicon');
+              const apple = document.getElementById('hey-apple-icon');
+              if (fav) fav.href = dataUrl;
+              if (apple) apple.href = dataUrl;
+            }
+          };
+          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+        };
+        renderSize(192);
+        renderSize(512);
+      } catch (_) {}
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      generateOriginalHeyAppIcons();
       applyAppBackground('app-bg-1');
       updateHeaderUserUI();
       updateSystemPushPermissionUI();
