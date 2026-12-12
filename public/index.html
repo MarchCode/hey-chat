@@ -95,7 +95,7 @@
       background-position: center;
     }
 
-    /* 10 NEON KAWAII / RETRO GLOW BACKGROUNDS (INSPIRED BY REFERENCE) */
+    /* 10 NEON KAWAII / RETRO GLOW BACKGROUNDS */
     body.app-bg-0 { --app-doodle-bg: none; }
     body.app-bg-1 {
       --app-doodle-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cdefs%3E%3ClinearGradient id='n1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300F5FF'/%3E%3Cstop offset='50%25' stop-color='%23A855F7'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3Cfilter id='gl1'%3E%3CfeGaussianBlur stdDeviation='1.4' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23n1)' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' filter='url(%23gl1)' opacity='0.42'%3E%3Cpath d='M36 22 A14 14 0 1 0 54 40 A11 11 0 1 1 36 22 Z'/%3E%3Cellipse cx='125' cy='38' rx='22' ry='7'/%3E%3Cpath d='M113 35 A12 12 0 0 1 137 35'/%3E%3Ccircle cx='117' cy='41' r='1' fill='%2300F5FF'/%3E%3Ccircle cx='125' cy='42' r='1' fill='%2300F5FF'/%3E%3Ccircle cx='133' cy='41' r='1' fill='%2300F5FF'/%3E%3Crect x='194' y='28' width='18' height='22' rx='6'/%3E%3Cpath d='M199 28 V22 H207 V28 M197 22 H209'/%3E%3Ccircle cx='200' cy='38' r='1.2' fill='%23EC4899'/%3E%3Ccircle cx='206' cy='38' r='1.2' fill='%23EC4899'/%3E%3Cpath d='M28 102 C22 102 20 94 27 92 C29 85 40 85 43 92 C50 93 49 102 42 102 Z'/%3E%3Cpath d='M112 96 L104 112 H114 L108 128 L124 110 H114 Z'/%3E%3Ccircle cx='188' cy='112' r='6'/%3E%3Ccircle cx='204' cy='114' r='6'/%3E%3Cpath d='M188 106 Q194 92 200 88 Q202 96 204 108'/%3E%3Crect x='26' y='168' width='26' height='36' rx='5'/%3E%3Crect x='31' y='173' width='16' height='13' rx='2'/%3E%3Cpath d='M34 194 H38 M36 192 V196'/%3E%3Ccircle cx='45' cy='194' r='1.3' fill='%2300F5FF'/%3E%3Cpath d='M114 176 L111 168 L118 172 L126 172 L133 168 L130 176 C135 180 135 190 122 190 C109 190 109 180 114 176 Z'/%3E%3Ccircle cx='118' cy='180' r='1.2' fill='%23EC4899'/%3E%3Ccircle cx='126' cy='180' r='1.2' fill='%23EC4899'/%3E%3Cpath d='M196 196 C182 184 184 172 196 180 C208 172 210 184 196 196 Z'/%3E%3Cpath d='M76 62 L78 67 L83 69 L78 71 L76 76 L74 71 L69 69 L74 67 Z'/%3E%3Cpath d='M162 146 L164 150 L168 152 L164 154 L162 158 L160 154 L156 152 L160 150 Z'/%3E%3Cpath d='M74 226 L76 230 L80 232 L76 234 L74 238 L72 234 L68 232 L72 230 Z'/%3E%3Ctext x='132' y='238' font-family='sans-serif' font-weight='800' font-size='15' transform='rotate(-7 132 238)'%3EHey!%3C/text%3E%3C/g%3E%3C/svg%3E");
@@ -206,6 +206,10 @@
       color: #000000;
       animation: subtleIconGlint 2.8s ease-in-out infinite;
     }
+    body.app-menu-white .header-black-icon-glint {
+      color: #FFFFFF;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 8px rgba(0, 211, 149, 0.5));
+    }
 
     @keyframes blackPillGlint {
       0%, 100% {
@@ -218,6 +222,11 @@
     .black-pill-glint {
       background-color: #000000;
       animation: blackPillGlint 2.8s ease-in-out infinite;
+    }
+    body.app-menu-white .black-pill-glint {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      border-color: #CBD5E1;
     }
 
     @keyframes navBlackGlint {
@@ -234,6 +243,14 @@
     }
     .nav-item-black-glint.nav-active-glint {
       filter: drop-shadow(0 0 2.5px rgba(255, 255, 255, 1)) drop-shadow(0 0 12px rgba(0, 211, 149, 1));
+    }
+    body.app-menu-white .nav-item-black-glint {
+      color: #FFFFFF;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 6px rgba(0, 211, 149, 0.45));
+    }
+    body.app-menu-white .nav-item-black-glint.nav-active-glint {
+      color: #00D395;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 12px rgba(0, 211, 149, 0.95));
     }
 
     /* DISCORD-STYLE ANIMATED CIRCULAR AVATAR FRAMES (10 STYLES) */
@@ -341,9 +358,41 @@
       animation: frameGlitchShake 0.9s steps(2, end) infinite;
     }
 
+    .reels-snap-container {
+      scroll-snap-type: y mandatory;
+      overflow-y: auto;
+    }
+
     .reel-snap-item {
       scroll-snap-align: start;
       scroll-snap-stop: always;
+    }
+
+    /* Swipe-to-delete chat row styling */
+    .chat-swipe-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+    .chat-swipe-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.92), rgba(185, 28, 28, 0.92));
+      display: flex;
+      align-items: center;
+      padding-left: 1rem;
+      gap: 0.45rem;
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .chat-swipe-card {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      touch-action: pan-y;
     }
 
     .banner-terminal-doodle {
@@ -547,7 +596,7 @@
     <!-- =========================================================
          VIEW 2: MAIN MOBILE APPLICATION CHASSIS
          ========================================================= -->
-    <section id="main-app-view" class="hidden flex-1 flex-col overflow-hidden lab-dot-grid">
+    <section id="main-app-view" class="hidden flex-1 flex-col overflow-hidden lab-dot-grid relative">
 
       <!-- TOP HEADER BAR -->
       <header id="main-top-header" class="h-14 bg-transparent px-3.5 flex items-center justify-between shrink-0 z-20">
@@ -570,13 +619,13 @@
         <div class="flex items-center gap-3 shrink-0">
           <span id="header-handle-pill" class="text-[11px] font-extrabold text-[#14B8A6] tracking-tight drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">@op_9283</span>
 
-          <!-- NOTIFICATIONS BELL ICON (NO CIRCLE BOX, BLACK + LIGHT GLINT) -->
+          <!-- NOTIFICATIONS BELL ICON -->
           <button onclick="openNotificationsModal()" title="Notificaciones" class="relative p-1 bg-transparent border-0 flex items-center justify-center cursor-pointer transition hover:scale-110 active:scale-95">
             <i class="fa-solid fa-bell text-sm header-black-icon-glint"></i>
             <span id="notif-unread-badge" class="hidden min-w-[15px] h-3.5 px-1 rounded-full bg-[#FF2E93] text-white text-[8px] font-extrabold flex items-center justify-center absolute -top-1 -right-1">0</span>
           </button>
 
-          <!-- APP SETTINGS ICON (NO CIRCLE BOX, BLACK + LIGHT GLINT) -->
+          <!-- APP SETTINGS ICON -->
           <button onclick="openAppSettingsModal()" title="Ajustes de la App" class="p-1 bg-transparent border-0 flex items-center justify-center cursor-pointer transition hover:scale-110 active:scale-95">
             <i class="fa-solid fa-gear text-sm header-black-icon-glint"></i>
           </button>
@@ -601,7 +650,7 @@
               </button>
             </div>
 
-            <!-- COLLAPSIBLE PEOPLE SEARCH BAR (OPENS ON MAGNIFYING GLASS TAP) -->
+            <!-- COLLAPSIBLE PEOPLE SEARCH BAR -->
             <form id="inbox-search-panel" onsubmit="handleInboxSearchSubmit(event)" class="hidden relative flex items-center gap-1.5 pt-0.5">
               <div class="relative flex-1">
                 <i class="fa-solid fa-magnifying-glass text-[10px] text-[#00D395] absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -639,7 +688,12 @@
                 <span id="active-room-name" class="text-xs font-extrabold text-white truncate">CHAT</span>
               </button>
             </div>
-            <span id="active-thread-status" class="hidden text-[9px] font-bold text-[#00D395] shrink-0">EN VIVO</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="active-thread-status" class="hidden text-[9px] font-bold text-[#00D395] shrink-0">EN VIVO</span>
+              <button id="active-thread-delete-btn" type="button" onclick="promptDeleteChat(activePeerId)" title="Borrar chat" class="hidden w-8 h-8 rounded-full hover:bg-[#EF4444]/20 text-[#F87171] flex items-center justify-center cursor-pointer transition">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
           </div>
 
           <div id="chat-messages-container" class="flex-1 overflow-y-auto bg-transparent p-3.5 space-y-3 no-scrollbar"></div>
@@ -676,8 +730,8 @@
         </div>
       </div>
 
-      <!-- TAB 3: LIVE REELS -->
-      <div id="tab-feed" class="hidden flex-1 flex-col overflow-hidden bg-transparent relative">
+      <!-- TAB 3: LIVE REELS (FRIENDS-ONLY 24H STATUS WITH LIKES & COMMENTS) -->
+      <div id="tab-feed" class="hidden absolute inset-0 z-10 flex-col overflow-hidden bg-black">
         <input id="reel-quick-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="handleReelMediaUpload(event, true)" class="hidden">
 
         <div class="absolute top-3 inset-x-3.5 z-20 flex items-center justify-between pointer-events-none">
@@ -716,7 +770,7 @@
       </div>
 
       <!-- BOTTOM NAVIGATION BAR -->
-      <nav class="h-14 bg-transparent grid grid-cols-3 shrink-0 z-20">
+      <nav id="main-bottom-nav" class="h-14 bg-transparent grid grid-cols-3 shrink-0 z-20 mt-auto">
         <button id="nav-tab-chats" onclick="handleChatsNavClick()" class="nav-item-black-glint nav-active-glint flex flex-col items-center justify-center gap-0.5 cursor-pointer transition">
           <i class="fa-solid fa-comment-dots text-sm"></i>
           <span class="text-[9px] font-extrabold tracking-wider">CHATS</span>
@@ -735,131 +789,181 @@
 
     </section>
 
-    <!-- APP SETTINGS MODAL (STANDARD SETTINGS MENU + BACKGROUND SCREEN) -->
+    <!-- NOTIFICATIONS MODAL -->
+    <div id="notifications-modal" class="hidden absolute inset-0 z-40 bg-black/85 backdrop-blur-xs flex flex-col justify-end">
+      <div id="notifications-sheet" class="bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] max-h-[82%] flex flex-col p-4 text-white shadow-2xl space-y-3 transition-colors duration-200">
+        <div class="flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-bell text-[#00D395] text-sm"></i>
+            <span class="text-xs font-extrabold tracking-wider">NOTIFICACIONES</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="markAllNotificationsRead()" class="notif-read-btn px-2.5 py-1 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-[10px] font-bold text-[#00D395] cursor-pointer">
+              Marcar leídas
+            </button>
+            <button type="button" onclick="closeNotificationsModal()" class="notif-close-btn w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
+              <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- SYSTEM PUSH & SOUND PERMISSION BANNER FOR MOBILE -->
+        <div id="system-push-permission-bar" class="bg-[#111816] border border-[#00D395]/40 rounded-2xl p-2.5 flex items-center justify-between gap-2.5 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <i class="fa-solid fa-mobile-screen-button text-[#00D395] text-sm shrink-0"></i>
+            <div class="min-w-0">
+              <div id="push-perm-title" class="text-[11px] font-extrabold text-white truncate">Alertas con sonido en el celular</div>
+              <div id="push-perm-subtitle" class="text-[10px] text-[#94A3B8] truncate">Activa notificaciones del sistema para recibir mensajes</div>
+            </div>
+          </div>
+          <button type="button" id="enable-system-push-btn" onclick="requestMobileSystemNotifications(true)" class="px-2.5 py-1.5 rounded-full bg-[#00D395] hover:bg-[#00B882] text-black text-[10px] font-extrabold shrink-0 cursor-pointer">
+            ACTIVAR
+          </button>
+        </div>
+
+        <div id="notifications-list-container" class="flex-1 overflow-y-auto space-y-2 no-scrollbar"></div>
+      </div>
+    </div>
+
+    <!-- APP SETTINGS MODAL -->
     <div id="app-settings-modal" class="hidden absolute inset-0 z-40 bg-black/85 backdrop-blur-xs flex flex-col justify-end">
-      <div class="bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] max-h-[88%] flex flex-col p-4 text-white shadow-2xl overflow-y-auto no-scrollbar">
+      <div id="app-settings-sheet" class="bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] max-h-[88%] flex flex-col p-4 text-white shadow-2xl overflow-y-auto no-scrollbar transition-colors duration-200">
 
         <!-- SUB-VIEW A: MAIN SETTINGS LIST -->
-        <div id="settings-main-list-view" class="space-y-3">
-          <div class="flex items-center justify-between pb-1">
+        <div id="settings-main-list-view" class="space-y-2">
+          <div class="flex items-center justify-between pb-2">
             <div class="flex items-center gap-2">
               <i class="fa-solid fa-gear text-[#00D395] text-sm"></i>
-              <span class="text-xs font-extrabold tracking-wider">AJUSTES // SETTINGS</span>
+              <span class="settings-title text-xs font-extrabold tracking-wider">AJUSTES // SETTINGS</span>
             </div>
-            <button onclick="closeAppSettingsModal()" class="w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
+            <button onclick="closeAppSettingsModal()" class="settings-close-btn w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer transition">
               <i class="fa-solid fa-xmark text-xs"></i>
             </button>
           </div>
 
-          <div class="space-y-1.5">
-            <!-- 1. SHOP // AVATAR FRAMES -->
-            <button type="button" onclick="openShopScreen()" class="w-full p-3 rounded-2xl bg-[#111114] hover:bg-[#18181D] border border-[#F59E0B]/45 flex items-center justify-between gap-3 cursor-pointer transition">
+          <div class="divide-y divide-white/10" id="settings-rows-container">
+            <!-- 0. MENU THEME (DARK / WHITE VERSION) -->
+            <button type="button" onclick="toggleSettingsMenuTheme()" class="settings-row w-full py-3 px-1 flex items-center justify-between gap-3 cursor-pointer transition hover:opacity-85">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#F59E0B] via-[#EC4899] to-[#8B5CF6] text-white flex items-center justify-center shrink-0 shadow">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#1E293B] to-[#94A3B8] text-white flex items-center justify-center shrink-0">
+                  <i id="settings-theme-icon" class="fa-solid fa-moon text-xs"></i>
+                </div>
+                <div class="text-left min-w-0">
+                  <div class="settings-item-title text-xs font-extrabold text-white">App &amp; Menu Theme</div>
+                  <div id="settings-theme-subtitle" class="settings-item-sub text-[10px] text-[#00D395] truncate">Dark Version</div>
+                </div>
+              </div>
+              <span id="setting-pill-menuTheme" class="text-[10px] font-extrabold text-[#00D395] tracking-wider">DARK</span>
+            </button>
+
+            <!-- 1. SHOP // AVATAR FRAMES -->
+            <button type="button" onclick="openShopScreen()" class="settings-row w-full py-3 px-1 flex items-center justify-between gap-3 cursor-pointer transition hover:opacity-85">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#F59E0B] via-[#EC4899] to-[#8B5CF6] text-white flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-store text-xs"></i>
                 </div>
                 <div class="text-left min-w-0">
-                  <div class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                  <div class="settings-item-title text-xs font-extrabold text-white flex items-center gap-1.5">
                     <span>Shop</span>
-                    <span class="px-1.5 py-0.5 rounded-full bg-[#F59E0B]/20 text-[#FBBF24] text-[9px] font-extrabold">FRAMES</span>
+                    <span class="text-[#F59E0B] text-[9px] font-extrabold">FRAMES</span>
                   </div>
-                  <div id="settings-current-frame-subtitle" class="text-[10px] text-[#FBBF24] truncate">Sin marco equipado</div>
+                  <div id="settings-current-frame-subtitle" class="settings-item-sub text-[10px] text-[#F59E0B] truncate">Sin marco equipado</div>
                 </div>
               </div>
               <i class="fa-solid fa-chevron-right text-xs text-[#64748B]"></i>
             </button>
 
             <!-- 2. CHANGE BACKGROUND -->
-            <button type="button" onclick="openBackgroundPickerScreen()" class="w-full p-3 rounded-2xl bg-[#111114] hover:bg-[#18181D] border border-[#00D395]/40 flex items-center justify-between gap-3 cursor-pointer transition">
+            <button type="button" onclick="openBackgroundPickerScreen()" class="settings-row w-full py-3 px-1 flex items-center justify-between gap-3 cursor-pointer transition hover:opacity-85">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#00F5FF] via-[#A855F7] to-[#EC4899] text-black flex items-center justify-center shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#00F5FF] via-[#A855F7] to-[#EC4899] text-black flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
                 </div>
                 <div class="text-left min-w-0">
-                  <div class="text-xs font-extrabold text-white">Change Background</div>
-                  <div id="settings-current-bg-subtitle" class="text-[10px] text-[#00D395] truncate">Neon Galaxy Kawaii</div>
+                  <div class="settings-item-title text-xs font-extrabold text-white">Change Background</div>
+                  <div id="settings-current-bg-subtitle" class="settings-item-sub text-[10px] text-[#00D395] truncate">Neon Galaxy Kawaii</div>
                 </div>
               </div>
               <i class="fa-solid fa-chevron-right text-xs text-[#64748B]"></i>
             </button>
 
-            <!-- 2. ACCOUNT & PROFILE -->
-            <button type="button" onclick="closeAppSettingsModal(); openEditProfilePage();" class="w-full p-3 rounded-2xl bg-[#111114] hover:bg-[#18181D] border border-[#1E1E22] flex items-center justify-between gap-3 cursor-pointer transition">
+            <!-- 3. ACCOUNT & PROFILE -->
+            <button type="button" onclick="closeAppSettingsModal(); openEditProfilePage();" class="settings-row w-full py-3 px-1 flex items-center justify-between gap-3 cursor-pointer transition hover:opacity-85">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-[#18181D] text-[#00D395] flex items-center justify-center shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-[#00D395]/15 text-[#00D395] flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-user-pen text-xs"></i>
                 </div>
                 <div class="text-left min-w-0">
-                  <div class="text-xs font-bold text-white">Account &amp; Profile</div>
-                  <div class="text-[10px] text-[#8E8E93] truncate">Alias, @username único, bio y avatar</div>
+                  <div class="settings-item-title text-xs font-bold text-white">Account &amp; Profile</div>
+                  <div class="settings-item-sub text-[10px] text-[#8E8E93] truncate">Alias, @username único, bio y avatar</div>
                 </div>
               </div>
               <i class="fa-solid fa-chevron-right text-xs text-[#64748B]"></i>
             </button>
 
-            <!-- 3. NOTIFICATIONS -->
-            <button type="button" onclick="closeAppSettingsModal(); openNotificationsModal();" class="w-full p-3 rounded-2xl bg-[#111114] hover:bg-[#18181D] border border-[#1E1E22] flex items-center justify-between gap-3 cursor-pointer transition">
+            <!-- 4. NOTIFICATIONS & SYSTEM ALERTS -->
+            <button type="button" onclick="requestMobileSystemNotifications(true); closeAppSettingsModal(); openNotificationsModal();" class="settings-row w-full py-3 px-1 flex items-center justify-between gap-3 cursor-pointer transition hover:opacity-85">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-[#18181D] text-[#38BDF8] flex items-center justify-center shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-[#38BDF8]/15 text-[#38BDF8] flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-bell text-xs"></i>
                 </div>
                 <div class="text-left min-w-0">
-                  <div class="text-xs font-bold text-white">Notifications</div>
-                  <div class="text-[10px] text-[#8E8E93] truncate">Solicitudes de amistad y mensajes</div>
+                  <div class="settings-item-title text-xs font-bold text-white">Notifications &amp; Phone Sound</div>
+                  <div id="settings-push-status-sub" class="settings-item-sub text-[10px] text-[#8E8E93] truncate">Toca para activar alertas en el celular</div>
                 </div>
               </div>
               <i class="fa-solid fa-chevron-right text-xs text-[#64748B]"></i>
             </button>
 
-            <!-- 4. CHAT SOUNDS TOGGLE -->
-            <button type="button" onclick="toggleAppSettingSwitch('sounds')" class="w-full p-3 rounded-2xl bg-[#111114] hover:bg-[#18181D] border border-[#1E1E22] flex items-center justify-between gap-3 cursor-pointer transition">
+            <!-- 5. CHAT SOUNDS TOGGLE -->
+            <button type="button" onclick="toggleAppSettingSwitch('sounds')" class="settings-row w-full py-3 px-1 flex items-center justify-between gap-3 cursor-pointer transition hover:opacity-85">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-[#18181D] text-[#C084FC] flex items-center justify-center shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-[#C084FC]/15 text-[#C084FC] flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-volume-high text-xs"></i>
                 </div>
                 <div class="text-left min-w-0">
-                  <div class="text-xs font-bold text-white">In-App Sounds</div>
-                  <div class="text-[10px] text-[#8E8E93] truncate">Efectos al enviar y recibir</div>
+                  <div class="settings-item-title text-xs font-bold text-white">In-App Sounds &amp; Vibration</div>
+                  <div class="settings-item-sub text-[10px] text-[#8E8E93] truncate">Sonido y vibración al recibir mensajes</div>
                 </div>
               </div>
-              <span id="setting-pill-sounds" class="px-2.5 py-1 rounded-full bg-[#00D395]/20 text-[#00D395] text-[10px] font-extrabold">ON</span>
+              <span id="setting-pill-sounds" class="text-[10px] font-extrabold text-[#00D395]">ON</span>
             </button>
 
-            <!-- 5. PRIVACY & ONLINE STATUS -->
-            <button type="button" onclick="toggleAppSettingSwitch('onlineStatus')" class="w-full p-3 rounded-2xl bg-[#111114] hover:bg-[#18181D] border border-[#1E1E22] flex items-center justify-between gap-3 cursor-pointer transition">
+            <!-- 6. PRIVACY & ONLINE STATUS -->
+            <button type="button" onclick="toggleAppSettingSwitch('onlineStatus')" class="settings-row w-full py-3 px-1 flex items-center justify-between gap-3 cursor-pointer transition hover:opacity-85">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-[#18181D] text-[#FBBF24] flex items-center justify-center shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-[#FBBF24]/15 text-[#FBBF24] flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-shield-halved text-xs"></i>
                 </div>
                 <div class="text-left min-w-0">
-                  <div class="text-xs font-bold text-white">Privacy &amp; Active Status</div>
-                  <div class="text-[10px] text-[#8E8E93] truncate">Mostrar indicador verde en línea</div>
+                  <div class="settings-item-title text-xs font-bold text-white">Privacy &amp; Active Status</div>
+                  <div class="settings-item-sub text-[10px] text-[#8E8E93] truncate">Mostrar indicador verde en línea</div>
                 </div>
               </div>
-              <span id="setting-pill-onlineStatus" class="px-2.5 py-1 rounded-full bg-[#00D395]/20 text-[#00D395] text-[10px] font-extrabold">VISIBLE</span>
+              <span id="setting-pill-onlineStatus" class="text-[10px] font-extrabold text-[#00D395]">VISIBLE</span>
             </button>
 
-            <!-- 6. SIGN OUT -->
-            <button type="button" onclick="closeAppSettingsModal(); signOutUserSession();" class="w-full p-3 rounded-2xl bg-[#1A0D10] hover:bg-[#291216] border border-[#3B1920] flex items-center justify-between gap-3 cursor-pointer transition">
+            <!-- 7. SIGN OUT -->
+            <button type="button" onclick="closeAppSettingsModal(); signOutUserSession();" class="settings-row w-full py-3 px-1 flex items-center justify-between gap-3 cursor-pointer transition hover:opacity-85">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-[#291216] text-[#F87171] flex items-center justify-center shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-[#EF4444]/15 text-[#F87171] flex items-center justify-center shrink-0">
                   <i class="fa-solid fa-right-from-bracket text-xs"></i>
                 </div>
                 <div class="text-left min-w-0">
-                  <div class="text-xs font-bold text-[#F87171]">Log Out</div>
-                  <div class="text-[10px] text-[#FCA5A5]/75 truncate">Cerrar sesión en este dispositivo</div>
+                  <div class="text-xs font-bold text-[#EF4444]">Log Out</div>
+                  <div class="settings-item-sub text-[10px] text-[#8E8E93] truncate">Cerrar sesión en este dispositivo</div>
                 </div>
               </div>
-              <i class="fa-solid fa-chevron-right text-xs text-[#F87171]"></i>
+              <i class="fa-solid fa-chevron-right text-xs text-[#EF4444]"></i>
             </button>
           </div>
         </div>
 
-        <!-- SUB-VIEW B: CHANGE BACKGROUND SCREEN (10 NEON THEMES + DEVICE IMAGE/GIF UPLOAD) -->
+        <!-- SUB-VIEW B: CHANGE BACKGROUND SCREEN -->
         <div id="settings-background-screen" class="hidden space-y-3.5">
           <div class="flex items-center justify-between pb-1">
             <div class="flex items-center gap-2">
-              <button type="button" onclick="backToSettingsMainList()" class="w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
+              <button type="button" onclick="backToSettingsMainList()" class="settings-sub-back-btn w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-arrow-left text-xs"></i>
               </button>
               <span class="text-xs font-extrabold tracking-wider">CHANGE BACKGROUND</span>
@@ -869,8 +973,7 @@
             </button>
           </div>
 
-          <!-- CUSTOM IMAGE / GIF FROM DEVICE STORAGE -->
-          <div class="bg-[#111114] border border-[#222226] rounded-2xl p-3 space-y-2.5">
+          <div id="settings-custom-bg-card" class="bg-[#111114] border border-[#222226] rounded-2xl p-3 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-bold text-[#8E8E93]">CUSTOM WALLPAPER (DEVICE STORAGE)</span>
               <button id="clear-custom-bg-btn" type="button" onclick="clearCustomAppBackground()" class="hidden text-[10px] font-bold text-[#F87171] hover:underline cursor-pointer">
@@ -878,25 +981,24 @@
               </button>
             </div>
 
-            <label class="w-full py-2.5 px-3.5 rounded-xl bg-[#18181D] hover:bg-[#202027] border border-dashed border-[#00D395]/60 flex items-center justify-center gap-2 text-xs font-bold text-white cursor-pointer transition">
+            <label id="settings-custom-bg-label" class="w-full py-2.5 px-3.5 rounded-xl bg-[#18181D] hover:bg-[#202027] border border-dashed border-[#00D395]/60 flex items-center justify-center gap-2 text-xs font-bold text-white cursor-pointer transition">
               <i class="fa-solid fa-image text-[#00D395]"></i>
               <span>Elegir Imagen o GIF del dispositivo</span>
               <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="handleCustomAppBackgroundUpload(event)" class="hidden">
             </label>
           </div>
 
-          <!-- 10 BASIC NEON BACKGROUNDS -->
           <div>
             <div class="text-[10px] font-bold text-[#8E8E93] mb-2">NEON DOODLE BACKGROUNDS (10)</div>
             <div id="app-backgrounds-grid" class="grid grid-cols-2 gap-2"></div>
           </div>
         </div>
 
-        <!-- SUB-VIEW C: SHOP SCREEN (10 ANIMATED DISCORD-STYLE PROFILE FRAMES) -->
+        <!-- SUB-VIEW C: SHOP SCREEN -->
         <div id="settings-shop-screen" class="hidden space-y-3.5">
           <div class="flex items-center justify-between pb-1">
             <div class="flex items-center gap-2">
-              <button type="button" onclick="backToSettingsMainList()" class="w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
+              <button type="button" onclick="backToSettingsMainList()" class="settings-sub-back-btn w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-arrow-left text-xs"></i>
               </button>
               <span class="text-xs font-extrabold tracking-wider">SHOP // MARCOS DE PERFIL</span>
@@ -907,8 +1009,7 @@
             </div>
           </div>
 
-          <!-- LIVE AVATAR + FRAME PREVIEW -->
-          <div class="bg-[#111114] border border-[#222226] rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div id="shop-preview-card" class="bg-[#111114] border border-[#222226] rounded-2xl p-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <span id="shop-preview-frame-wrap" class="avatar-frame-wrap avatar-frame-wrap-lg shrink-0">
                 <img id="shop-preview-avatar" src="" alt="Preview" class="w-12 h-12 rounded-full object-cover bg-[#18181D]">
@@ -924,14 +1025,13 @@
             </button>
           </div>
 
-          <!-- 10 FRAMES GALLERY -->
           <div id="shop-frames-grid" class="grid grid-cols-2 gap-2.5"></div>
         </div>
 
       </div>
     </div>
 
-    <!-- PROFILE MODAL -->
+    <!-- PROFILE MODAL (WITHOUT UPLOADED REELS SECTION) -->
     <div id="profile-modal" class="hidden absolute inset-0 z-40 bg-black/70 backdrop-blur-xs flex flex-col justify-end">
       <div class="bg-white rounded-t-[28px] max-h-[92%] overflow-y-auto no-scrollbar p-4 space-y-4 shadow-2xl">
         <div class="flex items-center justify-between">
@@ -996,14 +1096,10 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-3 my-4 py-2 text-center">
+            <div class="grid grid-cols-2 my-4 py-2 text-center">
               <div>
                 <div id="profile-stat-likes" class="font-display text-base font-bold text-[#13181C]">0</div>
                 <div class="text-[10px] text-[#5A6772] font-ui">Likes</div>
-              </div>
-              <div>
-                <div id="profile-stat-posts" class="font-display text-base font-bold text-[#13181C]">0</div>
-                <div class="text-[10px] text-[#5A6772] font-ui">Posts</div>
               </div>
               <div>
                 <div id="profile-stat-friends" class="font-display text-base font-bold text-[#13181C]">0</div>
@@ -1022,11 +1118,6 @@
                 <div id="profile-friends-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
               </div>
             </div>
-
-            <div class="mt-4">
-              <div class="text-[10px] font-bold text-[#5A6772] mb-2">REELS PUBLICADOS</div>
-              <div id="profile-posts-grid" class="grid grid-cols-3 gap-1.5"></div>
-            </div>
           </div>
         </div>
       </div>
@@ -1034,13 +1125,13 @@
 
     <!-- REEL COMPOSER MODAL -->
     <div id="reel-composer-modal" class="hidden absolute inset-0 z-40 bg-black/80 backdrop-blur-xs flex flex-col justify-end">
-      <div class="bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] p-4 space-y-3.5 text-white shadow-2xl">
+      <div id="reel-composer-sheet" class="bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] p-4 space-y-3.5 text-white shadow-2xl transition-colors duration-200">
         <div class="flex items-center justify-between">
           <div>
             <div class="text-xs font-extrabold tracking-wider">PUBLICAR REEL</div>
-            <div class="text-[10px] font-bold text-[#00D395]">COMPARTE UNA FOTO O GIF</div>
+            <div class="text-[10px] font-bold text-[#00D395]">SOLO TUS AMIGOS LO VERÁN</div>
           </div>
-          <button onclick="closeReelComposerSheet()" class="w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
+          <button onclick="closeReelComposerSheet()" class="composer-close-btn w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer">
             <i class="fa-solid fa-xmark text-xs"></i>
           </button>
         </div>
@@ -1055,7 +1146,7 @@
 
         <div id="reel-error-banner" class="hidden bg-[#240B10] border border-[#F87171]/60 text-[#FCA5A5] rounded-xl px-3 py-2 text-[11px] leading-snug font-ui break-words"></div>
 
-        <label class="w-full py-3 px-4 rounded-2xl bg-[#111114] hover:bg-[#18181C] border border-dashed border-[#00D395]/60 flex items-center justify-center gap-2 text-xs font-bold cursor-pointer transition">
+        <label id="reel-upload-label" class="w-full py-3 px-4 rounded-2xl bg-[#111114] hover:bg-[#18181C] border border-dashed border-[#00D395]/60 flex items-center justify-center gap-2 text-xs font-bold cursor-pointer transition">
           <i class="fa-solid fa-photo-film text-[#00D395]"></i>
           <span>Subir Foto o GIF Animado</span>
           <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onchange="handleReelMediaUpload(event)" class="hidden">
@@ -1075,7 +1166,59 @@
       </div>
     </div>
 
-    <!-- PÁGINA INDIVIDUAL DE EDITAR PERFIL (INCLUYE @USERNAME ÚNICO Y COOLDOWN 30 DÍAS) -->
+    <!-- REEL COMMENTS MODAL -->
+    <div id="reel-comments-modal" class="hidden absolute inset-0 z-40 bg-black/20 flex flex-col justify-end">
+      <div class="bg-black/45 backdrop-blur-xs border-t border-white/15 rounded-t-[28px] max-h-[76%] flex flex-col p-4 text-white shadow-2xl space-y-3">
+        <div class="flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-comment-dots text-[#00D395] text-sm"></i>
+            <span class="text-xs font-extrabold tracking-wider text-white drop-shadow">COMENTARIOS</span>
+          </div>
+          <button type="button" onclick="closeReelCommentsModal()" class="w-7 h-7 rounded-full bg-black/40 hover:bg-black/65 text-white flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+
+        <div id="reel-comments-list" class="flex-1 overflow-y-auto space-y-3 no-scrollbar min-h-[120px] px-0.5"></div>
+
+        <form onsubmit="submitReelComment(event)" class="flex items-center gap-2 pt-1 shrink-0">
+          <input
+            id="reel-comment-input"
+            type="text"
+            maxlength="160"
+            autocomplete="off"
+            placeholder="Escribe un comentario..."
+            class="flex-1 bg-black/45 border border-white/20 focus:border-[#00D395] rounded-full px-4 py-2 text-xs text-white placeholder-white/60 outline-none font-ui"
+          />
+          <button type="submit" class="w-9 h-9 rounded-full bg-[#00D395] hover:bg-[#00B882] text-[#000000] flex items-center justify-center shrink-0 cursor-pointer transition">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- DELETE CHAT CONFIRMATION MODAL -->
+    <div id="delete-chat-modal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+      <div id="delete-chat-card" class="w-full max-w-[320px] bg-[#0B0B0E] border border-[#222226] rounded-3xl p-5 text-center space-y-4 shadow-2xl transition-colors duration-200">
+        <div class="w-11 h-11 rounded-full bg-[#EF4444]/15 text-[#EF4444] flex items-center justify-center mx-auto">
+          <i class="fa-solid fa-trash-can text-base"></i>
+        </div>
+        <div class="space-y-1">
+          <h4 id="delete-chat-title" class="font-display font-bold text-sm text-white">¿Borrar este chat?</h4>
+          <p id="delete-chat-target-label" class="text-[11px] text-[#94A3B8]">Se eliminará esta conversación de tu lista.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="delete-chat-cancel-btn" onclick="closeDeleteChatModal()" class="flex-1 py-2.5 rounded-xl bg-[#18181D] text-white text-xs font-bold cursor-pointer">
+            Cancelar
+          </button>
+          <button type="button" onclick="confirmDeleteChat()" class="flex-1 py-2.5 rounded-xl bg-[#EF4444] text-white text-xs font-bold cursor-pointer">
+            Borrar Chat
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA INDIVIDUAL DE EDITAR PERFIL -->
     <section id="edit-profile-page" class="hidden absolute inset-0 z-50 bg-[#000000] flex flex-col">
       <div class="h-14 bg-[#000000] border-b border-[#1A1A1D] px-3.5 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -1221,10 +1364,20 @@
 
     let fbAuth = null;
     let fbDb = null;
+    let authInFlight = false;
     let activeMsgUnsub = null;
     let notifUnsub = null;
     let profileUnsub = null;
     let reelsUnsub = null;
+    const dmPreviewUnsubs = new Map();
+
+    function isSandboxedIframe() {
+      try {
+        return window.self !== window.top;
+      } catch (_) {
+        return true;
+      }
+    }
 
     function withTimeout(promise, ms = 4000) {
       return Promise.race([
@@ -1245,19 +1398,29 @@
     }
     window.normalizeUsername = normalizeUsername;
 
+    window.addEventListener("unhandledrejection", (event) => {
+      const msg = String(event?.reason?.message || event?.reason || "");
+      if (msg.includes("INTERNAL ASSERTION FAILED: Pending promise was never set")) {
+        event.preventDefault();
+        authInFlight = false;
+      }
+    });
+
     try {
       const app = initializeApp(DEFAULT_HEY_FIREBASE_CONFIG);
       fbAuth = getAuth(app);
       fbDb = getFirestore(app);
-      getRedirectResult(fbAuth).then((res) => {
-        if (res?.user) {
-          if (typeof window.applyAuthenticatedUser === "function") {
-            window.applyAuthenticatedUser(res.user);
-          } else {
-            window._pendingAuthUser = res.user;
+      if (!isSandboxedIframe()) {
+        getRedirectResult(fbAuth).then((res) => {
+          if (res?.user) {
+            if (typeof window.applyAuthenticatedUser === "function") {
+              window.applyAuthenticatedUser(res.user);
+            } else {
+              window._pendingAuthUser = res.user;
+            }
           }
-        }
-      }).catch(() => {});
+        }).catch(() => {});
+      }
     } catch (_) {}
 
     function getDmPairId(uid1, uid2) {
@@ -1276,6 +1439,8 @@
 
       signInGoogle: async () => {
         if (!fbAuth) return null;
+        if (authInFlight) return null;
+        authInFlight = true;
         const provider = new GoogleAuthProvider();
         try {
           return await signInWithPopup(fbAuth, provider);
@@ -1283,11 +1448,13 @@
           if (fbAuth.currentUser) {
             return { user: fbAuth.currentUser };
           }
-          if (err?.code === "auth/popup-blocked") {
+          if (!isSandboxedIframe() && err?.code === "auth/popup-blocked") {
             await signInWithRedirect(fbAuth, provider);
             return null;
           }
           throw err;
+        } finally {
+          authInFlight = false;
         }
       },
 
@@ -1307,6 +1474,8 @@
         if (activeMsgUnsub) { activeMsgUnsub(); activeMsgUnsub = null; }
         if (notifUnsub) { notifUnsub(); notifUnsub = null; }
         if (profileUnsub) { profileUnsub(); profileUnsub = null; }
+        dmPreviewUnsubs.forEach(u => u());
+        dmPreviewUnsubs.clear();
         if (fbAuth) await signOut(fbAuth).catch(() => {});
       },
 
@@ -1629,6 +1798,20 @@
         });
       },
 
+      subscribePrivateChatPreview: (myUid, peerUid, onPreview) => {
+        if (!fbDb || !myUid || !peerUid) return;
+        const pairId = getDmPairId(myUid, peerUid);
+        if (dmPreviewUnsubs.has(pairId)) return;
+        const q = query(collection(fbDb, "dms", pairId, "messages"), limit(60));
+        const unsub = onSnapshot(q, (snap) => {
+          const list = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (a.createdAtMs || a.createdAt?.toMillis?.() || 0) - (b.createdAtMs || b.createdAt?.toMillis?.() || 0));
+          onPreview(peerUid, list);
+        }, () => {});
+        dmPreviewUnsubs.set(pairId, unsub);
+      },
+
       sendPrivateMessage: async (sender, peerUid, text) => {
         if (!fbDb || !sender?.uid || !peerUid) return false;
         const pairId = getDmPairId(sender.uid, peerUid);
@@ -1661,7 +1844,7 @@
       subscribeReels: (onReels) => {
         if (!fbDb) return;
         if (reelsUnsub) reelsUnsub();
-        const q = query(collection(fbDb, "reels"), limit(40));
+        const q = query(collection(fbDb, "reels"), limit(60));
         reelsUnsub = onSnapshot(q, (snap) => {
           const items = snap.docs
             .map(d => ({ id: d.id, ...d.data() }))
@@ -1672,16 +1855,36 @@
         });
       },
 
-      publishReel: async (reel) => {
+      publishReel: async (reel, friendUids = []) => {
         if (!fbDb) throw new Error("FIRESTORE_NOT_READY");
         const activeUid = fbAuth?.currentUser?.uid || reel.uid;
         if (!activeUid || String(activeUid).startsWith("local_")) {
           throw new Error("NO_AUTH_SESSION");
         }
-        await withTimeout(addDoc(collection(fbDb, "reels"), {
+        const docRef = await withTimeout(addDoc(collection(fbDb, "reels"), {
           ...reel,
-          uid: activeUid
+          uid: activeUid,
+          likes: 0,
+          likedBy: [],
+          comments: []
         }), 6000);
+
+        for (const fUid of friendUids) {
+          if (!fUid || fUid === activeUid) continue;
+          addDoc(collection(fbDb, "users", fUid, "notifications"), {
+            type: "friend_reel",
+            reelId: docRef.id,
+            fromUid: activeUid,
+            fromAlias: reel.alias,
+            fromHandle: reel.handle,
+            fromAvatar: reel.avatar,
+            message: `${reel.alias} (${reel.handle}) subió un nuevo Reel`,
+            read: false,
+            createdAtMs: Date.now(),
+            createdAt: serverTimestamp()
+          }).catch(() => {});
+        }
+        return docRef.id;
       },
 
       toggleReelLike: async (reelId, uid, shouldLike) => {
@@ -1689,6 +1892,13 @@
         await withTimeout(updateDoc(doc(fbDb, "reels", reelId), {
           likes: increment(shouldLike ? 1 : -1),
           likedBy: shouldLike ? arrayUnion(uid) : arrayRemove(uid)
+        }), 4000);
+      },
+
+      addReelComment: async (reelId, commentObj) => {
+        if (!fbDb || !reelId || !commentObj || String(reelId).startsWith("local_")) return;
+        await withTimeout(updateDoc(doc(fbDb, "reels", reelId), {
+          comments: arrayUnion(commentObj)
         }), 4000);
       }
     };
@@ -1774,16 +1984,203 @@
     let activeChatMode = 'private';
     let activePeerId = null;
     let syncedContactIds = [];
+    const deletedChatCutoffMs = {};
+    let pendingDeletePeerId = null;
+    let activeCommentsReelId = null;
     const privateDMs = {};
     const roomMessages = {};
     let feedPosts = [];
     let userNotifications = [];
     let seenNotifIds = new Set();
+    let initialNotifSnapshotDone = false;
+    let swRegistration = null;
+    let sharedAudioCtx = null;
     let lastPostTimestamp = 0;
     let draftReelMediaUrl = null;
     let draftReelMediaType = 'PHOTO';
     let isSignUpEmailMode = false;
     let usernameCheckTimer = null;
+
+    // =========================================================
+    // MOBILE SYSTEM PUSH NOTIFICATIONS, SOUND CHIME & VIBRATION
+    // =========================================================
+    function unlockMobileAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === 'suspended') {
+          sharedAudioCtx.resume().catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function playNotificationSoundAndVibrate() {
+      if (!appPreferences.sounds) return;
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate([160, 70, 200]);
+        }
+      } catch (_) {}
+
+      try {
+        unlockMobileAudio();
+        if (!sharedAudioCtx) return;
+        const now = sharedAudioCtx.currentTime;
+        const notes = [880, 1174.66]; // A5 -> D6 crisp mobile chime
+        notes.forEach((freq, idx) => {
+          const osc = sharedAudioCtx.createOscillator();
+          const gain = sharedAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.24, now + idx * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.28);
+          osc.connect(gain);
+          gain.connect(sharedAudioCtx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.3);
+        });
+      } catch (_) {}
+    }
+
+    function updateSystemPushPermissionUI() {
+      const bar = document.getElementById('system-push-permission-bar');
+      const titleEl = document.getElementById('push-perm-title');
+      const subEl = document.getElementById('push-perm-subtitle');
+      const btnEl = document.getElementById('enable-system-push-btn');
+      const settingsSub = document.getElementById('settings-push-status-sub');
+
+      if (!('Notification' in window)) {
+        if (bar) bar.classList.add('hidden');
+        if (settingsSub) settingsSub.textContent = 'Alertas dentro de la app activas';
+        return;
+      }
+
+      const perm = Notification.permission;
+      if (perm === 'granted') {
+        if (titleEl) titleEl.textContent = 'Notificaciones del celular ACTIVAS';
+        if (subEl) subEl.textContent = 'Sonará y vibrará cuando un amigo te escriba';
+        if (btnEl) {
+          btnEl.textContent = 'PROBAR';
+          btnEl.className = 'px-2.5 py-1.5 rounded-full bg-[#1C2623] text-[#00D395] border border-[#00D395]/40 text-[10px] font-extrabold shrink-0 cursor-pointer';
+        }
+        if (settingsSub) settingsSub.textContent = 'Activadas (sonido y vibración en celular)';
+      } else if (perm === 'denied') {
+        if (titleEl) titleEl.textContent = 'Permiso bloqueado en navegador';
+        if (subEl) subEl.textContent = 'Habilita Notificaciones en Ajustes del sitio en Chrome';
+        if (btnEl) {
+          btnEl.textContent = 'BLOQUEADO';
+          btnEl.className = 'px-2.5 py-1.5 rounded-full bg-[#241215] text-[#F87171] text-[10px] font-extrabold shrink-0 cursor-pointer';
+        }
+        if (settingsSub) settingsSub.textContent = 'Bloqueadas en ajustes del navegador';
+      } else {
+        if (titleEl) titleEl.textContent = 'Alertas con sonido en el celular';
+        if (subEl) subEl.textContent = 'Activa notificaciones del sistema para recibir mensajes';
+        if (btnEl) {
+          btnEl.textContent = 'ACTIVAR';
+          btnEl.className = 'px-2.5 py-1.5 rounded-full bg-[#00D395] hover:bg-[#00B882] text-black text-[10px] font-extrabold shrink-0 cursor-pointer';
+        }
+        if (settingsSub) settingsSub.textContent = 'Toca para activar alertas en el celular';
+      }
+    }
+
+    async function requestMobileSystemNotifications(playTest = false) {
+      unlockMobileAudio();
+      if (!('Notification' in window)) {
+        if (playTest) playNotificationSoundAndVibrate();
+        return;
+      }
+      if (Notification.permission === 'default') {
+        try {
+          await Notification.requestPermission();
+        } catch (_) {}
+      }
+      updateSystemPushPermissionUI();
+      if (Notification.permission === 'granted' && playTest) {
+        playNotificationSoundAndVibrate();
+        dispatchSystemPhoneNotification({
+          id: 'test_' + Date.now(),
+          type: 'dm_message',
+          fromAlias: 'Hey!',
+          fromAvatar: currentUser.avatar,
+          message: 'Notificaciones y sonido activados en tu celular'
+        });
+      } else if (playTest) {
+        playNotificationSoundAndVibrate();
+        triggerToast('SONIDO Y VIBRACIÓN ACTIVADOS');
+      }
+    }
+
+    async function dispatchSystemPhoneNotification(notif) {
+      if (!notif) return;
+      // Don't fire OS push if user is already viewing that exact DM thread in foreground
+      const isViewingSameDm =
+        document.visibilityState === 'visible' &&
+        activeChatMode === 'private' &&
+        activePeerId &&
+        notif.type === 'dm_message' &&
+        notif.fromUid === activePeerId;
+
+      if (!isViewingSameDm) {
+        playNotificationSoundAndVibrate();
+      }
+
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      if (isViewingSameDm && document.hasFocus()) return;
+
+      const title = notif.type === 'dm_message'
+        ? `${notif.fromAlias || 'Amigo'} en Hey!`
+        : (notif.type === 'friend_reel' ? `Nuevo Reel de ${notif.fromAlias || 'tu amigo'}` : 'Hey!');
+      const body = notif.message || 'Tienes un nuevo mensaje';
+      const options = {
+        body,
+        icon: notif.fromAvatar || '/icon-192.png',
+        badge: '/icon-192.png',
+        tag: notif.fromUid ? `hey_dm_${notif.fromUid}` : `hey_${notif.id || Date.now()}`,
+        renotify: true,
+        vibrate: [180, 80, 180],
+        silent: false,
+        data: {
+          fromUid: notif.fromUid || '',
+          reelId: notif.reelId || '',
+          type: notif.type || 'dm_message'
+        }
+      };
+
+      try {
+        const reg = swRegistration || (navigator.serviceWorker ? await navigator.serviceWorker.getRegistration() : null);
+        if (reg && reg.showNotification) {
+          await reg.showNotification(title, options);
+          return;
+        }
+      } catch (_) {}
+
+      try {
+        const sysNotif = new Notification(title, options);
+        sysNotif.onclick = () => {
+          window.focus();
+          if (notif.type === 'dm_message' && notif.fromUid) {
+            openPrivateChat(notif.fromUid);
+          } else if (notif.type === 'friend_reel' && notif.reelId) {
+            openFriendReelFromNotification(notif.id, notif.reelId);
+          }
+          sysNotif.close();
+        };
+      } catch (_) {}
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then((reg) => {
+        swRegistration = reg;
+      }).catch(() => {});
+    }
+
+    ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        unlockMobileAudio();
+      }, { once: true, passive: true });
+    });
 
     const PROFILE_THEME_META = {
       candies: { label: 'Caramelos Sutiles', css: 'banner-theme-candies' },
@@ -1816,10 +2213,144 @@
 
     let activeAppBackgroundId = 'app-bg-1';
     let customAppBackgroundDataUrl = null;
+    let settingsMenuTheme = 'dark';
     const appPreferences = {
       sounds: true,
       onlineStatus: true
     };
+
+    function applySettingsMenuTheme(mode) {
+      settingsMenuTheme = mode === 'white' ? 'white' : 'dark';
+      const isWhite = settingsMenuTheme === 'white';
+      document.body.classList.toggle('app-menu-white', isWhite);
+
+      const sheet = document.getElementById('app-settings-sheet');
+      const rowsContainer = document.getElementById('settings-rows-container');
+      const themePill = document.getElementById('setting-pill-menuTheme');
+      const themeSub = document.getElementById('settings-theme-subtitle');
+      const themeIcon = document.getElementById('settings-theme-icon');
+
+      if (sheet) {
+        sheet.className = isWhite
+          ? 'bg-white border-t border-slate-200 rounded-t-[28px] max-h-[88%] flex flex-col p-4 text-[#0F172A] shadow-2xl overflow-y-auto no-scrollbar transition-colors duration-200'
+          : 'bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] max-h-[88%] flex flex-col p-4 text-white shadow-2xl overflow-y-auto no-scrollbar transition-colors duration-200';
+      }
+      if (rowsContainer) {
+        rowsContainer.className = isWhite ? 'divide-y divide-slate-200' : 'divide-y divide-white/10';
+      }
+      document.querySelectorAll('#app-settings-sheet .settings-item-title').forEach(el => {
+        el.classList.toggle('text-[#0F172A]', isWhite);
+        el.classList.toggle('text-white', !isWhite);
+      });
+      document.querySelectorAll('#app-settings-sheet .settings-close-btn, #app-settings-sheet .settings-sub-back-btn').forEach(el => {
+        el.className = isWhite
+          ? 'settings-close-btn w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0F172A] flex items-center justify-center cursor-pointer transition'
+          : 'settings-close-btn w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer transition';
+      });
+      const customBgCard = document.getElementById('settings-custom-bg-card');
+      if (customBgCard) {
+        customBgCard.className = isWhite
+          ? 'bg-slate-100 border border-slate-200 rounded-2xl p-3 space-y-2.5'
+          : 'bg-[#111114] border border-[#222226] rounded-2xl p-3 space-y-2.5';
+      }
+      const customBgLabel = document.getElementById('settings-custom-bg-label');
+      if (customBgLabel) {
+        customBgLabel.className = isWhite
+          ? 'w-full py-2.5 px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-dashed border-[#00A878] flex items-center justify-center gap-2 text-xs font-bold text-[#0F172A] cursor-pointer transition'
+          : 'w-full py-2.5 px-3.5 rounded-xl bg-[#18181D] hover:bg-[#202027] border border-dashed border-[#00D395]/60 flex items-center justify-center gap-2 text-xs font-bold text-white cursor-pointer transition';
+      }
+      const shopPrevCard = document.getElementById('shop-preview-card');
+      const shopPrevTitle = document.getElementById('shop-preview-title');
+      if (shopPrevCard) {
+        shopPrevCard.className = isWhite
+          ? 'bg-slate-100 border border-slate-200 rounded-2xl p-3 flex items-center justify-between gap-3'
+          : 'bg-[#111114] border border-[#222226] rounded-2xl p-3 flex items-center justify-between gap-3';
+      }
+      if (shopPrevTitle) {
+        shopPrevTitle.classList.toggle('text-[#0F172A]', isWhite);
+        shopPrevTitle.classList.toggle('text-white', !isWhite);
+      }
+
+      const notifSheet = document.getElementById('notifications-sheet');
+      if (notifSheet) {
+        notifSheet.className = isWhite
+          ? 'bg-white border-t border-slate-200 rounded-t-[28px] max-h-[82%] flex flex-col p-4 text-[#0F172A] shadow-2xl space-y-3 transition-colors duration-200'
+          : 'bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] max-h-[82%] flex flex-col p-4 text-white shadow-2xl space-y-3 transition-colors duration-200';
+      }
+      document.querySelectorAll('#notifications-sheet .notif-read-btn').forEach(el => {
+        el.className = isWhite
+          ? 'notif-read-btn px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-[#00A878] cursor-pointer'
+          : 'notif-read-btn px-2.5 py-1 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-[10px] font-bold text-[#00D395] cursor-pointer';
+      });
+      document.querySelectorAll('#notifications-sheet .notif-close-btn').forEach(el => {
+        el.className = isWhite
+          ? 'notif-close-btn w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0F172A] flex items-center justify-center cursor-pointer'
+          : 'notif-close-btn w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer';
+      });
+
+      const composerSheet = document.getElementById('reel-composer-sheet');
+      const reelUploadLabel = document.getElementById('reel-upload-label');
+      const reelCaptionInput = document.getElementById('reel-caption-input');
+      if (composerSheet) {
+        composerSheet.className = isWhite
+          ? 'bg-white border-t border-slate-200 rounded-t-[28px] p-4 space-y-3.5 text-[#0F172A] shadow-2xl transition-colors duration-200'
+          : 'bg-[#09090B] border-t border-[#1E1E22] rounded-t-[28px] p-4 space-y-3.5 text-white shadow-2xl transition-colors duration-200';
+      }
+      document.querySelectorAll('#reel-composer-sheet .composer-close-btn').forEach(el => {
+        el.className = isWhite
+          ? 'composer-close-btn w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0F172A] flex items-center justify-center cursor-pointer'
+          : 'composer-close-btn w-7 h-7 rounded-full bg-[#141417] hover:bg-[#1E1E22] text-white flex items-center justify-center cursor-pointer';
+      });
+      if (reelUploadLabel) {
+        reelUploadLabel.className = isWhite
+          ? 'w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-dashed border-[#00A878] flex items-center justify-center gap-2 text-xs font-bold text-[#0F172A] cursor-pointer transition'
+          : 'w-full py-3 px-4 rounded-2xl bg-[#111114] hover:bg-[#18181C] border border-dashed border-[#00D395]/60 flex items-center justify-center gap-2 text-xs font-bold cursor-pointer transition';
+      }
+      if (reelCaptionInput) {
+        reelCaptionInput.className = isWhite
+          ? 'w-full bg-slate-100 border border-slate-200 focus:border-[#00A878] rounded-xl px-3.5 py-2.5 text-xs text-[#0F172A] placeholder-slate-400 outline-none font-ui'
+          : 'w-full bg-[#111114] border border-[#222226] focus:border-[#00D395] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-[#64748B] outline-none font-ui';
+      }
+
+      const delCard = document.getElementById('delete-chat-card');
+      const delTitle = document.getElementById('delete-chat-title');
+      const delCancel = document.getElementById('delete-chat-cancel-btn');
+      if (delCard) {
+        delCard.className = isWhite
+          ? 'w-full max-w-[320px] bg-white border border-slate-200 rounded-3xl p-5 text-center space-y-4 shadow-2xl transition-colors duration-200'
+          : 'w-full max-w-[320px] bg-[#0B0B0E] border border-[#222226] rounded-3xl p-5 text-center space-y-4 shadow-2xl transition-colors duration-200';
+      }
+      if (delTitle) {
+        delTitle.classList.toggle('text-[#0F172A]', isWhite);
+        delTitle.classList.toggle('text-white', !isWhite);
+      }
+      if (delCancel) {
+        delCancel.className = isWhite
+          ? 'flex-1 py-2.5 rounded-xl bg-slate-100 text-[#0F172A] text-xs font-bold cursor-pointer'
+          : 'flex-1 py-2.5 rounded-xl bg-[#18181D] text-white text-xs font-bold cursor-pointer';
+      }
+
+      if (themePill) {
+        themePill.textContent = isWhite ? 'WHITE' : 'DARK';
+        themePill.className = isWhite
+          ? 'text-[10px] font-extrabold text-[#00A878] tracking-wider'
+          : 'text-[10px] font-extrabold text-[#00D395] tracking-wider';
+      }
+      if (themeSub) {
+        themeSub.textContent = isWhite ? 'White Version' : 'Dark Version';
+      }
+      if (themeIcon) {
+        themeIcon.className = isWhite ? 'fa-solid fa-sun text-xs text-[#FACC15]' : 'fa-solid fa-moon text-xs';
+      }
+
+      renderAppBackgroundsGrid();
+      renderShopFramesGrid();
+      renderNotificationsUI();
+    }
+
+    function toggleSettingsMenuTheme() {
+      applySettingsMenuTheme(settingsMenuTheme === 'dark' ? 'white' : 'dark');
+    }
 
     function applyAppBackground(bgId) {
       customAppBackgroundDataUrl = null;
@@ -1864,14 +2395,15 @@
     function renderAppBackgroundsGrid() {
       const grid = document.getElementById('app-backgrounds-grid');
       if (!grid) return;
+      const isWhite = settingsMenuTheme === 'white';
       grid.innerHTML = APP_BACKGROUND_THEMES.map(bg => {
         const selected = !customAppBackgroundDataUrl && activeAppBackgroundId === bg.id;
         return `
-          <button type="button" onclick="selectAppBackground('${bg.id}')" class="p-2.5 rounded-2xl border ${selected ? 'border-[#00D395] bg-[#111816]' : 'border-[#1E1E22] bg-[#111114] hover:border-[#323238]'} flex items-center gap-2.5 text-left cursor-pointer transition">
+          <button type="button" onclick="selectAppBackground('${bg.id}')" class="p-2.5 rounded-2xl border ${selected ? 'border-[#00D395] ' + (isWhite ? 'bg-emerald-50' : 'bg-[#111816]') : (isWhite ? 'border-slate-200 bg-slate-100 hover:border-slate-300' : 'border-[#1E1E22] bg-[#111114] hover:border-[#323238]')} flex items-center gap-2.5 text-left cursor-pointer transition">
             <span class="w-7 h-7 rounded-full shrink-0 border border-white/25 flex items-center justify-center" style="background: ${bg.accent};">
               ${selected ? '<i class="fa-solid fa-check text-[10px] text-black font-black"></i>' : ''}
             </span>
-            <span class="text-[11px] font-bold text-white leading-tight truncate">${bg.name}</span>
+            <span class="text-[11px] font-bold ${isWhite ? 'text-[#0F172A]' : 'text-white'} leading-tight truncate">${bg.name}</span>
           </button>
         `;
       }).join('');
@@ -1890,16 +2422,17 @@
         if (pill) {
           pill.textContent = appPreferences.sounds ? 'ON' : 'OFF';
           pill.className = appPreferences.sounds
-            ? 'px-2.5 py-1 rounded-full bg-[#00D395]/20 text-[#00D395] text-[10px] font-extrabold'
-            : 'px-2.5 py-1 rounded-full bg-[#1C1C21] text-[#8E8E93] text-[10px] font-extrabold';
+            ? 'text-[10px] font-extrabold text-[#00D395]'
+            : 'text-[10px] font-extrabold text-[#8E8E93]';
         }
+        if (appPreferences.sounds) playNotificationSoundAndVibrate();
       } else if (key === 'onlineStatus') {
         const pill = document.getElementById('setting-pill-onlineStatus');
         if (pill) {
           pill.textContent = appPreferences.onlineStatus ? 'VISIBLE' : 'OCULTO';
           pill.className = appPreferences.onlineStatus
-            ? 'px-2.5 py-1 rounded-full bg-[#00D395]/20 text-[#00D395] text-[10px] font-extrabold'
-            : 'px-2.5 py-1 rounded-full bg-[#1C1C21] text-[#8E8E93] text-[10px] font-extrabold';
+            ? 'text-[10px] font-extrabold text-[#00D395]'
+            : 'text-[10px] font-extrabold text-[#8E8E93]';
         }
       }
     }
@@ -1970,11 +2503,12 @@
     function renderShopFramesGrid() {
       const grid = document.getElementById('shop-frames-grid');
       if (!grid) return;
+      const isWhite = settingsMenuTheme === 'white';
       grid.innerHTML = SHOP_AVATAR_FRAMES.map(frame => {
         const isOwned = ownedAvatarFrames.has(frame.id);
         const isEquipped = currentUser.avatarFrame === frame.id;
         return `
-          <div class="p-2.5 rounded-2xl border ${isEquipped ? 'border-[#00D395] bg-[#111916]' : 'border-[#1E1E22] bg-[#111114]'} flex flex-col items-center text-center gap-2">
+          <div class="p-2.5 rounded-2xl border ${isEquipped ? 'border-[#00D395] ' + (isWhite ? 'bg-emerald-50' : 'bg-[#111916]') : (isWhite ? 'border-slate-200 bg-slate-100' : 'border-[#1E1E22] bg-[#111114]')} flex flex-col items-center text-center gap-2">
             <div class="pt-1">
               <span class="avatar-frame-wrap ${frame.id}">
                 <img src="${currentUser.avatar}" alt="${frame.name}" class="w-12 h-12 rounded-full object-cover bg-[#18181D]">
@@ -1982,9 +2516,9 @@
               </span>
             </div>
             <div class="w-full min-w-0">
-              <span class="text-[8px] font-extrabold px-1.5 py-0.5 rounded-full bg-white/10 text-[#00D395] tracking-wider">${frame.tag}</span>
-              <div class="text-[11px] font-extrabold text-white truncate mt-1">${frame.name}</div>
-              <div class="text-[9px] text-[#8E8E93] line-clamp-1">${frame.desc}</div>
+              <span class="text-[8px] font-extrabold px-1.5 py-0.5 rounded-full ${isWhite ? 'bg-slate-200 text-[#00A878]' : 'bg-white/10 text-[#00D395]'} tracking-wider">${frame.tag}</span>
+              <div class="text-[11px] font-extrabold ${isWhite ? 'text-[#0F172A]' : 'text-white'} truncate mt-1">${frame.name}</div>
+              <div class="text-[9px] ${isWhite ? 'text-slate-500' : 'text-[#8E8E93]'} line-clamp-1">${frame.desc}</div>
             </div>
             ${isEquipped
               ? `<button type="button" disabled class="w-full py-1.5 rounded-xl bg-[#00D395]/20 text-[#00D395] text-[10px] font-extrabold">EQUIPADO</button>`
@@ -2027,6 +2561,8 @@
     }
 
     function openAppSettingsModal() {
+      applySettingsMenuTheme(settingsMenuTheme);
+      updateSystemPushPermissionUI();
       backToSettingsMainList();
       syncUserAvatarFramesUI();
       renderAppBackgroundsGrid();
@@ -2128,13 +2664,22 @@
         if (operatorsDB[fUid] && !syncedContactIds.includes(fUid)) {
           syncedContactIds.push(fUid);
         }
+        if (currentUser.uid && window._fbBridge?.subscribePrivateChatPreview) {
+          window._fbBridge.subscribePrivateChatPreview(currentUser.uid, fUid, (peerId, msgs) => {
+            privateDMs[`dm_${peerId}`] = msgs;
+            renderPrivateInbox();
+          });
+        }
       }
       renderPrivateInbox();
+      renderFeedPosts();
     }
 
     function startBackgroundSync(fbUser) {
       if (!window._fbBridge?.isReady?.() || !fbUser?.uid) return;
       const uid = fbUser.uid;
+      initialNotifSnapshotDone = false;
+      seenNotifIds.clear();
 
       window._fbBridge.ensureUserProfile(fbUser, currentUser).then((dbProfile) => {
         if (!dbProfile) return;
@@ -2160,18 +2705,29 @@
         });
 
         window._fbBridge.subscribeNotifications(uid, (items) => {
+          if (!initialNotifSnapshotDone) {
+            items.forEach(item => seenNotifIds.add(item.id));
+            initialNotifSnapshotDone = true;
+            userNotifications = items;
+            renderNotificationsUI();
+            return;
+          }
+
           userNotifications = items;
           renderNotificationsUI();
-          const newest = items[0];
-          if (newest && !newest.read && !seenNotifIds.has(newest.id)) {
-            seenNotifIds.add(newest.id);
-            triggerToast(newest.message.toUpperCase().slice(0, 44));
-          }
+
+          const freshUnread = items.filter(n => !n.read && !seenNotifIds.has(n.id));
+          freshUnread.forEach(n => {
+            seenNotifIds.add(n.id);
+            triggerToast(n.message.toUpperCase().slice(0, 44));
+            dispatchSystemPhoneNotification(n);
+          });
         });
 
         window._fbBridge.subscribeReels((items) => {
           feedPosts = items;
           renderFeedPosts();
+          if (activeCommentsReelId) renderReelCommentsModal();
         });
       } catch (_) {}
     }
@@ -2246,6 +2802,7 @@
 
     async function loginWithEmailPassword(e) {
       e.preventDefault();
+      unlockMobileAudio();
       showAuthError('');
       const email = (document.getElementById('auth-email-input')?.value || '').trim();
       const password = (document.getElementById('auth-password-input')?.value || '').trim();
@@ -2278,6 +2835,7 @@
     }
 
     async function loginWithSocial(provider) {
+      unlockMobileAudio();
       showAuthError('');
       try {
         if (window._fbBridge?.isReady?.()) {
@@ -2300,6 +2858,10 @@
     }
 
     function enterGlobalAsGuest(fromAuth = false) {
+      unlockMobileAudio();
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().then(() => updateSystemPushPermissionUI()).catch(() => {});
+      }
       if (!fromAuth && window._fbBridge?.isReady?.() && !window._fbBridge.getCurrentUid()) {
         window._fbBridge.signInGuest?.().catch(() => {});
       }
@@ -2486,47 +3048,182 @@
       triggerToast('SOLICITUD RECHAZADA');
     }
 
+    function promptDeleteChat(peerId) {
+      if (!peerId) return;
+      pendingDeletePeerId = peerId;
+      const peer = operatorsDB[peerId];
+      const lbl = document.getElementById('delete-chat-target-label');
+      if (lbl && peer) {
+        lbl.textContent = `Se eliminará el chat con ${peer.alias} (${peer.handle}) de tu bandeja.`;
+      }
+      document.getElementById('delete-chat-modal')?.classList.remove('hidden');
+    }
+
+    function closeDeleteChatModal() {
+      pendingDeletePeerId = null;
+      document.getElementById('delete-chat-modal')?.classList.add('hidden');
+    }
+
+    function confirmDeleteChat() {
+      if (!pendingDeletePeerId) return;
+      const peerId = pendingDeletePeerId;
+      deletedChatCutoffMs[peerId] = Date.now();
+      privateDMs[`dm_${peerId}`] = [];
+      if (activeChatMode === 'private' && activePeerId === peerId) {
+        backToPrivateInbox();
+      }
+      closeDeleteChatModal();
+      renderPrivateInbox();
+      triggerToast('CHAT BORRADO');
+    }
+
+    function attachInboxChatGestures() {
+      const rows = document.querySelectorAll('[data-chat-swipe-peer]');
+      rows.forEach((wrapper) => {
+        const peerId = wrapper.getAttribute('data-chat-swipe-peer');
+        const card = wrapper.querySelector('.chat-swipe-card');
+        const bg = wrapper.querySelector('.chat-swipe-bg');
+        if (!card || !peerId) return;
+
+        let startX = 0;
+        let currentX = 0;
+        let dragging = false;
+        let holdTimer = null;
+        let gestureTriggered = false;
+
+        const clearHold = () => {
+          if (holdTimer) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+        };
+
+        const onStart = (clientX) => {
+          startX = clientX;
+          currentX = 0;
+          dragging = true;
+          gestureTriggered = false;
+          card.style.transition = 'none';
+          clearHold();
+          holdTimer = setTimeout(() => {
+            gestureTriggered = true;
+            dragging = false;
+            card.style.transform = 'translateX(0px)';
+            if (bg) bg.style.opacity = '0';
+            promptDeleteChat(peerId);
+          }, 1000);
+        };
+
+        const onMove = (clientX) => {
+          if (!dragging) return;
+          const dx = clientX - startX;
+          if (Math.abs(dx) > 10) clearHold();
+          if (dx > 0) {
+            currentX = Math.min(dx, 140);
+            card.style.transform = `translateX(${currentX}px)`;
+            if (bg) bg.style.opacity = String(Math.min(currentX / 80, 1));
+          }
+        };
+
+        const onEnd = () => {
+          clearHold();
+          if (!dragging) return;
+          dragging = false;
+          card.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)';
+          if (currentX >= 85) {
+            gestureTriggered = true;
+            card.style.transform = 'translateX(0px)';
+            if (bg) bg.style.opacity = '0';
+            promptDeleteChat(peerId);
+          } else {
+            card.style.transform = 'translateX(0px)';
+            if (bg) bg.style.opacity = '0';
+          }
+        };
+
+        card.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+        card.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+        card.addEventListener('touchend', onEnd);
+        card.addEventListener('touchcancel', onEnd);
+
+        card.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          onStart(e.clientX);
+        });
+        card.addEventListener('mousemove', (e) => onMove(e.clientX));
+        card.addEventListener('mouseup', onEnd);
+        card.addEventListener('mouseleave', () => {
+          clearHold();
+          if (dragging) onEnd();
+        });
+
+        card.addEventListener('click', (e) => {
+          if (gestureTriggered || currentX > 12) {
+            e.preventDefault();
+            e.stopPropagation();
+            gestureTriggered = false;
+            return;
+          }
+          hideInboxSearchBar(true);
+          openPrivateChat(peerId);
+        });
+      });
+    }
+
     function renderPrivateInbox() {
       const container = document.getElementById('private-conversations-list');
       if (!container) return;
 
       const query = (document.getElementById('contact-search-input')?.value || '').trim().toLowerCase();
-      const list = syncedContactIds.filter(cid => {
+      const allCandidateIds = Array.from(new Set([...(currentUser.friends || []), ...syncedContactIds]));
+      const list = allCandidateIds.filter(cid => {
         const op = operatorsDB[cid];
         if (!op) return false;
+        const cutoff = deletedChatCutoffMs[cid] || 0;
+        const dmThread = (privateDMs[`dm_${cid}`] || []).filter(m => (m.createdAtMs || 0) > cutoff);
+        if (cutoff > 0 && dmThread.length === 0) return false;
         return !query || op.alias.toLowerCase().includes(query) || op.handle.toLowerCase().includes(query);
       });
 
       if (list.length === 0) {
         container.innerHTML = `
           <div class="p-8 text-center space-y-1.5">
-            <div class="text-xs font-bold text-white">SIN AMIGOS AÚN</div>
+            <div class="text-xs font-bold text-white">SIN CHATS DE AMIGOS AÚN</div>
             <p class="text-[11px] text-[#8E8E93]">Toca la lupa arriba a la izquierda para buscar un @username y enviar solicitud.</p>
           </div>
         `;
         return;
       }
 
-      return list.map(cid => {
+      container.innerHTML = list.map(cid => {
         const peer = operatorsDB[cid];
-        const dmThread = privateDMs[`dm_${cid}`] || [];
+        const cutoff = deletedChatCutoffMs[cid] || 0;
+        const dmThread = (privateDMs[`dm_${cid}`] || []).filter(m => (m.createdAtMs || 0) > cutoff);
         const lastMsg = dmThread[dmThread.length - 1];
         return `
-          <div onclick="hideInboxSearchBar(true); openPrivateChat('${peer.id}')" class="px-3.5 py-2.5 hover:bg-white/5 flex items-center gap-3 cursor-pointer transition">
-            <div class="relative shrink-0">
-              <img src="${peer.avatar}" alt="${peer.alias}" class="w-11 h-11 rounded-full object-cover border border-[#00D395]/60 bg-[#181F26]">
-              <span class="flag-circle-sm absolute -bottom-0.5 -right-0.5"><span class="fi fi-${peer.country}"></span></span>
+          <div data-chat-swipe-peer="${peer.id}" class="chat-swipe-wrapper select-none">
+            <div class="chat-swipe-bg">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>BORRAR CHAT</span>
             </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold text-white truncate">${peer.alias} <span class="text-[10px] font-normal text-[#00D395]">${peer.handle}</span></span>
-                <span class="text-[9px] text-[#64748B]">${lastMsg ? lastMsg.time : 'AHORA'}</span>
+            <div class="chat-swipe-card bg-transparent px-3.5 py-2.5 hover:bg-white/5 flex items-center gap-3 cursor-pointer">
+              <div class="relative shrink-0">
+                <img src="${peer.avatar}" alt="${peer.alias}" class="w-11 h-11 rounded-full object-cover border border-[#00D395]/60 bg-[#181F26]">
+                <span class="flag-circle-sm absolute -bottom-0.5 -right-0.5"><span class="fi fi-${peer.country}"></span></span>
               </div>
-              <p class="text-[11px] text-[#94A3B8] truncate mt-0.5">${escapeHtml(lastMsg ? lastMsg.text : 'Toca para chatear en privado...')}</p>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-white truncate">${escapeHtml(peer.alias)} <span class="text-[10px] font-normal text-[#00D395]">${escapeHtml(peer.handle)}</span></span>
+                  <span class="text-[9px] text-[#64748B]">${lastMsg ? escapeHtml(lastMsg.time || '') : 'AHORA'}</span>
+                </div>
+                <p class="text-[11px] text-[#94A3B8] truncate mt-0.5">${escapeHtml(lastMsg ? lastMsg.text : 'Toca para chatear en privado...')}</p>
+              </div>
             </div>
           </div>
         `;
       }).join('');
+
+      attachInboxChatGestures();
     }
 
     function backToPrivateInbox() {
@@ -2544,6 +3241,7 @@
         inboxView.classList.remove('hidden');
         inboxView.classList.add('flex');
       }
+      document.getElementById('active-thread-delete-btn')?.classList.add('hidden');
       renderPrivateInbox();
     }
 
@@ -2571,7 +3269,27 @@
     }
 
     async function openPrivateChat(peerId) {
-      const peer = operatorsDB[peerId];
+      let peer = operatorsDB[peerId];
+      if (!peer && window._fbBridge?.fetchUserByUid) {
+        const remote = await window._fbBridge.fetchUserByUid(peerId);
+        if (remote) {
+          operatorsDB[peerId] = {
+            id: peerId,
+            uid: peerId,
+            alias: remote.alias || 'USER',
+            username: remote.username || 'user',
+            handle: remote.handle || '@user',
+            provider: remote.provider || 'HEY',
+            country: remote.country || 'ni',
+            theme: remote.theme || 'candies',
+            bannerImage: remote.bannerImage || null,
+            avatar: remote.avatar || DEFAULT_AVATAR_LIBRARY[0],
+            legend: remote.legend || 'En Hey!',
+            friends: remote.friends || []
+          };
+          peer = operatorsDB[peerId];
+        }
+      }
       if (!peer) return;
       hideInboxSearchBar(true);
       activeChatMode = 'private';
@@ -2590,6 +3308,7 @@
       document.getElementById('active-room-name').textContent = `${peer.alias} (${peer.handle})`;
       document.getElementById('active-room-flag').innerHTML = `<span class="flag-circle-sm"><span class="fi fi-${peer.country}"></span></span>`;
       document.getElementById('active-thread-status').classList.add('hidden');
+      document.getElementById('active-thread-delete-btn')?.classList.remove('hidden');
 
       let myUid = currentUser.uid;
       if ((!myUid || String(myUid).startsWith('local_')) && window._fbBridge?.isReady?.() && !window._fbBridge.getCurrentUid()) {
@@ -2602,7 +3321,8 @@
 
       if (window._fbBridge?.isReady?.() && myUid) {
         window._fbBridge.subscribePrivateMessages(myUid, peerId, (msgs) => {
-          privateDMs[activeRoomId] = msgs;
+          const cutoff = deletedChatCutoffMs[peerId] || 0;
+          privateDMs[activeRoomId] = msgs.filter(m => (m.createdAtMs || 0) > cutoff);
           renderChatMessages();
         }, (err) => {
           triggerToast(`ERROR FIRESTORE DM: ${err?.code || 'PERMISO DENEGADO'}`);
@@ -2624,6 +3344,7 @@
       document.getElementById('active-thread-view').classList.add('flex');
 
       document.getElementById('active-thread-avatar-wrap').classList.add('hidden');
+      document.getElementById('active-thread-delete-btn')?.classList.add('hidden');
       document.getElementById('active-room-flag').innerHTML = flagCode === 'globe'
         ? `<i class="fa-solid fa-globe text-[#00A878] text-xs"></i>`
         : `<span class="flag-circle-sm"><span class="fi fi-${flagCode}"></span></span>`;
@@ -2720,6 +3441,7 @@
 
     async function sendChatMessage(e) {
       e.preventDefault();
+      unlockMobileAudio();
       const input = document.getElementById('chat-input');
       const text = (input?.value || '').trim();
       if (!text) return;
@@ -2756,7 +3478,7 @@
       }
 
       input.value = '';
-      const msg = { id: Date.now(), userId: 'user_self', time: getNowTime(), text };
+      const msg = { id: Date.now(), userId: 'user_self', time: getNowTime(), text, createdAtMs: Date.now() };
       if (activeChatMode === 'private') {
         if (!privateDMs[activeRoomId]) privateDMs[activeRoomId] = [];
         privateDMs[activeRoomId].push(msg);
@@ -2766,6 +3488,34 @@
         roomMessages[activeRoomId].push(msg);
       }
       renderChatMessages();
+    }
+
+    function openFriendReelFromNotification(notifId, reelId) {
+      const notif = userNotifications.find(n => n.id === notifId);
+      if (notif) notif.read = true;
+      renderNotificationsUI();
+      if (currentUser.uid && notifId) {
+        window._fbBridge?.markAllNotificationsRead?.(currentUser.uid, [notifId]);
+      }
+      closeNotificationsModal();
+      switchBottomTab('feed');
+      setTimeout(() => {
+        const targetCard = document.querySelector(`[data-reel-card-id="${reelId}"]`);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 90);
+    }
+
+    function openDmFromNotification(notifId, fromUid) {
+      const notif = userNotifications.find(n => n.id === notifId);
+      if (notif) notif.read = true;
+      renderNotificationsUI();
+      if (currentUser.uid && notifId) {
+        window._fbBridge?.markAllNotificationsRead?.(currentUser.uid, [notifId]);
+      }
+      closeNotificationsModal();
+      if (fromUid) openPrivateChat(fromUid);
     }
 
     function renderNotificationsUI() {
@@ -2778,27 +3528,35 @@
 
       const container = document.getElementById('notifications-list-container');
       if (!container) return;
+      const isWhite = settingsMenuTheme === 'white';
 
       if (userNotifications.length === 0) {
-        container.innerHTML = `<div class="py-10 text-center text-xs text-[#8E8E93]">Sin notificaciones recientes.</div>`;
+        container.innerHTML = `<div class="py-10 text-center text-xs ${isWhite ? 'text-slate-500' : 'text-[#8E8E93]'}">Sin notificaciones recientes.</div>`;
         return;
       }
 
       container.innerHTML = userNotifications.map(n => {
         const isPendingReq = n.type === 'friend_request' && n.status === 'pending';
+        const isFriendReel = n.type === 'friend_reel' && n.reelId;
+        const isDmMsg = n.type === 'dm_message' && n.fromUid;
+        const clickAttr = isFriendReel
+          ? `onclick="openFriendReelFromNotification('${n.id}', '${n.reelId}')"`
+          : (isDmMsg ? `onclick="openDmFromNotification('${n.id}', '${n.fromUid}')"` : '');
         return `
-          <div class="bg-[#111114] border ${n.read ? 'border-[#1E1E22]' : 'border-[#00D395]/50'} rounded-2xl p-3 flex items-center justify-between gap-2.5">
+          <div ${clickAttr} class="${isWhite ? 'bg-slate-100' : 'bg-[#111114]'} border ${n.read ? (isWhite ? 'border-slate-200' : 'border-[#1E1E22]') : 'border-[#00D395]/50'} rounded-2xl p-3 flex items-center justify-between gap-2.5 ${(isFriendReel || isDmMsg) ? (isWhite ? 'cursor-pointer hover:bg-slate-200/70' : 'cursor-pointer hover:bg-[#18181D]') : ''}">
             <div class="flex items-center gap-2.5 min-w-0">
               <img src="${n.fromAvatar || DEFAULT_AVATAR_LIBRARY[0]}" class="w-9 h-9 rounded-full object-cover border border-[#00D395]/50 shrink-0">
               <div class="min-w-0">
-                <p class="text-xs text-white leading-snug break-words">${escapeHtml(n.message)}</p>
+                <p class="text-xs ${isWhite ? 'text-[#0F172A]' : 'text-white'} leading-snug break-words">${escapeHtml(n.message)}</p>
                 ${n.type === 'friend_request' && n.status === 'accepted' ? `<span class="text-[10px] font-bold text-[#00D395]">AMISTAD ACEPTADA</span>` : ''}
+                ${isFriendReel ? `<span class="text-[10px] font-bold text-[#00D395]">TOCA PARA VER REEL →</span>` : ''}
+                ${isDmMsg ? `<span class="text-[10px] font-bold text-[#00D395]">TOCA PARA RESPONDER →</span>` : ''}
               </div>
             </div>
             ${isPendingReq ? `
               <div class="flex items-center gap-1.5 shrink-0">
                 <button onclick="handleAcceptFriendReq('${n.id}')" class="px-2.5 py-1.5 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">ACEPTAR</button>
-                <button onclick="handleDeclineFriendReq('${n.id}')" class="w-7 h-7 rounded-full bg-[#1C1C21] text-[#F87171] flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark text-xs"></i></button>
+                <button onclick="handleDeclineFriendReq('${n.id}')" class="w-7 h-7 rounded-full ${isWhite ? 'bg-slate-200' : 'bg-[#1C1C21]'} text-[#F87171] flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark text-xs"></i></button>
               </div>
             ` : ''}
           </div>
@@ -2807,6 +3565,7 @@
     }
 
     function openNotificationsModal() {
+      updateSystemPushPermissionUI();
       renderNotificationsUI();
       document.getElementById('notifications-modal')?.classList.remove('hidden');
     }
@@ -2870,9 +3629,7 @@
         actionsEl.innerHTML = `<button onclick="triggerFriendRequest('${op.uid || op.id}')" class="px-3.5 py-1.5 rounded-full bg-[#00A878] text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-user-plus mr-1"></i>Agregar</button>`;
       }
 
-      const userReels = feedPosts.filter(p => p.uid === (op.uid || currentUser.uid) || p.userId === op.id);
-      document.getElementById('profile-stat-likes').textContent = userReels.reduce((a, p) => a + (p.likes || 0), 0);
-      document.getElementById('profile-stat-posts').textContent = userReels.length;
+      document.getElementById('profile-stat-likes').textContent = Number(op.likesReceived || 0);
       document.getElementById('profile-stat-friends').textContent = (op.friends || []).length;
 
       const strip = document.getElementById('profile-friends-strip');
@@ -2882,11 +3639,6 @@
             const f = operatorsDB[fid];
             return f ? `<button onclick="openOperatorProfile('${f.id}')" class="flex flex-col items-center gap-1 px-1.5 py-1 shrink-0 cursor-pointer"><img src="${f.avatar}" class="w-9 h-9 rounded-full object-cover border border-[#00A878]/60"><span class="text-[9px] font-bold text-[#13181C] max-w-[64px] truncate">${f.alias}</span></button>` : '';
           }).join('');
-
-      const gridEl = document.getElementById('profile-posts-grid');
-      gridEl.innerHTML = userReels.length === 0
-        ? `<div class="col-span-3 py-4 text-center text-[10px] text-[#5A6772]">Sin Reels activos</div>`
-        : userReels.map(r => `<div onclick="closeProfileModal(); switchBottomTab('feed');" class="aspect-square rounded-xl overflow-hidden bg-black relative cursor-pointer"><img src="${r.mediaUrl}" class="w-full h-full object-cover"><span class="absolute bottom-1 right-1 bg-black/70 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full"><i class="fa-solid fa-heart text-[#FF2E93] mr-0.5"></i>${r.likes || 0}</span></div>`).join('');
 
       modal.classList.remove('hidden');
     }
@@ -3145,17 +3897,6 @@
       }
     }
 
-    function updateCooldownTimer() {
-      const composerText = document.getElementById('composer-cooldown-text');
-      const remaining = ONE_HOUR_MS - (Date.now() - lastPostTimestamp);
-      if (lastPostTimestamp === 0 || remaining <= 0) {
-        if (composerText) composerText.textContent = 'DISPONIBLE AHORA';
-      } else {
-        const mins = Math.ceil(remaining / 60000);
-        if (composerText) composerText.textContent = `PRÓXIMO REEL EN ${mins} MIN`;
-      }
-    }
-
     function triggerQuickReelPicker() {
       const quickInput = document.getElementById('reel-quick-file-input');
       if (quickInput) {
@@ -3179,7 +3920,6 @@
     }
 
     function openReelComposerSheet() {
-      updateCooldownTimer();
       showReelError('');
       document.getElementById('reel-composer-modal')?.classList.remove('hidden');
     }
@@ -3304,14 +4044,16 @@
           mediaType: draftReelMediaType,
           caption,
           likes: 0,
+          likedBy: [],
+          comments: [],
           createdAtMs: now,
           expiresAtMs: now + TWENTY_FOUR_HOURS_MS
         };
 
         if (window._fbBridge?.isReady?.() && window._fbBridge?.getCurrentUid?.()) {
-          await window._fbBridge.publishReel(newReel);
+          await window._fbBridge.publishReel(newReel, currentUser.friends || []);
         } else {
-          feedPosts.unshift({ id: 'local_' + now, ...newReel, likedBy: [] });
+          feedPosts.unshift({ id: 'local_' + now, ...newReel });
           renderFeedPosts();
         }
         lastPostTimestamp = now;
@@ -3364,19 +4106,100 @@
       }
     }
 
+    function openReelCommentsModal(reelId) {
+      activeCommentsReelId = reelId;
+      renderReelCommentsModal();
+      document.getElementById('reel-comments-modal')?.classList.remove('hidden');
+      setTimeout(() => document.getElementById('reel-comment-input')?.focus(), 50);
+    }
+
+    function closeReelCommentsModal() {
+      activeCommentsReelId = null;
+      document.getElementById('reel-comments-modal')?.classList.add('hidden');
+    }
+
+    function renderReelCommentsModal() {
+      const container = document.getElementById('reel-comments-list');
+      if (!container || !activeCommentsReelId) return;
+      const reel = feedPosts.find(r => r.id === activeCommentsReelId);
+      const comments = Array.isArray(reel?.comments) ? reel.comments : [];
+
+      if (comments.length === 0) {
+        container.innerHTML = `<div class="py-8 text-center text-xs text-white/75 drop-shadow">Sé el primero en comentar este Reel.</div>`;
+        return;
+      }
+
+      container.innerHTML = comments.map(c => {
+        const rawHandle = c.handle || (c.alias ? '@' + normalizeUsername(c.alias) : '@user');
+        const formattedHandle = rawHandle.startsWith('@') ? rawHandle : '@' + rawHandle;
+        return `
+        <div class="flex items-start gap-2.5 py-0.5">
+          <img src="${c.avatar || DEFAULT_AVATAR_LIBRARY[0]}" class="w-7 h-7 rounded-full object-cover border border-[#00D395]/70 shrink-0 mt-0.5">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-extrabold text-[#00D395] drop-shadow truncate">${escapeHtml(formattedHandle)}</span>
+              <span class="text-[9px] text-white/60">${escapeHtml(c.time || '')}</span>
+            </div>
+            <p class="text-xs text-white drop-shadow mt-0.5 leading-snug break-words">${escapeHtml(c.text || '')}</p>
+          </div>
+        </div>
+      `;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function submitReelComment(e) {
+      e.preventDefault();
+      if (!activeCommentsReelId) return;
+      const input = document.getElementById('reel-comment-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+
+      const reel = feedPosts.find(r => r.id === activeCommentsReelId);
+      if (!reel) return;
+      if (!Array.isArray(reel.comments)) reel.comments = [];
+
+      const commentObj = {
+        uid: currentUser.uid || 'user_self',
+        alias: currentUser.alias,
+        handle: currentUser.handle,
+        avatar: currentUser.avatar,
+        text,
+        time: getNowTime(),
+        createdAtMs: Date.now()
+      };
+
+      reel.comments.push(commentObj);
+      input.value = '';
+      renderReelCommentsModal();
+      renderFeedPosts();
+
+      if (window._fbBridge?.isReady?.() && currentUser.uid && !String(reel.id).startsWith('local_')) {
+        try {
+          await window._fbBridge.addReelComment(reel.id, commentObj);
+        } catch (_) {}
+      }
+    }
+
     function renderFeedPosts() {
       const container = document.getElementById('feed-posts-list');
       if (!container) return;
       const now = Date.now();
-      const activeReels = feedPosts.filter(r => !r.expiresAtMs || r.expiresAtMs > now);
       const myActorId = currentUser.uid || 'user_self';
+      const friendSet = new Set(currentUser.friends || []);
+
+      const activeReels = feedPosts.filter(r => {
+        if (r.expiresAtMs && r.expiresAtMs <= now) return false;
+        const authorUid = r.uid || r.userId;
+        return authorUid === myActorId || authorUid === 'user_self' || friendSet.has(authorUid);
+      });
 
       if (activeReels.length === 0) {
         container.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center p-8 text-center space-y-2">
             <i class="fa-solid fa-clapperboard text-2xl text-[#00D395]"></i>
-            <div class="text-xs font-extrabold text-white">SIN REELS ACTIVOS</div>
-            <p class="text-[11px] text-[#8E8E93]">Toca la cruz verde <span class="text-[#00D395] font-bold">+</span> arriba a la derecha para compartir una foto o GIF.</p>
+            <div class="text-xs font-extrabold text-white">SIN REELS DE AMIGOS</div>
+            <p class="text-[11px] text-[#8E8E93]">Aquí solo ves Reels de tus amigos. Toca <span class="text-[#00D395] font-bold">+</span> arriba a la derecha para subir uno.</p>
           </div>
         `;
         return;
@@ -3384,51 +4207,67 @@
 
       container.innerHTML = activeReels.map(r => {
         const likedByList = Array.isArray(r.likedBy) ? r.likedBy : [];
+        const commentsList = Array.isArray(r.comments) ? r.comments : [];
         const isLiked = likedByList.includes(myActorId);
         const likeCount = Number(r.likes) || 0;
+        const commentCount = commentsList.length;
         const authorTarget = (r.uid === currentUser.uid || r.userId === 'user_self') ? 'user_self' : (r.uid || r.userId || 'user_self');
+        const rawReelHandle = r.handle || (r.alias ? '@' + normalizeUsername(r.alias) : '@user');
+        const reelHandle = rawReelHandle.startsWith('@') ? rawReelHandle : '@' + rawReelHandle;
         return `
-        <div class="reel-snap-item h-full w-full relative bg-black flex items-center justify-center overflow-hidden">
-          <img src="${r.mediaUrl}" ondblclick="handleToggleReelLike('${r.id}', true)" alt="Reel" class="w-full h-full object-cover cursor-pointer">
+        <div data-reel-card-id="${r.id}" class="reel-snap-item h-full w-full relative bg-black flex items-center justify-center overflow-hidden">
+          <img src="${r.mediaUrl}" ondblclick="handleToggleReelLike('${r.id}', true)" alt="Reel" class="absolute inset-0 w-full h-full object-cover object-center select-none cursor-pointer">
 
-          <!-- RIGHT ACTION COLUMN: LIKE MECHANIC -->
-          <div class="absolute right-3.5 bottom-20 z-10 flex flex-col items-center gap-3">
+          <!-- RIGHT ACTION COLUMN: LIKE & COMMENT MECHANICS -->
+          <div class="absolute right-3.5 bottom-24 z-10 flex flex-col items-center gap-3.5">
             <button type="button" onclick="handleToggleReelLike('${r.id}')" aria-label="Me gusta" class="flex flex-col items-center gap-1 cursor-pointer group">
               <span class="w-11 h-11 rounded-full bg-black/55 backdrop-blur-md border ${isLiked ? 'border-[#FF2E93]/70' : 'border-white/20'} flex items-center justify-center transition active:scale-90">
                 <i class="fa-${isLiked ? 'solid' : 'regular'} fa-heart text-lg ${isLiked ? 'text-[#FF2E93]' : 'text-white'}"></i>
               </span>
               <span class="text-[11px] font-extrabold text-white drop-shadow">${likeCount}</span>
             </button>
+
+            <button type="button" onclick="openReelCommentsModal('${r.id}')" aria-label="Comentar" class="flex flex-col items-center gap-1 cursor-pointer group">
+              <span class="w-11 h-11 rounded-full bg-black/55 backdrop-blur-md border border-white/20 flex items-center justify-center transition active:scale-90">
+                <i class="fa-regular fa-comment-dots text-lg text-white"></i>
+              </span>
+              <span class="text-[11px] font-extrabold text-white drop-shadow">${commentCount}</span>
+            </button>
           </div>
 
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-4 pr-16 pt-12 space-y-1.5">
-            <button type="button" onclick="openOperatorProfile('${authorTarget}')" class="flex items-center gap-2 text-left cursor-pointer">
-              <img src="${r.avatar || DEFAULT_AVATAR_LIBRARY[0]}" class="w-8 h-8 rounded-full object-cover border border-[#00D395]">
-              <div>
-                <div class="text-xs font-extrabold text-white">${escapeHtml(r.alias || 'USER')}</div>
-                <div class="text-[10px] text-[#00D395]">${escapeHtml(r.handle || '')}</div>
+          <div class="absolute inset-x-0 bottom-0 p-4 pb-16 pr-16 bg-gradient-to-t from-black/90 via-black/45 to-transparent pointer-events-none">
+            <div class="flex items-center gap-2.5 pointer-events-auto">
+              <button onclick="openOperatorProfile('${authorTarget}')" class="shrink-0 cursor-pointer">
+                <img src="${r.avatar || DEFAULT_AVATAR_LIBRARY[0]}" class="w-9 h-9 rounded-full object-cover border border-[#00D395]">
+              </button>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openOperatorProfile('${authorTarget}')" class="text-xs font-extrabold text-[#00D395] hover:underline cursor-pointer">${escapeHtml(reelHandle)}</button>
+                  <span class="flag-circle-sm"><span class="fi fi-${r.country || 'ni'}"></span></span>
+                </div>
+                ${r.caption ? `<p class="text-xs text-white/95 mt-0.5 leading-snug">${escapeHtml(r.caption)}</p>` : ''}
               </div>
-            </button>
-            ${r.caption ? `<p class="text-xs text-white/95 leading-snug">${escapeHtml(r.caption)}</p>` : ''}
+            </div>
           </div>
         </div>
       `;
       }).join('');
     }
 
-    setInterval(updateCooldownTimer, 1000);
-
-    window.onload = function() {
+    document.addEventListener('DOMContentLoaded', () => {
       applyAppBackground('app-bg-1');
       updateHeaderUserUI();
-      renderPrivateInbox();
+      updateSystemPushPermissionUI();
       renderDirectoryList();
-      renderChatMessages();
+      renderPrivateInbox();
       renderFeedPosts();
       renderNotificationsUI();
-      updateCooldownTimer();
-      setTimeout(() => revealLandingAuthOptions(), 200);
-    };
+      setTimeout(() => {
+        if (!currentUser.isAuthenticated) {
+          revealLandingAuthOptions();
+        }
+      }, 900);
+    });
   </script>
 </body>
 </html>
