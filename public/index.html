@@ -3,89 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BROS // Global &amp; Private Chat</title>
-  <meta name="theme-color" content="#000000" />
-
-  <!-- Tailwind CSS -->
+  <title>BROS — Global &amp; Private Chat</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome & Flag Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css" />
-
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      color-scheme: dark;
-      --lab-bg: #000000;
-      --lab-surface: #0A0A0C;
-      --lab-ink: #FFFFFF;
-      --lab-muted: #8E8E93;
-      --lab-border: #1C1C1F;
-      --lab-emerald: #00A878;
-      --lab-mint: #00D395;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    *::-webkit-scrollbar {
-      display: none;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #000000;
-      color: var(--lab-ink);
       margin: 0;
       padding: 0;
-      height: 100dvh;
-      max-height: 100dvh;
       width: 100%;
+      height: 100%;
+      background: #050507;
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      -webkit-font-smoothing: antialiased;
     }
-
-    .font-display { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: -0.02em; }
-    .font-ui { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .font-mono { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
-
+    .font-ui { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     #mobile-device-shell {
       width: 100%;
-      height: 100dvh;
-      background-color: #000000;
-      position: relative;
-      overflow: hidden;
+      height: 100%;
+      background: #000000;
       display: flex;
       flex-direction: column;
+      position: relative;
+      overflow: hidden;
     }
-
     @media (min-width: 480px) {
       body {
-        padding: 18px;
-        background: radial-gradient(circle at 50% 35%, #12151C 0%, #050507 68%, #000000 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 0%, #111827 0%, #050507 65%);
       }
       #mobile-device-shell {
-        width: 402px;
-        height: 868px;
-        max-height: 94dvh;
-        border-radius: 54px;
-        border: 7px solid #2A2B30;
-        box-shadow:
-          inset 0 0 0 2px #09090B,
-          0 25px 60px rgba(0, 0, 0, 0.85),
-          0 0 0 1px rgba(255, 255, 255, 0.08);
+        width: 390px;
+        height: 820px;
+        max-height: 94vh;
+        border-radius: 44px;
+        border: 8px solid #1C1C22;
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
       }
     }
 
@@ -393,6 +353,32 @@
       animation: friendInviteShimmer 2.4s linear infinite, friendInviteGlowPulse 2.2s ease-in-out infinite;
     }
 
+    @keyframes homeBackGlowPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 12px rgba(0, 211, 149, 0.55));
+      }
+      50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 9px rgba(255, 255, 255, 1)) drop-shadow(0 0 20px rgba(0, 211, 149, 0.95));
+      }
+    }
+    .home-back-glow-btn {
+      color: #FFFFFF !important;
+      background: transparent;
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: homeBackGlowPulse 2.2s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    body.app-menu-white .home-back-glow-btn {
+      color: #050507 !important;
+      filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 14px rgba(0, 211, 149, 0.65));
+    }
+
     @keyframes profileHandleBlackGlow {
       0%, 100% { text-shadow: 0 0 6px rgba(0, 0, 0, 0.45), 0 0 12px rgba(0, 0, 0, 0.25); }
       50% { text-shadow: 0 0 10px rgba(0, 0, 0, 0.85), 0 0 20px rgba(0, 0, 0, 0.5); }
@@ -546,7 +532,6 @@
       border-color: #CBD5E1 !important;
       color: #050507 !important;
     }
-    body.app-menu-white #tab-countries input,
     /* AVATAR FRAME ANIMATIONS - FIXED DEAD-CENTER PIVOTS (NO transform-box: fill-box!) */
     @keyframes frameSpinSlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     @keyframes frameSpinReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
@@ -635,8 +620,8 @@
     .banner-theme-roses { background: linear-gradient(145deg, #2A0813 0%, #120408 55%, #380A19 100%); background-size: 220% 220%; animation: profBgDrift 9s ease-in-out infinite; }
     .banner-theme-fire { background: linear-gradient(0deg, #451003 0%, #1E0702 52%, #0C0301 100%); background-size: 200% 200%; animation: profBgFireRise 5.5s linear infinite; }
     .banner-theme-divine { background: linear-gradient(135deg, #FEF9C3 0%, #FFFFFF 48%, #FDE68A 100%); background-size: 220% 220%; animation: profBgSpacePan 7s ease-in-out infinite; }
-    .banner-theme-space { background: linear-gradient(135deg, #060711 0%, #130B2E 50%, #07192B 100%); background-size: 200% 200%; animation: profBgSpacePan 12s linear infinite; }
-    .banner-theme-tech { background: linear-gradient(135deg, #030B0E 0%, #071E26 55%, #041418 100%); background-size: 200% 200%; animation: profBgSpacePan 6s linear infinite; }
+    .banner-theme-space { background: linear-gradient(135deg, #060711 0%, #130B2E 50%, #07192B 100%); background-size: 200% 200%; animation: profBgSpacePan 12s ease-in-out infinite; }
+    .banner-theme-tech { background: linear-gradient(135deg, #030B0E 0%, #071E26 55%, #041418 100%); background-size: 200% 200%; animation: profBgSpacePan 6s ease-in-out infinite; }
     .banner-theme-sakura { background: linear-gradient(135deg, #FFE4EF 0%, #FFF7FA 55%, #FCE7F3 100%); background-size: 200% 200%; animation: profBgDrift 9s ease-in-out infinite; }
     .banner-theme-dragon { background: linear-gradient(135deg, #03130D 0%, #082F23 52%, #051D15 100%); background-size: 200% 200%; animation: profBgDrift 8s ease-in-out infinite; }
     .banner-theme-aurora { background: linear-gradient(135deg, #040E17 0%, #0A2538 50%, #071B29 100%); background-size: 220% 220%; animation: profBgSpacePan 10s ease-in-out infinite; }
@@ -840,11 +825,41 @@
       <span id="hud-toast-text">BROS ONLINE</span>
     </div>
 
-    <!-- VIEW 1: PITCH-BLACK LANDING / SPLASH PAGE (accessible via Sign Out) -->
-    <section id="landing-view" class="hidden flex-1 flex-col items-center justify-between bg-[#000000] px-7 py-8 relative overflow-y-auto no-scrollbar">
+    <!-- SPLASH LOADING SCREEN (LOGO ONLY FOR RETURNING USERS) -->
+    <div id="splash-loading-view" class="hidden absolute inset-0 z-[150] bg-[#000000] flex items-center justify-center">
+      <div class="bros-iso-logo bros-iso-logo-lg animate-pulse">
+        <svg viewBox="0 0 120 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bros-ribbon-fold-splash" x1="40" y1="60" x2="62" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8A8D93"/><stop offset="35%" stop-color="#C8CCD2"/><stop offset="75%" stop-color="#F4F5F7"/><stop offset="100%" stop-color="#FFFFFF"/>
+            </linearGradient>
+            <linearGradient id="bros-3d-depth-splash" x1="20" y1="20" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#52565E"/><stop offset="50%" stop-color="#8A8F99"/><stop offset="100%" stop-color="#383B42"/>
+            </linearGradient>
+            <clipPath id="bros-ribbon-clip-splash">
+              <path d="M56 16 H70 C85 16 95 25 95 38 C95 47 90 54 83 58 C92 62 97 70 97 80 C97 94 86 104 70 104 H56 C46 104 40 97 40 87 V33 C40 23 46 16 56 16 Z M56 37 V47 H71 C75 47 78 44.8 78 42 C78 39.2 75 37 71 37 Z M56 71 V81 H72 C76 81 79 78.8 79 76 C79 73.2 76 71 72 71 Z" fill-rule="evenodd"/>
+            </clipPath>
+          </defs>
+          <g transform="translate(61, 60) scale(0.96, 0.94) rotate(-14) skewX(9) translate(-60, -60)">
+            <path d="M42 16 H70 C85 16 95 25 95 38 C95 47 90 54 83 58 C92 62 97 70 97 80 C97 94 86 104 70 104 H42 C30 104 24 96 24 83 V37 C24 24 30 16 42 16 Z" transform="translate(-8, 13)" fill="#000000" opacity="0.68"/>
+            <g transform="translate(-5.5, 8.5)" fill="url(#bros-3d-depth-splash)">
+              <path d="M42 16 H70 C85 16 95 25 95 38 C95 47 90 54 83 58 C92 62 97 70 97 80 C97 94 86 104 70 104 H42 C30 104 24 96 24 83 V37 C24 24 30 16 42 16 Z M56 37 V47 H71 C75 47 78 44.8 78 42 C78 39.2 75 37 71 37 Z M56 71 V81 H72 C76 81 79 78.8 79 76 C79 73.2 76 71 72 71 Z" fill-rule="evenodd"/>
+            </g>
+            <g clip-path="url(#bros-ribbon-clip-splash)">
+              <rect x="38" y="14" width="62" height="92" fill="#FFFFFF"/>
+              <rect x="40" y="14" width="22" height="92" fill="url(#bros-ribbon-fold-splash)"/>
+            </g>
+            <path d="M56 16 C45 16 40 23 40 34 V86 C40 97 45 104 56 104 H42 C30 104 24 96 24 83 V37 C24 24 30 16 42 16 Z" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- VIEW 1: PITCH-BLACK LANDING / SPLASH PAGE -->
+    <section id="landing-view" class="flex flex-1 flex-col items-center justify-between bg-[#000000] px-7 py-8 relative overflow-y-auto no-scrollbar">
       <div class="w-full h-2 shrink-0"></div>
       <div class="flex flex-col items-center gap-3 relative z-10 w-full px-2 my-1">
-        <button onclick="enterMainApp()" aria-label="Entrar" class="relative cursor-pointer focus:outline-none flex flex-col items-center justify-center">
+        <div class="relative flex flex-col items-center justify-center">
           <div class="bros-iso-logo bros-iso-logo-lg">
             <svg viewBox="0 0 120 124" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -871,25 +886,20 @@
               </g>
             </svg>
           </div>
-        </button>
-        <div class="text-[11px] font-semibold pale-white-bright-text tracking-wider">BROS // V0.01 PREVIEW</div>
+        </div>
+        <div class="text-[11px] font-semibold pale-white-bright-text tracking-wider">BROS // V0.01</div>
       </div>
 
       <div id="landing-auth-box" class="w-full max-w-[310px] space-y-2.5 relative z-10 pb-2">
-        <form onsubmit="event.preventDefault(); enterMainApp();" class="space-y-2 pb-1">
-          <input type="email" placeholder="Correo electrónico..." class="w-full bg-[#111418] border border-[#262E36] focus:border-[#00D395] rounded-xl px-4 py-2.5 text-xs text-white placeholder-[#64748B] outline-none font-ui" />
-          <input type="password" placeholder="Contraseña (mín. 6 caracteres)..." class="w-full bg-[#111418] border border-[#262E36] focus:border-[#00D395] rounded-xl px-4 py-2.5 text-xs text-white placeholder-[#64748B] outline-none font-ui" />
+        <form onsubmit="handleEmailAuthSubmit(event)" class="space-y-2 pb-1">
+          <input id="auth-email-input" type="email" required placeholder="Correo electrónico..." class="w-full bg-[#111418] border border-[#262E36] focus:border-[#00D395] rounded-xl px-4 py-2.5 text-xs text-white placeholder-[#64748B] outline-none font-ui" />
+          <input id="auth-password-input" type="password" required minlength="6" placeholder="Contraseña (mín. 6 caracteres)..." class="w-full bg-[#111418] border border-[#262E36] focus:border-[#00D395] rounded-xl px-4 py-2.5 text-xs text-white placeholder-[#64748B] outline-none font-ui" />
           <button type="submit" class="w-full bg-[#00D395] hover:bg-[#00B882] text-[#000000] font-ui font-bold text-xs py-2.5 px-5 rounded-xl flex items-center justify-center gap-2 transition active:scale-[0.98] cursor-pointer shadow-md">
             <i class="fa-solid fa-envelope"></i>
             <span>Sign in with Email</span>
           </button>
-          <div class="flex items-center justify-center pt-1">
-            <button type="button" onclick="enterMainApp()" class="text-[11px] text-[#94A3B8] hover:text-white font-ui cursor-pointer">
-              Entrar como invitado (@op_9283)
-            </button>
-          </div>
         </form>
-        <button type="button" onclick="enterMainApp()" class="w-full bg-white hover:bg-[#F1F5F9] text-[#0B0E11] font-ui font-semibold text-xs py-2.5 px-5 rounded-xl flex items-center justify-center gap-3 transition active:scale-[0.98] cursor-pointer shadow-md">
+        <button type="button" onclick="handleGoogleAuthSignIn()" class="w-full bg-white hover:bg-[#F1F5F9] text-[#0B0E11] font-ui font-semibold text-xs py-2.5 px-5 rounded-xl flex items-center justify-center gap-3 transition active:scale-[0.98] cursor-pointer shadow-md">
           <svg class="w-4 h-4" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
             <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
@@ -902,32 +912,22 @@
     </section>
 
     <!-- VIEW 2: MAIN APP SHELL (CHATS / COUNTRIES / REELS) -->
-    <section id="main-app-view" class="flex-1 flex flex-col min-h-0 lab-dot-grid relative overflow-hidden">
-
-      <!-- TOP HEADER -->
-      <header id="main-top-header" class="px-2 pt-1 pb-1 flex items-center justify-between gap-1.5 bg-transparent relative z-30 shrink-0">
-        <div class="flex items-center gap-1.5 min-w-0">
-          <button type="button" data-action="open-profile" data-uid="user_self" class="relative cursor-pointer shrink-0">
-            <span id="header-avatar-frame-wrap" class="avatar-frame-wrap">
-              <img id="header-user-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%2300D395'/%3E%3C/svg%3E" alt="Perfil" class="w-6 h-6 rounded-full object-cover border border-[#00D395] bg-[#111114]" />
-              <span class="avatar-frame-ring"></span>
-            </span>
-            <span id="header-online-dot" class="w-2 h-2 rounded-full bg-[#00D395] border border-[#000000] absolute bottom-0 right-0 z-10"></span>
+    <section id="main-app-view" class="hidden flex-1 flex-col min-h-0 lab-dot-grid relative overflow-hidden">
+      <header id="main-top-header" class="px-3.5 pt-2.5 pb-1.5 flex items-center justify-between gap-2 shrink-0 relative z-20">
+        <button type="button" data-action="open-profile" data-uid="user_self" class="flex items-center gap-2 min-w-0 cursor-pointer hover:opacity-80 transition">
+          <span id="header-avatar-frame-wrap" class="avatar-frame-wrap shrink-0">
+            <img id="header-user-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%2300D395'/%3E%3Ccircle cx='35' cy='42' r='6' fill='%23000'/%3E%3Ccircle cx='65' cy='42' r='6' fill='%23000'/%3E%3Cpath d='M33 60 Q50 74 67 60' stroke='%23000' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="Perfil" class="w-8 h-8 rounded-full object-cover border border-[#00D395] bg-[#111114]" />
+            <span class="avatar-frame-ring"></span>
+          </span>
+          <span id="header-handle-pill" class="text-xs font-extrabold text-white tracking-tight truncate">@user</span>
+        </button>
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" onclick="openFriendsListModal()" aria-label="Bro's" class="relative p-1 cursor-pointer transition active:scale-90">
+            <i class="fa-solid fa-user-group text-sm text-white header-black-icon-glint"></i>
+            <span id="pending-friends-badge" class="hidden absolute -top-1 -right-1.5 min-w-[14px] h-[14px] px-1 rounded-full bg-[#00D395] text-black text-[8px] font-extrabold flex items-center justify-center">0</span>
           </button>
-
-          <button type="button" data-action="open-profile" data-uid="user_self" id="header-handle-pill" class="text-[9.5px] font-extrabold text-white pale-white-bright-text tracking-tight truncate cursor-pointer hover:opacity-80">
-            @op_9283
-          </button>
-        </div>
-
-        <div class="flex items-center gap-1 shrink-0">
-          <button type="button" id="header-friends-btn" onclick="openFriendsListModal()" aria-label="Ver amigos" class="relative p-2 cursor-pointer transition active:scale-90 z-40">
-            <i class="fa-solid fa-user-group text-base text-white header-black-icon-glint pointer-events-none"></i>
-            <span id="pending-friends-badge" class="hidden top-0.5 right-0.5 absolute min-w-[15px] h-[15px] px-1 rounded-full bg-[#00D395] text-black text-[8px] font-extrabold flex items-center justify-center">0</span>
-          </button>
-
-          <button type="button" id="main-settings-gear-btn" onclick="openAppSettingsModal(event)" aria-label="Ajustes" class="p-2 -mr-1 cursor-pointer transition active:scale-90 relative z-40">
-            <i class="fa-solid fa-gear text-base header-black-icon-glint pointer-events-none"></i>
+          <button type="button" onclick="openAppSettingsModal(event)" aria-label="Configuración" class="p-1 cursor-pointer transition active:scale-90">
+            <i class="fa-solid fa-gear text-sm text-white header-black-icon-glint"></i>
           </button>
         </div>
       </header>
@@ -939,7 +939,10 @@
             <button type="button" onclick="toggleInboxSearchBar()" aria-label="Buscar @username" class="p-1.5 cursor-pointer transition active:scale-90">
               <i class="fa-solid fa-eye text-base text-white header-black-icon-glint"></i>
             </button>
-            <span class="text-[9px] font-bold text-[#8E8E93] tracking-wider uppercase">Live Preview</span>
+            <button type="button" onclick="openCreateSquadModal()" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00D395]/15 hover:bg-[#00D395]/25 border border-[#00D395]/40 text-[#00D395] text-[10px] font-extrabold tracking-wider cursor-pointer transition active:scale-95">
+              <i class="fa-solid fa-users text-[9px]"></i>
+              <span>+ SQUAD</span>
+            </button>
           </div>
 
           <div id="inbox-search-panel" class="hidden px-3.5 pb-2 space-y-2 shrink-0">
@@ -998,11 +1001,56 @@
             <button type="button" onclick="cancelChatReply()" aria-label="Cancelar respuesta" class="w-6 h-6 rounded-full hover:bg-white/10 text-[#8E8E93] hover:text-white flex items-center justify-center text-xs cursor-pointer shrink-0">✕</button>
           </div>
 
-          <form onsubmit="sendChatMessage(event)" class="p-2.5 pb-16 border-t border-white/10 bg-black/80 flex items-center gap-2 shrink-0">
-            <div class="flex-1 flex items-center bg-[#111114] border border-white/15 focus-within:border-[#00D395] rounded-full px-3.5 py-2 gap-2">
+          <!-- Rich Media: Quick Emoji & Sticker Picker Drawer -->
+          <div id="chat-sticker-drawer" class="hidden px-3 py-2 bg-[#0D1012]/95 border-t border-white/10 shrink-0">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[9px] font-extrabold tracking-widest text-[#00D395] uppercase">Stickers &amp; Emojis</span>
+              <button type="button" onclick="toggleChatStickerDrawer()" class="text-[10px] text-[#8E8E93] hover:text-white cursor-pointer">✕</button>
+            </div>
+            <div class="grid grid-cols-6 gap-1.5 text-center">
+              <button type="button" onclick="sendQuickSticker('🔥')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">🔥</button>
+              <button type="button" onclick="sendQuickSticker('😂')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">😂</button>
+              <button type="button" onclick="sendQuickSticker('🤝')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">🤝</button>
+              <button type="button" onclick="sendQuickSticker('💯')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">💯</button>
+              <button type="button" onclick="sendQuickSticker('❤️')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">❤️</button>
+              <button type="button" onclick="sendQuickSticker('🚀')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">🚀</button>
+              <button type="button" onclick="sendQuickSticker('😎')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">😎</button>
+              <button type="button" onclick="sendQuickSticker('🎉')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">🎉</button>
+              <button type="button" onclick="sendQuickSticker('👑')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">👑</button>
+              <button type="button" onclick="sendQuickSticker('⚡')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">⚡</button>
+              <button type="button" onclick="sendQuickSticker('💀')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">💀</button>
+              <button type="button" onclick="sendQuickSticker('🫶')" class="text-2xl p-1.5 rounded-xl bg-white/5 hover:bg-white/15 transition active:scale-90 cursor-pointer">🫶</button>
+            </div>
+          </div>
+
+          <!-- Rich Media: Live Voice Recording Banner -->
+          <div id="chat-voice-recording-banner" class="hidden px-3.5 py-2 bg-[#1A0D10]/95 border-t border-[#F43F5E]/40 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F43F5E] animate-pulse shrink-0"></span>
+              <span class="text-[11px] font-extrabold text-white">Grabando nota de voz...</span>
+              <span id="chat-voice-timer" class="text-[11px] font-mono font-bold text-[#F43F5E] tabular-nums">0:00</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="cancelVoiceRecording()" class="px-2.5 py-1 rounded-full bg-white/10 text-white text-[10px] font-bold cursor-pointer">Cancelar</button>
+              <button type="button" onclick="stopAndSendVoiceRecording()" class="px-2.5 py-1 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">Enviar</button>
+            </div>
+          </div>
+
+          <form onsubmit="sendChatMessage(event)" class="p-2.5 pb-16 border-t border-white/10 bg-black/80 flex items-center gap-1.5 shrink-0">
+            <label id="chat-media-upload-btn" title="Enviar foto o GIF" class="w-8 h-8 rounded-full bg-[#111114] border border-white/15 hover:border-[#00D395] text-[#00D395] flex items-center justify-center cursor-pointer shrink-0 transition active:scale-90">
+              <i class="fa-solid fa-image text-xs"></i>
+              <input id="chat-media-file-input" type="file" accept="image/*,.gif" onchange="handleChatImageUpload(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="toggleChatStickerDrawer()" title="Stickers & Emojis" class="w-8 h-8 rounded-full bg-[#111114] border border-white/15 hover:border-[#00D395] text-[#FACC15] flex items-center justify-center cursor-pointer shrink-0 transition active:scale-90">
+              <i class="fa-solid fa-face-smile text-xs"></i>
+            </button>
+            <div class="flex-1 flex items-center bg-[#111114] border border-white/15 focus-within:border-[#00D395] rounded-full px-3 py-2 gap-1.5 min-w-0">
               <input id="chat-message-input" type="text" maxlength="240" oninput="updateChatCharCounter()" placeholder="Escribe un mensaje..." autocomplete="off" class="flex-1 bg-transparent text-xs text-white placeholder-[#64748B] outline-none font-ui min-w-0" />
               <span id="chat-char-counter" class="text-[9px] font-bold text-[#64748B] shrink-0 tabular-nums">0/240</span>
             </div>
+            <button type="button" id="chat-voice-btn" onclick="toggleVoiceRecording()" title="Nota de voz" class="w-8 h-8 rounded-full bg-[#111114] border border-white/15 hover:border-[#F43F5E] text-white flex items-center justify-center cursor-pointer shrink-0 transition active:scale-90">
+              <i class="fa-solid fa-microphone text-xs"></i>
+            </button>
             <button type="submit" id="chat-send-submit-btn" class="w-9 h-9 rounded-full bg-[#00D395] hover:bg-[#00B882] text-black flex items-center justify-center cursor-pointer shrink-0 transition active:scale-90">
               <i class="fa-solid fa-paper-plane text-xs"></i>
             </button>
@@ -1089,14 +1137,12 @@
 
     <!-- PROFILE MODAL -->
     <div id="profile-modal" class="hidden absolute inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-      <div class="w-full max-w-[330px] relative">
-        <button type="button" onclick="closeProfileModal()" aria-label="Volver" class="absolute -top-9 right-1 z-20 p-1.5 cursor-pointer transition active:scale-90">
-          <span class="bros-iso-logo bros-iso-logo-sm">
-            <svg viewBox="0 0 120 124" fill="none"><path d="M56 16 H70 C85 16 95 25 95 38 C95 47 90 54 83 58 C92 62 97 70 97 80 C97 94 86 104 70 104 H56 C46 104 40 97 40 87 V33 C40 23 46 16 56 16 Z M56 37 V47 H71 C75 47 78 44.8 78 42 C78 39.2 75 37 71 37 Z M56 71 V81 H72 C76 81 79 78.8 79 76 C79 73.2 76 71 72 71 Z" fill="#FFFFFF" fill-rule="evenodd"/></svg>
-          </span>
+      <div class="w-full max-w-[330px] flex flex-col items-center">
+        <button type="button" onclick="closeProfileModal()" aria-label="Inicio" class="home-back-glow-btn mb-3 p-1.5 active:scale-90">
+          <i class="fa-solid fa-house text-lg"></i>
         </button>
 
-        <div id="profile-card-shell" class="rounded-3xl border border-[#DCE2E6] banner-theme-candy shadow-sm overflow-hidden min-h-[460px] flex flex-col">
+        <div id="profile-card-shell" class="w-full rounded-3xl border border-[#DCE2E6] banner-theme-candy shadow-sm overflow-hidden min-h-[460px] flex flex-col">
           <img id="profile-card-custom-bg" src="" alt="" class="hidden" />
           <div id="profile-card-fx-layer" aria-hidden="true"></div>
           <div class="h-44 w-full relative overflow-hidden bg-black/10 shrink-0 z-10">
@@ -1157,12 +1203,12 @@
 
     <!-- EDIT PROFILE MODAL -->
     <div id="edit-profile-page" class="hidden absolute inset-0 z-50 bg-[#0A0A0C] flex flex-col px-5 pt-3 pb-4 overflow-y-auto no-scrollbar">
-      <div class="flex items-center justify-between pb-2 shrink-0">
-        <button type="button" onclick="closeEditProfilePage(true)" class="text-xs font-bold text-[#94A3B8] hover:text-white cursor-pointer">
-          <i class="fa-solid fa-arrow-left mr-1"></i>Volver
+      <div class="grid grid-cols-3 items-center pb-2 shrink-0">
+        <div></div>
+        <button type="button" onclick="closeEditProfilePage(true)" aria-label="Inicio" class="home-back-glow-btn justify-self-center p-1.5 active:scale-90">
+          <i class="fa-solid fa-house text-base"></i>
         </button>
-        <span class="text-xs font-extrabold tracking-wider text-white">EDITAR PERFIL</span>
-        <button type="button" onclick="saveOwnProfileChanges()" class="text-xs font-extrabold text-[#00D395] hover:opacity-80 cursor-pointer">GUARDAR</button>
+        <button type="button" onclick="saveOwnProfileChanges()" class="justify-self-end text-xs font-extrabold text-[#00D395] hover:opacity-80 cursor-pointer">GUARDAR</button>
       </div>
 
       <div class="space-y-4 py-2 flex-1">
@@ -1234,12 +1280,15 @@
 
     <!-- FRIENDS LIST MODAL -->
     <div id="friends-list-modal" class="hidden absolute inset-0 z-40 bg-black/85 backdrop-blur-xs flex flex-col p-4">
-      <div class="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
-        <div class="flex items-center gap-2">
+      <div class="grid grid-cols-3 items-center pb-3 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2 justify-self-start">
           <span class="text-sm font-extrabold tracking-wide text-white pale-white-bright-text">Bro's</span>
           <span id="modal-friends-total-pill" class="pale-white-bright-text text-xs font-extrabold">0</span>
         </div>
-        <button type="button" onclick="closeFriendsListModal()" class="text-xs font-bold text-[#8E8E93] hover:text-white cursor-pointer">✕</button>
+        <button type="button" onclick="closeFriendsListModal()" aria-label="Inicio" class="home-back-glow-btn justify-self-center p-1.5 active:scale-90">
+          <i class="fa-solid fa-house text-base"></i>
+        </button>
+        <div></div>
       </div>
       <div class="py-2.5 flex items-center gap-2 border-b border-white/10 shrink-0">
         <input id="friends-modal-search-input" type="text" oninput="renderFriendsListModal()" placeholder="Filtrar Bro's..." class="flex-1 bg-transparent py-1 text-xs text-white placeholder-[#8E8E93] outline-none" />
@@ -1250,11 +1299,9 @@
 
     <!-- APP SETTINGS MODAL -->
     <div id="app-settings-modal" class="hidden absolute inset-0 z-50 bg-[#000000] flex flex-col px-5 pt-3 pb-5 overflow-y-auto no-scrollbar">
-      <div class="flex items-center justify-end pb-2 shrink-0">
-        <button type="button" onclick="closeAppSettingsModal()" aria-label="Volver" class="p-1.5 cursor-pointer transition active:scale-90">
-          <span class="bros-iso-logo bros-iso-logo-sm">
-            <svg viewBox="0 0 120 124" fill="none"><path d="M56 16 H70 C85 16 95 25 95 38 C95 47 90 54 83 58 C92 62 97 70 97 80 C97 94 86 104 70 104 H56 C46 104 40 97 40 87 V33 C40 23 46 16 56 16 Z M56 37 V47 H71 C75 47 78 44.8 78 42 C78 39.2 75 37 71 37 Z M56 71 V81 H72 C76 81 79 78.8 79 76 C79 73.2 76 71 72 71 Z" fill="#FFFFFF" fill-rule="evenodd"/></svg>
-          </span>
+      <div id="settings-top-home-bar" class="flex items-center justify-center pb-2 shrink-0">
+        <button type="button" onclick="closeAppSettingsModal()" aria-label="Inicio" class="home-back-glow-btn p-1.5 active:scale-90">
+          <i class="fa-solid fa-house text-lg"></i>
         </button>
       </div>
 
@@ -1277,7 +1324,7 @@
             <div class="flex items-center gap-3 text-left">
               <i class="fa-solid fa-crown text-xs text-[#FBBF24] w-4 text-center"></i>
               <div>
-                <div data-i18n="settings_frames_title" class="text-xs font-extrabold text-white">Tienda de Marcos Animados</div>
+                <div data-i18n="settings_frames_title" class="text-xs font-extrabold text-white">Tienda Bro</div>
                 <div data-i18n="settings_frames_sub" class="text-[10px] text-[#FBBF24]">Personaliza tu avatar</div>
               </div>
             </div>
@@ -1390,9 +1437,12 @@
 
       <!-- SUBSCREEN 1: BACKGROUNDS -->
       <div id="settings-background-screen" class="hidden py-3 space-y-3 flex-1">
-        <div class="flex items-center justify-between">
-          <button type="button" onclick="backToSettingsMainList()" class="text-xs font-bold pale-white-bright-text cursor-pointer">← Volver</button>
-          <label class="px-3 py-1 rounded-full bg-white/10 text-white text-[10px] font-bold cursor-pointer">
+        <div class="grid grid-cols-3 items-center">
+          <div></div>
+          <button type="button" onclick="backToSettingsMainList()" aria-label="Inicio" class="home-back-glow-btn justify-self-center p-1.5 active:scale-90">
+            <i class="fa-solid fa-house text-base"></i>
+          </button>
+          <label class="justify-self-end px-3 py-1 rounded-full bg-white/10 text-white text-[10px] font-bold cursor-pointer">
             Subir Imagen
             <input type="file" accept="image/*" onchange="handleCustomAppBackgroundUpload(event)" class="hidden" />
           </label>
@@ -1402,29 +1452,85 @@
       </div>
 
       <!-- SUBSCREEN 2: AVATAR FRAMES SHOP -->
-      <div id="settings-shop-screen" class="hidden py-2 space-y-3 flex-1">
-        <div class="flex items-center justify-between">
-          <button type="button" onclick="backToSettingsMainList()" class="text-xs font-bold pale-white-bright-text cursor-pointer">← Volver</button>
-          <button type="button" onclick="triggerToast('COMPRAS RESTAURADAS')" class="text-[10px] font-extrabold tracking-wider pale-white-bright-text uppercase cursor-pointer">Restaurar Compras</button>
+      <div id="settings-shop-screen" class="hidden py-2 space-y-3.5 flex-1">
+        <div class="grid grid-cols-3 items-center">
+          <div class="flex items-center gap-1.5 justify-self-start">
+            <span class="text-[11px] font-black tracking-wider text-white">BROS <span class="text-[#00D395]">DROP</span></span>
+          </div>
+          <button type="button" onclick="backToSettingsMainList()" aria-label="Inicio" class="home-back-glow-btn justify-self-center p-1.5 active:scale-90">
+            <i class="fa-solid fa-house text-base"></i>
+          </button>
+          <button type="button" onclick="triggerToast('COMPRAS RESTAURADAS')" class="justify-self-end text-[9px] font-extrabold tracking-wider text-[#00D395] uppercase cursor-pointer">Restaurar</button>
         </div>
 
-        <div class="flex flex-col items-center py-2">
-          <span id="shop-preview-frame-wrap" class="avatar-frame-wrap avatar-frame-wrap-lg">
-            <img id="shop-preview-avatar" src="" alt="" class="w-16 h-16 rounded-full object-cover bg-[#111114]" />
-            <span class="avatar-frame-ring"></span>
-          </span>
-          <div class="mt-2.5 text-xs font-extrabold text-white">Vista Previa</div>
-          <button type="button" onclick="equipAvatarFrame('')" class="mt-0.5 text-[10px] text-[#8E8E93] hover:text-white cursor-pointer">Quitar marco</button>
+        <!-- Search Bar & Filter -->
+        <div class="flex items-center gap-2">
+          <div class="flex-1 flex items-center gap-2 bg-[#1A1D1C] border border-white/10 focus-within:border-[#00D395] rounded-full px-3.5 py-2">
+            <i class="fa-solid fa-magnifying-glass text-[11px] text-[#00D395]"></i>
+            <input id="shop-search-input" type="text" oninput="renderShopFramesGrid()" placeholder="Buscar marcos..." class="w-full bg-transparent text-xs text-white placeholder-[#8E8E93] outline-none font-ui" />
+          </div>
+          <button type="button" onclick="equipAvatarFrame('')" title="Quitar marco" class="w-9 h-9 rounded-full bg-[#1A1D1C] border border-white/10 hover:border-[#00D395] text-[#00D395] flex items-center justify-center cursor-pointer shrink-0 transition active:scale-90">
+            <i class="fa-solid fa-sliders text-xs"></i>
+          </button>
         </div>
 
-        <div id="shop-frames-grid" class="grid grid-cols-2 gap-2.5 pb-4"></div>
+        <!-- Featured Hero Promo Banner -->
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-black tracking-wider text-white uppercase">Super Drop</div>
+          <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#111916] via-[#17211E] to-[#0D1210] border border-[#00D395]/25 p-3.5 flex items-center justify-between gap-2 shadow-lg">
+            <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-[#00D395] rotate-45 opacity-90 pointer-events-none"></div>
+            <div class="relative z-10 space-y-1 pl-1">
+              <div class="inline-block px-2 py-0.5 rounded bg-[#00D395] text-black text-[8px] font-black tracking-widest uppercase">Limited</div>
+              <div class="text-sm font-black italic text-white leading-tight tracking-tight">ANIMATED<br/><span class="text-[#00D395]">FRAMES</span></div>
+              <div class="text-[9px] font-bold text-white/75">$0.50 USD cada uno</div>
+            </div>
+            <div class="relative z-10 flex flex-col items-center pr-2">
+              <span id="shop-preview-frame-wrap" class="avatar-frame-wrap avatar-frame-wrap-lg">
+                <img id="shop-preview-avatar" src="" alt="" class="w-16 h-16 rounded-full object-cover bg-[#111114]" />
+                <span class="avatar-frame-ring"></span>
+              </span>
+              <span class="mt-1.5 text-[8px] font-extrabold text-[#00D395] tracking-wider uppercase">Vista Previa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="shop-category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" onclick="setShopCategory('all')" data-cat="all" class="shop-cat-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer transition">
+            <i class="fa-solid fa-fire text-[9px]"></i><span>Todos</span>
+          </button>
+          <button type="button" onclick="setShopCategory('owned')" data-cat="owned" class="shop-cat-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1A1D1C] border border-white/10 text-white text-[10px] font-bold cursor-pointer transition">
+            <i class="fa-solid fa-crown text-[9px] text-[#FBBF24]"></i><span>Míos</span>
+          </button>
+          <button type="button" onclick="setShopCategory('neon')" data-cat="neon" class="shop-cat-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1A1D1C] border border-white/10 text-white text-[10px] font-bold cursor-pointer transition">
+            <i class="fa-solid fa-bolt text-[9px] text-[#00F5FF]"></i><span>Neon</span>
+          </button>
+          <button type="button" onclick="setShopCategory('dark')" data-cat="dark" class="shop-cat-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1A1D1C] border border-white/10 text-white text-[10px] font-bold cursor-pointer transition">
+            <i class="fa-solid fa-skull text-[9px] text-[#EF4444]"></i><span>Dark</span>
+          </button>
+          <button type="button" onclick="setShopCategory('cute')" data-cat="cute" class="shop-cat-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1A1D1C] border border-white/10 text-white text-[10px] font-bold cursor-pointer transition">
+            <i class="fa-solid fa-star text-[9px] text-[#F9A8D4]"></i><span>Aesthetic</span>
+          </button>
+        </div>
+
+        <!-- Product Grid Section -->
+        <div class="space-y-2 pb-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-black tracking-wider text-white uppercase">You May Like</span>
+            <button type="button" onclick="equipAvatarFrame('')" class="text-[9.5px] font-bold text-[#8E8E93] hover:text-white cursor-pointer">Quitar marco</button>
+          </div>
+          <div id="shop-frames-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
       </div>
 
       <!-- SUBSCREEN 3: BLOCKED USERS LIST -->
       <div id="settings-blocked-screen" class="hidden py-2 space-y-3 flex-1">
-        <div class="flex items-center justify-between">
-          <button type="button" onclick="backToSettingsMainList()" class="text-xs font-bold pale-white-bright-text cursor-pointer">← Volver</button>
-          <span class="text-[10px] font-extrabold tracking-wider text-white/70 uppercase">Usuarios Bloqueados</span>
+        <div class="grid grid-cols-3 items-center">
+          <div></div>
+          <button type="button" onclick="backToSettingsMainList()" aria-label="Inicio" class="home-back-glow-btn justify-self-center p-1.5 active:scale-90">
+            <i class="fa-solid fa-house text-base"></i>
+          </button>
+          <span class="justify-self-end text-[9px] font-extrabold tracking-wider text-white/70 uppercase">Bloqueados</span>
         </div>
         <div id="blocked-users-list-container" class="space-y-2.5 pt-2"></div>
       </div>
@@ -1518,6 +1624,56 @@
       </div>
     </div>
 
+    <!-- CREATE SQUAD (GROUP CHAT) MODAL -->
+    <div id="create-squad-modal" onclick="if (event.target === this) closeCreateSquadModal()" class="hidden absolute inset-0 z-[105] bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-[305px] bg-[#111114] border border-[#00D395]/30 rounded-3xl p-4 space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-users text-[#00D395] text-xs"></i>
+            <span class="text-xs font-extrabold text-white tracking-wider uppercase">Nuevo Squad</span>
+          </div>
+          <button type="button" onclick="closeCreateSquadModal()" class="text-xs text-[#8E8E93] hover:text-white cursor-pointer">✕</button>
+        </div>
+        <input id="squad-name-input" type="text" maxlength="28" placeholder="Nombre del Squad (ej. Los Bros NI)" class="w-full bg-[#18181D] border border-white/15 focus:border-[#00D395] rounded-xl px-3 py-2 text-xs text-white placeholder-[#64748B] outline-none font-ui" />
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-bold text-[#8E8E93] uppercase tracking-wider">Invitar Bro's (opcional)</div>
+          <div id="squad-members-checklist" class="max-h-36 overflow-y-auto no-scrollbar divide-y divide-white/5 bg-[#18181D] rounded-xl px-2.5 py-1"></div>
+        </div>
+        <button type="button" onclick="createNewSquad()" class="w-full py-2.5 rounded-full bg-[#00D395] hover:bg-[#00B882] text-black text-xs font-extrabold tracking-wider cursor-pointer transition active:scale-95">CREAR SQUAD</button>
+      </div>
+    </div>
+
+    <!-- FULLSCREEN IMAGE LIGHTBOX MODAL -->
+    <div id="chat-image-lightbox" onclick="if (event.target === this) closeChatImageLightbox()" class="hidden absolute inset-0 z-[130] bg-black/95 flex items-center justify-center p-4">
+      <button type="button" onclick="closeChatImageLightbox()" aria-label="Cerrar imagen" class="absolute top-12 right-4 w-9 h-9 rounded-full bg-white/15 text-white text-sm font-bold flex items-center justify-center cursor-pointer">✕</button>
+      <img id="chat-image-lightbox-img" src="" alt="Vista completa" class="max-w-full max-h-[80%] rounded-2xl object-contain shadow-2xl border border-white/15" />
+    </div>
+
+    <!-- SHARE PROFILE / REAL QR CODE MODAL -->
+    <div id="share-profile-modal" onclick="if (event.target === this) closeShareProfileModal()" class="hidden absolute inset-0 z-[125] bg-black/85 backdrop-blur-xs flex items-center justify-center p-5">
+      <div class="w-full max-w-[300px] bg-[#111114] border border-[#00D395]/35 rounded-3xl p-5 text-center space-y-3.5 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-extrabold tracking-widest text-[#00D395] uppercase">Add me on BROS</span>
+          <button type="button" onclick="closeShareProfileModal()" class="text-xs text-[#8E8E93] hover:text-white cursor-pointer">✕</button>
+        </div>
+        <div class="mx-auto w-44 h-44 bg-white rounded-2xl p-2.5 flex items-center justify-center shadow-lg">
+          <img id="share-qr-img" src="" alt="QR Code" class="w-full h-full object-contain rounded-lg" />
+        </div>
+        <div class="space-y-0.5">
+          <div id="share-qr-handle" class="text-sm font-extrabold text-white">@user</div>
+          <div id="share-qr-link-text" class="text-[10px] text-[#00D395] font-mono break-all px-2">https://hey-4bc35.web.app/?add=@user</div>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="copyProfileShareLink()" class="flex-1 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-extrabold cursor-pointer flex items-center justify-center gap-1.5 transition active:scale-95">
+            <i class="fa-solid fa-copy text-[10px]"></i><span>Copiar</span>
+          </button>
+          <button type="button" onclick="shareProfileNative()" class="flex-1 py-2.5 rounded-full bg-[#00D395] hover:bg-[#00B882] text-black text-[11px] font-extrabold cursor-pointer flex items-center justify-center gap-1.5 transition active:scale-95">
+            <i class="fa-solid fa-share-nodes text-[10px]"></i><span>Compartir</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- COMPANY HOLOGRAPHIC BUSINESS CARD MODAL -->
     <div id="company-about-modal" onclick="if (event.target === this) closeCompanyAboutCard()" class="hidden absolute inset-0 z-[95] bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
       <div class="w-full max-w-[322px] relative">
@@ -1579,22 +1735,22 @@
     }
 
     const countryCommunityRooms = [
-      { code: 'ni', name: 'Nicaragua', region: 'Centroamérica', baseOnline: 18 },
-      { code: 'us', name: 'United States', region: 'North America', baseOnline: 42 },
-      { code: 'mx', name: 'México', region: 'Norteamérica', baseOnline: 36 },
-      { code: 'es', name: 'España', region: 'Europa', baseOnline: 29 },
-      { code: 'co', name: 'Colombia', region: 'Sudamérica', baseOnline: 27 },
-      { code: 'ar', name: 'Argentina', region: 'Sudamérica', baseOnline: 24 },
-      { code: 'cl', name: 'Chile', region: 'Sudamérica', baseOnline: 19 },
-      { code: 'pe', name: 'Perú', region: 'Sudamérica', baseOnline: 17 },
-      { code: 'cr', name: 'Costa Rica', region: 'Centroamérica', baseOnline: 15 },
-      { code: 'br', name: 'Brasil', region: 'Sudamérica', baseOnline: 31 },
-      { code: 'jp', name: 'Japan', region: 'Asia', baseOnline: 28 },
-      { code: 'kr', name: 'South Korea', region: 'Asia', baseOnline: 25 },
-      { code: 'gb', name: 'United Kingdom', region: 'Europe', baseOnline: 22 },
-      { code: 'fr', name: 'France', region: 'Europe', baseOnline: 16 },
-      { code: 'de', name: 'Germany', region: 'Europe', baseOnline: 14 },
-      { code: 'ca', name: 'Canada', region: 'North America', baseOnline: 21 }
+      { code: 'ni', name: 'Nicaragua', region: 'Centroamérica', baseOnline: 0 },
+      { code: 'us', name: 'United States', region: 'North America', baseOnline: 0 },
+      { code: 'mx', name: 'México', region: 'Norteamérica', baseOnline: 0 },
+      { code: 'es', name: 'España', region: 'Europa', baseOnline: 0 },
+      { code: 'co', name: 'Colombia', region: 'Sudamérica', baseOnline: 0 },
+      { code: 'ar', name: 'Argentina', region: 'Sudamérica', baseOnline: 0 },
+      { code: 'cl', name: 'Chile', region: 'Sudamérica', baseOnline: 0 },
+      { code: 'pe', name: 'Perú', region: 'Sudamérica', baseOnline: 0 },
+      { code: 'cr', name: 'Costa Rica', region: 'Centroamérica', baseOnline: 0 },
+      { code: 'br', name: 'Brasil', region: 'Sudamérica', baseOnline: 0 },
+      { code: 'jp', name: 'Japan', region: 'Asia', baseOnline: 0 },
+      { code: 'kr', name: 'South Korea', region: 'Asia', baseOnline: 0 },
+      { code: 'gb', name: 'United Kingdom', region: 'Europe', baseOnline: 0 },
+      { code: 'fr', name: 'France', region: 'Europe', baseOnline: 0 },
+      { code: 'de', name: 'Germany', region: 'Europe', baseOnline: 0 },
+      { code: 'ca', name: 'Canada', region: 'North America', baseOnline: 0 }
     ];
 
     const safeCountry = c => countryCommunityRooms.some(r => r.code === c) ? c : 'ni';
@@ -1827,84 +1983,41 @@
     const INTERNAL_RESTRICTED_WORDS = ['idiota', 'estupido', 'tonto', 'spam', 'scam'];
 
     const currentUser = {
-      uid: 'demo_self_9283',
-      alias: 'OP 9283',
-      username: 'op_9283',
-      handle: '@op_9283',
+      uid: 'user_self',
+      alias: 'Nuevo Usuario',
+      username: 'user',
+      handle: '@user',
       country: 'ni',
       theme: 'candy',
-      avatarFrame: 'frame-inferno',
-      legend: 'Explorando frecuencias globales desde BROS!',
+      avatarFrame: '',
+      legend: '',
       avatar: DEFAULT_AVATAR_LIBRARY[0],
       bannerImage: '',
       customCardBg: localStorage.getItem('bros_profile_custom_bg') || '',
       isOnlineVisible: true,
-      friends: ['demo_mateo_ni', 'demo_sofia_mx', 'bros_safety_mod']
+      friends: []
     };
 
     const operatorsDB = {
       user_self: currentUser,
-      demo_self_9283: currentUser,
-      bros_safety_mod: BROS_SAFETY_BOT,
-      demo_mateo_ni: {
-        uid: 'demo_mateo_ni', alias: 'Mateo', username: 'mateo_ni', handle: '@mateo_ni',
-        country: 'ni', theme: 'dragon', avatarFrame: 'frame-dragon',
-        avatar: DEFAULT_AVATAR_LIBRARY[1], legend: 'Managua vibes 🇳🇮 | Gaming & code'
-      },
-      demo_sofia_mx: {
-        uid: 'demo_sofia_mx', alias: 'Sofia', username: 'sofia_mx', handle: '@sofia_mx',
-        country: 'mx', theme: 'sakura', avatarFrame: 'frame-sakura',
-        avatar: DEFAULT_AVATAR_LIBRARY[3], legend: 'CDMX ☕✨ | Reels & música'
-      },
-      demo_kenji_jp: {
-        uid: 'demo_kenji_jp', alias: 'Kenji', username: 'kenji_jp', handle: '@kenji_jp',
-        country: 'jp', theme: 'space', avatarFrame: 'frame-neon',
-        avatar: DEFAULT_AVATAR_LIBRARY[2], legend: 'Tokyo nights 🇯🇵'
-      }
+      bros_safety_mod: BROS_SAFETY_BOT
     };
 
-    const roomMessages = {
-      country_ni: [
-        { id: 'r1', uid: 'demo_mateo_ni', handle: '@mateo_ni', avatar: DEFAULT_AVATAR_LIBRARY[1], country: 'ni', text: '¿Qué onda bros desde Managua? 🔥', time: '00:10', likes: 3, likedBy: [] },
-        { id: 'r2', uid: 'demo_self_9283', handle: '@op_9283', avatar: DEFAULT_AVATAR_LIBRARY[0], country: 'ni', text: 'Probando el nuevo glowing theme de BROS V0.01!', time: '00:12', likes: 2, likedBy: [] }
-      ]
-    };
-
-    const privateDMs = {
-      demo_mateo_ni: [
-        { id: 'm1', uid: 'demo_mateo_ni', handle: '@mateo_ni', avatar: DEFAULT_AVATAR_LIBRARY[1], country: 'ni', text: 'Bro! Ya viste el nuevo tema White / Dark?', time: '00:08', likes: 1, likedBy: [] }
-      ],
-      demo_sofia_mx: [
-        { id: 'm2', uid: 'demo_sofia_mx', handle: '@sofia_mx', avatar: DEFAULT_AVATAR_LIBRARY[3], country: 'mx', text: 'Hola! Qué chido tu marco animado ✨', time: '23:54', likes: 2, likedBy: [] }
-      ],
-      bros_safety_mod: [
-        { id: 'm0', uid: 'bros_safety_mod', handle: '@bros_mod', avatar: BROS_SAFETY_BOT.avatar, country: 'us', text: 'Bienvenido a BROS. Las palabras ofensivas se difuminan automáticamente.', time: '00:00', likes: 0, likedBy: [] }
-      ]
-    };
-
-    const unreadChatCounts = { demo_mateo_ni: 1 };
+    const roomMessages = {};
+    const privateDMs = {};
+    const squadChats = {};
+    const squadMessages = {};
+    const unreadChatCounts = {};
     const hiddenChatPeerIds = new Set();
-    let appNotifications = [
-      { id: 'req_kenji', type: 'friend_request', status: 'pending', fromUid: 'demo_kenji_jp', fromHandle: '@kenji_jp', fromAvatar: DEFAULT_AVATAR_LIBRARY[2] }
-    ];
-    let discoverOnlineUsers = [operatorsDB.demo_mateo_ni, operatorsDB.demo_sofia_mx, operatorsDB.demo_kenji_jp];
-    let feedPosts = [
-      {
-        id: 'reel_1', uid: 'demo_sofia_mx', handle: '@sofia_mx', avatar: DEFAULT_AVATAR_LIBRARY[3], country: 'mx',
-        imageUrl: 'https://placehold.co/480x850/12081F/F472B6?text=BROS+REEL+%E2%80%A2+CDMX',
-        caption: 'Noche neón en la ciudad ✨ #BROS', likes: 24, likedBy: [], comments: [{ handle: '@mateo_ni', text: 'Brutal esa vibra 🔥' }]
-      },
-      {
-        id: 'reel_2', uid: 'demo_mateo_ni', handle: '@mateo_ni', avatar: DEFAULT_AVATAR_LIBRARY[1], country: 'ni',
-        imageUrl: 'https://placehold.co/480x850/041418/00D395?text=BROS+REEL+%E2%80%A2+MANAGUA',
-        caption: 'Probando la versión V0.01 de Marchanta Studios 🚀', likes: 19, likedBy: [], comments: []
-      }
-    ];
+    let appNotifications = [];
+    let discoverOnlineUsers = [];
+    let feedPosts = [];
 
     let activeBottomTab = 'chats';
     let activeChatMode = 'private';
     let activeRoomId = null;
     let activePeerId = null;
+    let activeSquadId = null;
     let activeReplyDraft = null;
     let activeCommentsReelId = null;
     let pendingDeletePeerId = null;
@@ -1932,7 +2045,7 @@
     const I18N_DICT = {
       es: {
         settings_sec_appearance: 'Apariencia', settings_bg_title: 'Fondos de Pantalla',
-        settings_frames_title: 'Tienda de Marcos Animados', settings_frames_sub: 'Personaliza tu avatar',
+        settings_frames_title: 'Tienda Bro', settings_frames_sub: 'Personaliza tu avatar',
         settings_theme_title: 'Tema de Interfaz', settings_lang_title: 'Idioma de la App',
         settings_sec_pref: 'Preferencias & Privacidad', settings_sounds_title: 'Sonidos de Chat',
         settings_receipts_title: 'Confirmación de Lectura', settings_receipts_sub: 'Mostrar Visto en mensajes privados',
@@ -1943,7 +2056,7 @@
       },
       en: {
         settings_sec_appearance: 'Appearance', settings_bg_title: 'Wallpapers',
-        settings_frames_title: 'Animated Frames Shop', settings_frames_sub: 'Customize your avatar',
+        settings_frames_title: 'Tienda Bro', settings_frames_sub: 'Customize your avatar',
         settings_theme_title: 'Interface Theme', settings_lang_title: 'App Language',
         settings_sec_pref: 'Preferences & Privacy', settings_sounds_title: 'Chat Sounds',
         settings_receipts_title: 'Read Receipts', settings_receipts_sub: 'Show Seen in private messages',
@@ -1956,6 +2069,16 @@
 
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function safeUrl(url, fallback = DEFAULT_AVATAR_LIBRARY[0]) {
+      const s = String(url || '').trim();
+      if (!s) return fallback;
+      if (/^(https?:\/\/|data:image\/(png|jpe?g|gif|webp|svg\+xml);)/i.test(s)) return escapeHtml(s);
+      return fallback;
+    }
+    function isProductionHost() {
+      const h = window.location.hostname || '';
+      return h.endsWith('.web.app') || h.endsWith('.firebaseapp.com');
     }
     function getNowTime() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
 
@@ -2013,42 +2136,252 @@
     }
 
     function syncUserHeaderUI() {
-      currentUser.handle = '@' + String(currentUser.username || 'op_9283').replace(/^@+/, '');
-      document.getElementById('header-user-avatar').src = currentUser.avatar;
-      document.getElementById('reels-user-avatar').src = currentUser.avatar;
-      document.getElementById('header-handle-pill').textContent = currentUser.handle;
-      document.getElementById('reels-handle-pill').textContent = currentUser.handle;
-      applyAvatarFrame('header-avatar-frame-wrap', currentUser.avatarFrame || appSettings.equippedFrame);
-      applyAvatarFrame('reels-avatar-frame-wrap', currentUser.avatarFrame || appSettings.equippedFrame);
-      updateWorldwideVisibilityUI();
+      const handleEl = document.getElementById('header-handle-pill');
+      const headerAvatarEl = document.getElementById('header-user-avatar');
+      const reelsHandleEl = document.getElementById('reels-handle-pill');
+      const reelsAvatarEl = document.getElementById('reels-user-avatar');
+      if (handleEl) handleEl.textContent = currentUser.handle;
+      if (headerAvatarEl) headerAvatarEl.src = currentUser.avatar;
+      if (reelsHandleEl) reelsHandleEl.textContent = currentUser.handle;
+      if (reelsAvatarEl) reelsAvatarEl.src = currentUser.avatar;
+      const activeFrame = currentUser.avatarFrame || appSettings.equippedFrame;
+      applyAvatarFrame('header-avatar-frame-wrap', activeFrame);
+      applyAvatarFrame('reels-avatar-frame-wrap', activeFrame);
     }
 
-    function applyAppThemeAndBackground() {
-      document.body.classList.toggle('app-menu-white', appSettings.menuTheme === 'white');
-      APP_BG_PRESETS.forEach(p => document.body.classList.remove(p.id));
-      document.body.classList.add(appSettings.bgId || 'app-bg-0');
-      const mainView = document.getElementById('main-app-view');
-      if (appSettings.customBgUrl) {
-        mainView.classList.add('has-custom-wallpaper');
-        mainView.style.setProperty('--custom-wallpaper-url', `url("${appSettings.customBgUrl}")`);
-      } else {
-        mainView.classList.remove('has-custom-wallpaper');
+    // Auth state helpers
+    let _fbAuth = null;
+    let _fbDb = null;
+    let _fbGoogleProvider = null;
+    let _fbFs = null; // firestore module cache
+    let _unsubRoom = null;
+    let _unsubDm = null;
+    let _unsubReels = null;
+    let _unsubUsers = null;
+
+    async function initFirebaseAuthIfAvailable() {
+      if (_fbAuth) return _fbAuth;
+      try {
+        let firebaseConfig = null;
+        if (typeof __firebase_config !== 'undefined') {
+          firebaseConfig = JSON.parse(__firebase_config);
+        } else if (isProductionHost()) {
+          const res = await fetch('/__/firebase/init.json');
+          if (res.ok) firebaseConfig = await res.json();
+        }
+        if (!firebaseConfig) return null;
+
+        const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+        const { getAuth, GoogleAuthProvider } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+        const fsMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+        const app = initializeApp(firebaseConfig);
+        _fbAuth = getAuth(app);
+        _fbDb = fsMod.getFirestore(app);
+        _fbFs = fsMod;
+        _fbGoogleProvider = new GoogleAuthProvider();
+        return _fbAuth;
+      } catch (err) {
+        console.warn('Firebase Auth/Firestore unavailable in this environment:', err);
+        return null;
       }
-      document.getElementById('settings-theme-subtitle').textContent = appSettings.menuTheme === 'white' ? 'White Version' : 'Dark Version';
-      document.getElementById('setting-pill-menuTheme').textContent = appSettings.menuTheme === 'white' ? 'WHITE' : 'DARK';
-      document.getElementById('settings-theme-icon').className = appSettings.menuTheme === 'white' ? 'fa-solid fa-sun text-xs pale-white-bright-text w-4 text-center' : 'fa-solid fa-moon text-xs pale-white-bright-text w-4 text-center';
-      const bgMeta = APP_BG_PRESETS.find(b => b.id === appSettings.bgId) || APP_BG_PRESETS[0];
-      document.getElementById('settings-current-bg-subtitle').textContent = appSettings.customBgUrl ? 'Custom Wallpaper' : bgMeta.name;
-      document.getElementById('setting-pill-language').textContent = appSettings.language.toUpperCase();
-      const dict = I18N_DICT[appSettings.language] || I18N_DICT.es;
-      document.querySelectorAll('[data-i18n]').forEach(el => { if (dict[el.getAttribute('data-i18n')]) el.textContent = dict[el.getAttribute('data-i18n')]; });
-      document.getElementById('setting-pill-sounds').textContent = appSettings.sounds ? 'ON' : 'OFF';
-      document.getElementById('setting-pill-readReceipts').textContent = appSettings.readReceipts ? 'ON' : 'OFF';
-      document.getElementById('setting-pill-onlineStatus').textContent = appSettings.onlineStatus ? 'VISIBLE' : 'HIDDEN';
-      document.getElementById('setting-pill-friendRequests').textContent = appSettings.friendRequests === 'all' ? 'TODOS' : 'NADIE';
+    }
+
+    function getDmPairId(uidA, uidB) {
+      return [String(uidA || ''), String(uidB || '')].sort().join('__');
+    }
+
+    async function syncCurrentUserToFirestore() {
+      if (!_fbDb || !_fbFs || !currentUser.uid || currentUser.uid === 'user_self') return;
+      try {
+        const userRef = _fbFs.doc(_fbDb, 'users', currentUser.uid);
+        await _fbFs.setDoc(userRef, {
+          uid: currentUser.uid,
+          username: currentUser.username,
+          handle: currentUser.handle,
+          alias: currentUser.alias,
+          country: currentUser.country,
+          theme: currentUser.theme,
+          legend: currentUser.legend || '',
+          avatar: currentUser.avatar || DEFAULT_AVATAR_LIBRARY[0],
+          avatarFrame: currentUser.avatarFrame || '',
+          isOnlineVisible: !!currentUser.isOnlineVisible,
+          friends: Array.isArray(currentUser.friends) ? currentUser.friends : [],
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (err) {
+        console.warn('Firestore user sync warning:', err);
+      }
+    }
+
+    function startFirestoreRealtimeListeners() {
+      if (!_fbDb || !_fbFs) return;
+      // Users / Bro's online listener
+      if (_unsubUsers) _unsubUsers();
+      try {
+        const usersRef = _fbFs.collection(_fbDb, 'users');
+        _unsubUsers = _fbFs.onSnapshot(usersRef, (snap) => {
+          const onlineList = [];
+          snap.forEach((docSnap) => {
+            const d = docSnap.data();
+            if (!d || !d.uid) return;
+            operatorsDB[d.uid] = d;
+            if (d.uid === currentUser.uid) {
+              if (Array.isArray(d.friends)) currentUser.friends = d.friends;
+            } else if (d.isOnlineVisible !== false) {
+              onlineList.push(d);
+            }
+          });
+          discoverOnlineUsers = onlineList;
+          if (activeBottomTab === 'countries') renderDiscoverUsersCarousel();
+          if (activeBottomTab === 'chats' && !activePeerId) renderPrivateInbox();
+        }, (err) => console.warn('Users snapshot error:', err));
+      } catch (err) { console.warn(err); }
+
+      // Reels listener
+      if (_unsubReels) _unsubReels();
+      try {
+        const reelsQ = _fbFs.query(_fbFs.collection(_fbDb, 'reels'), _fbFs.orderBy('createdAt', 'desc'));
+        _unsubReels = _fbFs.onSnapshot(reelsQ, (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
+          feedPosts = list;
+          if (activeBottomTab === 'feed') renderFeedPosts();
+        }, (err) => console.warn('Reels snapshot error:', err));
+      } catch (err) { console.warn(err); }
+    }
+
+    function subscribeRoomMessages(roomId) {
+      if (_unsubRoom) { _unsubRoom(); _unsubRoom = null; }
+      if (!_fbDb || !_fbFs || !roomId) return;
+      try {
+        const q = _fbFs.query(_fbFs.collection(_fbDb, 'rooms', roomId, 'messages'), _fbFs.orderBy('createdAt', 'asc'));
+        _unsubRoom = _fbFs.onSnapshot(q, (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
+          roomMessages[roomId] = list;
+          if (activeChatMode === 'country' && activeRoomId === roomId) {
+            renderThreadMessages(list);
+          }
+        }, (err) => console.warn('Room snapshot error:', err));
+      } catch (err) { console.warn(err); }
+    }
+
+    function subscribeDmMessages(peerUid) {
+      if (_unsubDm) { _unsubDm(); _unsubDm = null; }
+      if (!_fbDb || !_fbFs || !peerUid || peerUid === BROS_SAFETY_BOT.uid) return;
+      try {
+        const pairId = getDmPairId(currentUser.uid, peerUid);
+        const q = _fbFs.query(_fbFs.collection(_fbDb, 'dms', pairId, 'messages'), _fbFs.orderBy('createdAt', 'asc'));
+        _unsubDm = _fbFs.onSnapshot(q, (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
+          privateDMs[peerUid] = list;
+          if (activeChatMode === 'private' && activePeerId === peerUid) {
+            renderThreadMessages(list);
+          }
+        }, (err) => console.warn('DM snapshot error:', err));
+      } catch (err) { console.warn(err); }
+    }
+
+    function applySignedInAccount(email, displayName, photoURL, provider, uid) {
+      const safeBase = (displayName || (email ? email.split('@')[0] : 'user'))
+        .toLowerCase()
+        .replace(/[^a-z0-9_]/g, '')
+        .slice(0, 18) || 'user';
+      if (uid) currentUser.uid = uid;
+      currentUser.username = safeBase;
+      currentUser.handle = '@' + safeBase;
+      currentUser.alias = displayName || safeBase;
+      if (photoURL) currentUser.avatar = photoURL;
+
+      localStorage.setItem('bros_auth_session', JSON.stringify({
+        provider,
+        uid: currentUser.uid,
+        email: email || '',
+        username: currentUser.username,
+        alias: currentUser.alias,
+        avatar: currentUser.avatar
+      }));
+      syncCurrentUserToFirestore();
+      startFirestoreRealtimeListeners();
+      enterMainApp();
+    }
+
+    async function handleEmailAuthSubmit(e) {
+      e.preventDefault();
+      const email = (document.getElementById('auth-email-input').value || '').trim().toLowerCase();
+      const password = (document.getElementById('auth-password-input').value || '').trim();
+      if (!email || !email.includes('@') || password.length < 6) {
+        triggerToast('CORREO O CONTRASEÑA INVÁLIDOS');
+        return;
+      }
+
+      const auth = await initFirebaseAuthIfAvailable();
+      if (auth) {
+        try {
+          const { signInWithEmailAndPassword, createUserWithEmailAndPassword } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+          let cred;
+          try {
+            cred = await signInWithEmailAndPassword(auth, email, password);
+          } catch (signInErr) {
+            if (signInErr.code === 'auth/user-not-found' || signInErr.code === 'auth/invalid-credential') {
+              cred = await createUserWithEmailAndPassword(auth, email, password);
+            } else {
+              throw signInErr;
+            }
+          }
+          const u = cred.user;
+          applySignedInAccount(u.email, u.displayName, u.photoURL, 'email', u.uid);
+          return;
+        } catch (err) {
+          triggerToast('ERROR: ' + (err.code || 'AUTH FAILED'));
+          return;
+        }
+      }
+
+      // Fallback only allowed outside production hosting (e.g., local/preview sandbox)
+      if (isProductionHost()) {
+        triggerToast('AUTH NO DISPONIBLE EN PRODUCCIÓN');
+        return;
+      }
+      applySignedInAccount(email, '', '', 'email', 'user_self');
+    }
+
+    async function handleGoogleAuthSignIn() {
+      const auth = await initFirebaseAuthIfAvailable();
+      if (auth && _fbGoogleProvider) {
+        try {
+          const { signInWithPopup } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+          const result = await signInWithPopup(auth, _fbGoogleProvider);
+          const u = result.user;
+          applySignedInAccount(u.email, u.displayName, u.photoURL, 'google', u.uid);
+          return;
+        } catch (err) {
+          if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') {
+            triggerToast('INICIO DE SESIÓN CANCELADO');
+            return;
+          }
+          if (isProductionHost()) {
+            triggerToast('ERROR GOOGLE: ' + (err.code || 'AUTH FAILED'));
+            return;
+          }
+          console.warn('Google popup fallback in preview:', err.code || err.message);
+        }
+      }
+
+      if (isProductionHost()) {
+        triggerToast('GOOGLE AUTH NO DISPONIBLE');
+        return;
+      }
+
+      // Preview-only fallback when running in sandboxed preview / unauthorized domain
+      const emailInput = document.getElementById('auth-email-input');
+      const typedEmail = emailInput ? emailInput.value.trim().toLowerCase() : '';
+      applySignedInAccount(typedEmail || 'usuario@gmail.com', '', '', 'google', 'user_self');
     }
 
     function enterMainApp() {
+      document.getElementById('splash-loading-view').classList.add('hidden');
       document.getElementById('landing-view').classList.add('hidden');
       const mainView = document.getElementById('main-app-view');
       mainView.classList.remove('hidden');
@@ -2060,8 +2393,10 @@
     }
 
     function signOutUserSession() {
+      localStorage.removeItem('bros_auth_session');
       document.getElementById('main-app-view').classList.add('hidden');
       document.getElementById('main-app-view').classList.remove('flex');
+      document.getElementById('splash-loading-view').classList.add('hidden');
       document.getElementById('landing-view').classList.remove('hidden');
       document.getElementById('landing-view').classList.add('flex');
     }
@@ -2132,11 +2467,11 @@
       if (!raw) return;
       box.classList.remove('hidden');
       const found = Object.values(operatorsDB).find(u => u.username === raw && u.uid !== currentUser.uid);
-      if (!found) { box.innerHTML = `<div class="text-[11px] text-[#94A3B8] px-2 py-1">No se encontró @${escapeHtml(raw)}. Prueba @kenji_jp</div>`; return; }
+      if (!found) { box.innerHTML = `<div class="text-[11px] text-[#94A3B8] px-2 py-1">No se encontró @${escapeHtml(raw)}.</div>`; return; }
       const isFriend = currentUser.friends.includes(found.uid);
       box.innerHTML = `<div class="flex items-center justify-between gap-2 bg-[#141418] border border-white/15 rounded-2xl p-2.5">
-        <div class="flex items-center gap-2"><img src="${found.avatar}" class="w-8 h-8 rounded-full object-cover border border-[#00D395]" /><span class="text-xs font-extrabold text-white">${found.handle}</span></div>
-        ${isFriend ? `<button data-action="open-dm" data-uid="${found.uid}" class="px-3 py-1 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">CHAT</button>` : `<button data-action="add-bro" data-uid="${found.uid}" class="px-3 py-1 rounded-full bg-white text-black text-[10px] font-extrabold cursor-pointer">+ BRO</button>`}
+        <div class="flex items-center gap-2"><img src="${safeUrl(found.avatar)}" class="w-8 h-8 rounded-full object-cover border border-[#00D395]" /><span class="text-xs font-extrabold text-white">${escapeHtml(found.handle)}</span></div>
+        ${isFriend ? `<button data-action="open-dm" data-uid="${escapeHtml(found.uid)}" class="px-3 py-1 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">CHAT</button>` : `<button data-action="add-bro" data-uid="${escapeHtml(found.uid)}" class="px-3 py-1 rounded-full bg-white text-black text-[10px] font-extrabold cursor-pointer">+ BRO</button>`}
       </div>`;
     }
 
@@ -2148,12 +2483,12 @@
       box.innerHTML = pending.map(n => `
         <div class="flex items-center justify-between gap-2 py-2 border-b border-white/10">
           <div class="flex items-center gap-2 min-w-0">
-            <img src="${n.fromAvatar}" class="w-8 h-8 rounded-full object-cover" />
-            <div class="min-w-0"><div class="text-[11px] font-extrabold text-white truncate">${n.fromHandle}</div><div class="text-[9.5px] font-extrabold friend-invite-shimmer">Quiere ser tu Bro</div></div>
+            <img src="${safeUrl(n.fromAvatar)}" class="w-8 h-8 rounded-full object-cover" />
+            <div class="min-w-0"><div class="text-[11px] font-extrabold text-white truncate">${escapeHtml(n.fromHandle)}</div><div class="text-[9.5px] font-extrabold friend-invite-shimmer">Quiere ser tu Bro</div></div>
           </div>
           <div class="flex items-center gap-3 shrink-0">
-            <button type="button" data-action="accept-req" data-notif-id="${n.id}" class="text-[#00D395] hover:opacity-80 text-[11px] font-extrabold cursor-pointer">Ok Bro!</button>
-            <button type="button" data-action="decline-req" data-notif-id="${n.id}" class="text-[#F87171] hover:opacity-80 text-[11px] font-bold cursor-pointer">Nope!</button>
+            <button type="button" data-action="accept-req" data-notif-id="${escapeHtml(n.id)}" class="text-[#00D395] hover:opacity-80 text-[11px] font-extrabold cursor-pointer">Ok Bro!</button>
+            <button type="button" data-action="decline-req" data-notif-id="${escapeHtml(n.id)}" class="text-[#F87171] hover:opacity-80 text-[11px] font-bold cursor-pointer">Nope!</button>
           </div>
         </div>
       `).join('');
@@ -2163,112 +2498,353 @@
       renderInboxFriendRequests();
       const listEl = document.getElementById('private-conversations-list');
       const filter = (document.getElementById('contact-search-input').value || '').trim().toLowerCase().replace(/^@/, '');
+      const squads = Object.values(squadChats).filter(s => !hiddenChatPeerIds.has(s.id) && (!filter || (s.name || '').toLowerCase().includes(filter)));
       const friends = currentUser.friends.filter(uid => !hiddenChatPeerIds.has(uid) && !appSettings.blockedUids.includes(uid) && (!filter || (operatorsDB[uid]?.handle || '').toLowerCase().includes(filter)));
-      if (!friends.length) { listEl.innerHTML = `<div class="py-16 text-center text-xs text-[#8E8E93] font-semibold">Sin conversaciones visibles.</div>`; return; }
-      listEl.innerHTML = friends.map(uid => {
+      if (!squads.length && !friends.length) { listEl.innerHTML = `<div class="py-16 text-center text-xs text-[#8E8E93] font-semibold">Sin conversaciones visibles.</div>`; return; }
+
+      const squadsHtml = squads.map(sq => {
+        const msgs = squadMessages[sq.id] || [];
+        const last = msgs[msgs.length - 1];
+        const unread = unreadChatCounts[sq.id] || 0;
+        const memberCount = Array.isArray(sq.members) ? sq.members.length : 1;
+        return `<div data-action="open-squad" data-squad-id="${escapeHtml(sq.id)}" class="px-3.5 py-2.5 flex items-center justify-between gap-2.5 hover:bg-white/5 cursor-pointer border-b border-white/5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-[#00D395]/20 border border-[#00D395] text-[#00D395] flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-users text-sm"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold text-white truncate">${escapeHtml(sq.name)}</span>
+                <span class="px-1.5 rounded bg-[#00D395]/20 text-[#00D395] text-[8px] font-extrabold">SQUAD · ${memberCount}</span>
+              </div>
+              <div class="text-[11px] text-[#8E8E93] truncate">${last ? escapeHtml(last.handle + ': ' + (last.text || (last.imageUrl ? '📷 Foto' : '🎤 Nota de voz'))) : 'Grupo listo para chatear...'}</div>
+            </div>
+          </div>
+          <div class="flex flex-col items-end gap-1 shrink-0">
+            <span class="text-[9px] text-[#64748B]">${last ? escapeHtml(last.time) : ''}</span>
+            ${unread > 0 ? `<span class="min-w-[16px] h-[16px] px-1 rounded-full bg-[#00D395] text-black text-[9px] font-extrabold flex items-center justify-center">${Number(unread) || 0}</span>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+
+      const friendsHtml = friends.map(uid => {
         const op = operatorsDB[uid] || { uid, handle: '@bro', avatar: DEFAULT_AVATAR_LIBRARY[0], country: 'ni' };
         const msgs = privateDMs[uid] || [];
         const last = msgs[msgs.length - 1];
         const unread = unreadChatCounts[uid] || 0;
         const isSafety = uid === BROS_SAFETY_BOT.uid;
-        return `<div data-action="open-dm" data-uid="${uid}" class="px-3.5 py-2.5 flex items-center justify-between gap-2.5 hover:bg-white/5 cursor-pointer border-b border-white/5">
+        const cc = safeCountry(op.country);
+        return `<div data-action="open-dm" data-uid="${escapeHtml(uid)}" class="px-3.5 py-2.5 flex items-center justify-between gap-2.5 hover:bg-white/5 cursor-pointer border-b border-white/5">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="relative shrink-0">
-              <img src="${op.avatar}" class="w-10 h-10 rounded-full object-cover border ${isSafety ? 'border-[#EF4444]' : 'border-[#00D395]'}" />
-              <span class="flag-circle-sm flag-glow-${op.country} absolute -bottom-0.5 -right-0.5"><span class="fi fi-${op.country}"></span></span>
+              <img src="${safeUrl(op.avatar)}" class="w-10 h-10 rounded-full object-cover border ${isSafety ? 'border-[#EF4444]' : 'border-[#00D395]'}" />
+              <span class="flag-circle-sm flag-glow-${cc} absolute -bottom-0.5 -right-0.5"><span class="fi fi-${cc}"></span></span>
             </div>
             <div class="min-w-0">
-              <div class="flex items-center gap-1.5"><span class="text-xs font-extrabold text-white truncate">${op.handle}</span>${isSafety ? '<span class="px-1.5 rounded bg-[#EF4444]/20 text-[#FCA5A5] text-[8px] font-extrabold">ALERTA</span>' : ''}</div>
+              <div class="flex items-center gap-1.5"><span class="text-xs font-extrabold text-white truncate">${escapeHtml(op.handle)}</span>${isSafety ? '<span class="px-1.5 rounded bg-[#EF4444]/20 text-[#FCA5A5] text-[8px] font-extrabold">ALERTA</span>' : ''}</div>
               <div class="text-[11px] text-[#8E8E93] truncate">${last ? escapeHtml(last.text) : 'Toca para chatear...'}</div>
             </div>
           </div>
           <div class="flex flex-col items-end gap-1 shrink-0">
-            <span class="text-[9px] text-[#64748B]">${last ? last.time : ''}</span>
-            ${unread > 0 ? `<span class="min-w-[16px] h-[16px] px-1 rounded-full bg-[#00D395] text-black text-[9px] font-extrabold flex items-center justify-center">${unread}</span>` : ''}
+            <span class="text-[9px] text-[#64748B]">${last ? escapeHtml(last.time) : ''}</span>
+            ${unread > 0 ? `<span class="min-w-[16px] h-[16px] px-1 rounded-full bg-[#00D395] text-black text-[9px] font-extrabold flex items-center justify-center">${Number(unread) || 0}</span>` : ''}
           </div>
         </div>`;
       }).join('');
+
+      listEl.innerHTML = squadsHtml + friendsHtml;
+    }
+
+    function openCreateSquadModal() {
+      const checklist = document.getElementById('squad-members-checklist');
+      const friends = currentUser.friends.filter(uid => uid !== BROS_SAFETY_BOT.uid && !appSettings.blockedUids.includes(uid));
+      checklist.innerHTML = friends.length
+        ? friends.map(uid => {
+            const op = operatorsDB[uid] || { uid, handle: '@bro', avatar: DEFAULT_AVATAR_LIBRARY[0] };
+            return `<label class="flex items-center justify-between gap-2 py-2 cursor-pointer">
+              <div class="flex items-center gap-2 min-w-0">
+                <img src="${safeUrl(op.avatar)}" class="w-7 h-7 rounded-full object-cover border border-[#00D395]/60" />
+                <span class="text-xs font-bold text-white truncate">${escapeHtml(op.handle)}</span>
+              </div>
+              <input type="checkbox" value="${escapeHtml(uid)}" class="squad-member-checkbox accent-[#00D395] w-4 h-4 cursor-pointer" />
+            </label>`;
+          }).join('')
+        : `<div class="py-3 text-center text-[11px] text-[#8E8E93]">Agrega Bro's para invitarlos o crea el Squad solo por ahora.</div>`;
+      document.getElementById('squad-name-input').value = '';
+      document.getElementById('create-squad-modal').classList.remove('hidden');
+    }
+
+    function closeCreateSquadModal() {
+      document.getElementById('create-squad-modal').classList.add('hidden');
+    }
+
+    function createNewSquad() {
+      const name = (document.getElementById('squad-name-input').value || '').trim();
+      if (!name) { triggerToast('ESCRIBE UN NOMBRE PARA EL SQUAD'); return; }
+      const checked = Array.from(document.querySelectorAll('.squad-member-checkbox:checked')).map(el => el.value);
+      const members = [currentUser.uid, ...checked];
+      const squadId = 'sq_' + Date.now();
+      const sq = { id: squadId, name, members, createdBy: currentUser.uid, createdAt: Date.now() };
+      squadChats[squadId] = sq;
+      squadMessages[squadId] = [];
+      if (_fbDb && _fbFs && currentUser.uid !== 'user_self') {
+        _fbFs.setDoc(_fbFs.doc(_fbDb, 'squads', squadId), sq).catch(err => console.warn(err));
+      }
+      closeCreateSquadModal();
+      triggerToast(`SQUAD "${name.toUpperCase()}" CREADO`);
+      openSquadChat(squadId);
+    }
+
+    function openSquadChat(squadId) {
+      const sq = squadChats[squadId];
+      if (!sq) return;
+      activeChatMode = 'squad'; activeSquadId = squadId; activePeerId = squadId; activeRoomId = null;
+      unreadChatCounts[squadId] = 0; updateNotificationsBadge(); cancelChatReply();
+      document.getElementById('main-app-view').classList.remove('in-country-thread');
+      document.getElementById('private-inbox-view').classList.add('hidden');
+      const tv = document.getElementById('active-thread-view');
+      tv.className = 'flex-1 flex flex-col min-h-0';
+      document.getElementById('lounge-active-members-bar').classList.add('hidden');
+      document.getElementById('active-thread-avatar-wrap').classList.add('hidden');
+      document.getElementById('active-room-flag').innerHTML = `<div class="w-8 h-8 rounded-full bg-[#00D395]/20 border border-[#00D395] text-[#00D395] flex items-center justify-center"><i class="fa-solid fa-users text-xs"></i></div>`;
+      document.getElementById('active-room-name').textContent = sq.name;
+      document.getElementById('active-thread-status').textContent = `SQUAD · ${(sq.members || []).length} MIEMBROS`;
+      document.getElementById('active-thread-delete-btn').classList.remove('hidden');
+      document.getElementById('chat-media-upload-btn')?.classList.remove('hidden');
+      document.getElementById('chat-voice-btn')?.classList.remove('hidden');
+      renderThreadMessages(squadMessages[squadId] || []);
     }
 
     function openPrivateChat(peerUid) {
-      activeChatMode = 'private'; activePeerId = peerUid; activeRoomId = null;
+      const op = operatorsDB[peerUid] || { uid: peerUid, handle: '@bro', avatar: DEFAULT_AVATAR_LIBRARY[0], country: 'ni' };
+      activeChatMode = 'private'; activePeerId = peerUid; activeRoomId = null; activeSquadId = null;
       unreadChatCounts[peerUid] = 0; updateNotificationsBadge(); cancelChatReply();
-      const peer = operatorsDB[peerUid];
       document.getElementById('main-app-view').classList.remove('in-country-thread');
       document.getElementById('private-inbox-view').classList.add('hidden');
       const tv = document.getElementById('active-thread-view');
       tv.className = 'flex-1 flex flex-col min-h-0';
       document.getElementById('lounge-active-members-bar').classList.add('hidden');
       document.getElementById('active-thread-avatar-wrap').classList.remove('hidden');
-      document.getElementById('active-thread-avatar').src = peer.avatar;
-      document.getElementById('active-room-flag').innerHTML = '';
-      document.getElementById('active-room-name').textContent = peer.handle;
-      document.getElementById('active-thread-status').textContent = peerUid === BROS_SAFETY_BOT.uid ? 'SISTEMA DE MODERACIÓN' : 'CHAT PRIVADO';
+      document.getElementById('active-thread-avatar').src = op.avatar || DEFAULT_AVATAR_LIBRARY[0];
+      const cc = safeCountry(op.country);
+      document.getElementById('active-room-flag').innerHTML = `<span class="flag-circle-sm flag-glow-${cc}"><span class="fi fi-${cc}"></span></span>`;
+      document.getElementById('active-room-name').textContent = op.handle;
+      document.getElementById('active-thread-status').textContent = peerUid === BROS_SAFETY_BOT.uid ? 'MODERACIÓN' : 'EN VIVO';
       document.getElementById('active-thread-delete-btn').classList.remove('hidden');
+      document.getElementById('chat-media-upload-btn')?.classList.remove('hidden');
+      document.getElementById('chat-voice-btn')?.classList.remove('hidden');
+      subscribeDmMessages(peerUid);
       renderThreadMessages(privateDMs[peerUid] || []);
     }
 
     function openCountryRoom(code) {
-      const country = countryCommunityRooms.find(c => c.code === safeCountry(code)) || countryCommunityRooms[0];
-      activeBottomTab = 'chats'; activeChatMode = 'country'; activeRoomId = 'country_' + country.code; activePeerId = activeRoomId;
+      const cc = safeCountry(code);
+      const room = countryCommunityRooms.find(r => r.code === cc) || countryCommunityRooms[0];
+      activeChatMode = 'country'; activeRoomId = cc; activePeerId = cc; activeSquadId = null;
       cancelChatReply();
-      ['chats', 'countries', 'feed'].forEach(t => document.getElementById('nav-tab-' + t).classList.toggle('nav-active-glint', t === 'chats'));
-      document.getElementById('tab-countries').classList.add('hidden');
-      document.getElementById('tab-feed').classList.add('hidden');
-      document.getElementById('tab-chats').classList.remove('hidden');
-      document.getElementById('tab-chats').classList.add('flex');
-      document.getElementById('main-app-view').classList.remove('countries-tab-active', 'reels-tab-active');
+      if (activeBottomTab !== 'chats') switchBottomTab('chats');
       document.getElementById('main-app-view').classList.add('in-country-thread');
       document.getElementById('private-inbox-view').classList.add('hidden');
       const tv = document.getElementById('active-thread-view');
-      tv.className = `flex-1 flex flex-col min-h-0 has-country-theme country-bg-${country.code}`;
-      document.getElementById('active-thread-avatar-wrap').classList.add('hidden');
-      document.getElementById('active-thread-delete-btn').classList.add('hidden');
-      document.getElementById('active-room-flag').innerHTML = `<span class="flag-circle-lg flag-glow-${country.code}"><span class="fi fi-${country.code}"></span></span>`;
-      document.getElementById('active-room-name').textContent = `${country.name} Community`;
-      document.getElementById('active-thread-status').textContent = 'EN VIVO';
+      tv.className = `flex-1 flex flex-col min-h-0 has-country-theme country-bg-${cc}`;
       document.getElementById('lounge-active-members-bar').classList.remove('hidden');
-      document.getElementById('lounge-members-count').textContent = `(${country.baseOnline + discoverOnlineUsers.length})`;
-      renderThreadMessages(roomMessages[activeRoomId] || []);
+      document.getElementById('lounge-members-count').textContent = `(${room.baseOnline})`;
+      document.getElementById('active-thread-avatar-wrap').classList.add('hidden');
+      document.getElementById('active-room-flag').innerHTML = `<span class="flag-circle-lg flag-glow-${cc}"><span class="fi fi-${cc}"></span></span>`;
+      document.getElementById('active-room-name').textContent = room.name;
+      document.getElementById('active-thread-status').textContent = room.region.toUpperCase();
+      document.getElementById('active-thread-delete-btn').classList.add('hidden');
+      document.getElementById('chat-media-upload-btn')?.classList.add('hidden');
+      document.getElementById('chat-voice-btn')?.classList.add('hidden');
+      subscribeRoomMessages(cc);
+      renderThreadMessages(roomMessages[cc] || []);
+    }
+
+    function handleThreadPeerClick() {
+      if (activeChatMode === 'private' && activePeerId) openOperatorProfile(activePeerId);
+    }
+
+    function renderThreadMessages(messages) {
+      const c = document.getElementById('chat-messages-container');
+      if (!c) return;
+      const list = Array.isArray(messages) ? messages : [];
+      if (!list.length) {
+        c.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-[#8E8E93] font-semibold">Sin mensajes todavía. ¡Di hola!</div>`;
+        return;
+      }
+      c.innerHTML = list.map(m => {
+        const isSelf = m.uid === currentUser.uid;
+        const isLiked = (m.likedBy || []).includes(currentUser.uid);
+        const reply = m.replyTo ? `<div class="mb-1 pl-2 border-l-2 border-[#00D395]/70 text-[9.5px] text-white/70 truncate"><span class="font-extrabold">${escapeHtml(m.replyTo.handle)}:</span> ${escapeHtml(m.replyTo.text)}</div>` : '';
+        const body = m.text ? (m.isSticker ? `<div class="text-4xl leading-none py-1">${escapeHtml(m.text)}</div>` : `<div class="text-xs leading-snug break-words text-white">${formatMessageWithBlurFilter(m.text)}</div>`) : '';
+        const imgHtml = m.imageUrl ? `<img src="${safeUrl(m.imageUrl, '')}" onclick="openChatImageLightbox(this.src)" alt="Imagen" class="mt-1 rounded-xl max-w-[220px] max-h-[240px] object-cover cursor-pointer border border-white/15 shadow-lg" />` : '';
+        const audioHtml = m.audioUrl ? `<audio controls src="${safeUrl(m.audioUrl, '')}" class="mt-1 h-8 max-w-[210px]"></audio>` : '';
+        const mediaHtml = imgHtml + audioHtml;
+        return `<div class="flex ${isSelf ? 'justify-end' : 'justify-start'} gap-2 items-end">
+          ${!isSelf ? `<img src="${safeUrl(m.avatar)}" data-action="open-profile" data-uid="${escapeHtml(m.uid)}" class="w-7 h-7 rounded-full object-cover border border-[#00D395]/60 cursor-pointer shrink-0" />` : ''}
+          <div class="max-w-[82%] ${isSelf ? 'text-right' : 'text-left'} py-0.5">
+            ${!isSelf ? `<div class="text-[9.5px] font-extrabold text-[#00D395] mb-0.5">${escapeHtml(m.handle)}</div>` : ''}
+            ${reply}${body}${mediaHtml}
+            <div class="mt-1 flex items-center ${isSelf ? 'justify-end' : 'justify-start'} gap-2 text-[9px] text-white/55">
+              <span>${escapeHtml(m.time || '')}</span>
+              <button type="button" data-action="reply-msg" data-msg-id="${escapeHtml(m.id || '')}" data-handle="${escapeHtml(m.handle || '')}" data-text="${escapeHtml((m.text || '').slice(0, 60))}" class="hover:opacity-100 opacity-75 cursor-pointer"><i class="fa-solid fa-reply"></i></button>
+              <button type="button" data-action="like-msg" data-msg-id="${escapeHtml(m.id || '')}" class="flex items-center gap-0.5 hover:opacity-100 cursor-pointer ${isLiked ? 'text-[#F43F5E]' : 'opacity-75'}"><i class="fa-${isLiked ? 'solid' : 'regular'} fa-heart"></i>${m.likes > 0 ? `<span>${Number(m.likes)}</span>` : ''}</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+      c.scrollTop = c.scrollHeight;
     }
 
     function handleThreadBack() {
+      if (_unsubRoom) { _unsubRoom(); _unsubRoom = null; }
+      if (_unsubDm) { _unsubDm(); _unsubDm = null; }
       const wasCountry = activeChatMode === 'country';
-      activePeerId = null; activeRoomId = null; cancelChatReply();
+      activePeerId = null; activeRoomId = null; activeSquadId = null; cancelChatReply();
       document.getElementById('main-app-view').classList.remove('in-country-thread');
       document.getElementById('active-thread-view').classList.add('hidden');
       if (wasCountry) switchBottomTab('countries');
       else { document.getElementById('private-inbox-view').classList.remove('hidden'); document.getElementById('private-inbox-view').classList.add('flex'); renderPrivateInbox(); }
     }
-    function handleThreadPeerClick() { if (activeChatMode === 'private' && activePeerId) openOperatorProfile(activePeerId); }
 
-    function renderThreadMessages(msgs) {
-      const container = document.getElementById('chat-messages-container');
-      const visible = (msgs || []).filter(m => !appSettings.blockedUids.includes(m.uid));
-      if (!visible.length) { container.innerHTML = `<div class="h-full flex items-center justify-center text-xs font-bold text-white/80">Sin mensajes todavía. ¡Di Bro! 👋</div>`; return; }
-      const isCountry = activeChatMode === 'country';
-      container.innerHTML = visible.map(m => {
-        const isMe = m.uid === currentUser.uid;
-        const hasLiked = (m.likedBy || []).includes(currentUser.uid);
-        const filtered = formatMessageWithBlurFilter(m.text);
-        const reply = m.replyTo ? `<div class="mb-1 pl-2 border-l-2 border-[#00D395] text-[10px] text-[#94A3B8] truncate"><span class="font-bold text-white">${escapeHtml(m.replyTo.handle)}:</span> ${escapeHtml(m.replyTo.text)}</div>` : '';
-        const body = isCountry
-          ? `<div class="text-xs leading-relaxed break-words ${isMe ? 'country-chat-glow-self' : 'country-chat-glow-peer'}">${filtered}</div>`
-          : `<div class="text-xs leading-relaxed break-words ${isMe ? 'text-[#00D395] font-medium' : 'text-white'}">${filtered}</div>`;
-        return `<div class="flex items-start gap-2">
-          <img data-action="open-profile" data-uid="${m.uid}" src="${m.avatar}" class="w-7 h-7 rounded-full object-cover border border-[#00D395]/60 shrink-0 mt-0.5 cursor-pointer" />
-          <div class="min-w-0 flex-1">
-            <div class="text-[10.5px] font-extrabold text-white mb-0.5">${m.handle}</div>
-            ${reply}${body}
-            <div class="flex items-center gap-3 mt-1 text-[9.5px]">
-              <span class="font-bold text-[#00D395]">${m.time}</span>
-              <button type="button" data-action="reply-msg" data-msg-id="${m.id}" data-handle="${escapeHtml(m.handle)}" data-text="${escapeHtml(m.text.slice(0,80))}" class="text-[#94A3B8] hover:text-white font-semibold cursor-pointer"><i class="fa-solid fa-reply mr-0.5"></i>Responder</button>
-              <button type="button" data-action="like-msg" data-msg-id="${m.id}" class="${hasLiked ? 'text-[#F43F5E]' : 'text-[#94A3B8] hover:text-white'} font-bold cursor-pointer"><i class="fa-${hasLiked ? 'solid' : 'regular'} fa-heart"></i> ${m.likes > 0 ? m.likes : ''}</button>
-            </div>
-          </div>
-        </div>`;
-      }).join('');
-      container.scrollTop = container.scrollHeight;
+    function pushRichChatMessage(payload) {
+      if (!activePeerId && !activeRoomId) return;
+      const msg = {
+        id: 'm_' + Date.now(),
+        uid: currentUser.uid,
+        handle: currentUser.handle,
+        avatar: currentUser.avatar,
+        country: currentUser.country,
+        text: payload.text || '',
+        imageUrl: payload.imageUrl || '',
+        audioUrl: payload.audioUrl || '',
+        isSticker: !!payload.isSticker,
+        replyTo: activeReplyDraft ? { ...activeReplyDraft } : null,
+        likes: 0,
+        likedBy: [],
+        time: getNowTime()
+      };
+      cancelChatReply();
+      if (activeChatMode === 'country') { (roomMessages[activeRoomId] ||= []).push(msg); renderThreadMessages(roomMessages[activeRoomId]); }
+      else if (activeChatMode === 'squad') { (squadMessages[activeSquadId] ||= []).push(msg); renderThreadMessages(squadMessages[activeSquadId]); }
+      else { (privateDMs[activePeerId] ||= []).push(msg); renderThreadMessages(privateDMs[activePeerId]); }
+
+      if (_fbDb && _fbFs && currentUser.uid !== 'user_self') {
+        const fsMsg = { ...msg, createdAt: Date.now() };
+        delete fsMsg.id;
+        if (activeChatMode === 'country' && activeRoomId) {
+          _fbFs.addDoc(_fbFs.collection(_fbDb, 'rooms', activeRoomId, 'messages'), fsMsg).catch(err => console.warn(err));
+        } else if (activeChatMode === 'squad' && activeSquadId) {
+          _fbFs.addDoc(_fbFs.collection(_fbDb, 'squads', activeSquadId, 'messages'), fsMsg).catch(err => console.warn(err));
+        } else if (activeChatMode === 'private' && activePeerId && activePeerId !== BROS_SAFETY_BOT.uid) {
+          const pairId = getDmPairId(currentUser.uid, activePeerId);
+          _fbFs.addDoc(_fbFs.collection(_fbDb, 'dms', pairId, 'messages'), fsMsg).catch(err => console.warn(err));
+        }
+      }
+    }
+
+    function toggleChatStickerDrawer() {
+      document.getElementById('chat-sticker-drawer')?.classList.toggle('hidden');
+    }
+
+    function sendQuickSticker(emoji) {
+      document.getElementById('chat-sticker-drawer')?.classList.add('hidden');
+      pushRichChatMessage({ text: emoji, isSticker: true });
+    }
+
+    function handleChatImageUpload(e) {
+      if (activeChatMode === 'country') {
+        e.target.value = '';
+        triggerToast('SOLO EMOJIS EN SALAS DE PAÍS');
+        return;
+      }
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pushRichChatMessage({ imageUrl: reader.result });
+        triggerToast('IMAGEN ENVIADA');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function openChatImageLightbox(src) {
+      if (!src) return;
+      document.getElementById('chat-image-lightbox-img').src = src;
+      document.getElementById('chat-image-lightbox').classList.remove('hidden');
+    }
+
+    function closeChatImageLightbox() {
+      document.getElementById('chat-image-lightbox').classList.add('hidden');
+      document.getElementById('chat-image-lightbox-img').src = '';
+    }
+
+    let _mediaRecorder = null;
+    let _audioChunks = [];
+    let _voiceTimerInterval = null;
+    let _voiceSeconds = 0;
+    let _cancelVoiceFlag = false;
+
+    async function toggleVoiceRecording() {
+      if (activeChatMode === 'country') {
+        triggerToast('SOLO EMOJIS EN SALAS DE PAÍS');
+        return;
+      }
+      if (_mediaRecorder && _mediaRecorder.state === 'recording') {
+        stopAndSendVoiceRecording();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        triggerToast('MICRÓFONO NO DISPONIBLE');
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        _audioChunks = [];
+        _cancelVoiceFlag = false;
+        _mediaRecorder = new MediaRecorder(stream);
+        _mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) _audioChunks.push(ev.data);
+        };
+        _mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          clearInterval(_voiceTimerInterval);
+          document.getElementById('chat-voice-recording-banner')?.classList.add('hidden');
+          document.getElementById('chat-voice-btn')?.classList.remove('border-[#F43F5E]', 'text-[#F43F5E]');
+          if (_cancelVoiceFlag || !_audioChunks.length) return;
+          const blob = new Blob(_audioChunks, { type: 'audio/webm' });
+          const reader = new FileReader();
+          reader.onload = () => {
+            pushRichChatMessage({ audioUrl: reader.result });
+            triggerToast('NOTA DE VOZ ENVIADA');
+          };
+          reader.readAsDataURL(blob);
+        };
+        _mediaRecorder.start();
+        _voiceSeconds = 0;
+        document.getElementById('chat-voice-timer').textContent = '0:00';
+        document.getElementById('chat-voice-recording-banner')?.classList.remove('hidden');
+        document.getElementById('chat-voice-btn')?.classList.add('border-[#F43F5E]', 'text-[#F43F5E]');
+        _voiceTimerInterval = setInterval(() => {
+          _voiceSeconds += 1;
+          const m = Math.floor(_voiceSeconds / 60);
+          const s = (_voiceSeconds % 60).toString().padStart(2, '0');
+          document.getElementById('chat-voice-timer').textContent = `${m}:${s}`;
+        }, 1000);
+      } catch (err) {
+        triggerToast('PERMISO DE MICRÓFONO DENEGADO');
+      }
+    }
+
+    function cancelVoiceRecording() {
+      _cancelVoiceFlag = true;
+      if (_mediaRecorder && _mediaRecorder.state === 'recording') _mediaRecorder.stop();
+    }
+
+    function stopAndSendVoiceRecording() {
+      _cancelVoiceFlag = false;
+      if (_mediaRecorder && _mediaRecorder.state === 'recording') _mediaRecorder.stop();
     }
 
     function startChatReply(id, handle, text) {
@@ -2302,7 +2878,30 @@
         else btn.innerHTML = `<span class="text-[10px] font-extrabold">${rem}s</span>`;
       }, 250);
       if (activeChatMode === 'country') { (roomMessages[activeRoomId] ||= []).push(msg); renderThreadMessages(roomMessages[activeRoomId]); }
+      else if (activeChatMode === 'squad') { (squadMessages[activeSquadId] ||= []).push(msg); renderThreadMessages(squadMessages[activeSquadId]); }
       else { (privateDMs[activePeerId] ||= []).push(msg); renderThreadMessages(privateDMs[activePeerId]); }
+      if (_fbDb && _fbFs && currentUser.uid !== 'user_self') {
+        const fsMsg = {
+          uid: currentUser.uid,
+          handle: currentUser.handle,
+          avatar: currentUser.avatar,
+          country: currentUser.country,
+          text: raw,
+          replyTo: activeReplyDraft ? { ...activeReplyDraft } : null,
+          likes: 0,
+          likedBy: [],
+          time: msg.time,
+          createdAt: Date.now()
+        };
+        if (activeChatMode === 'country' && activeRoomId) {
+          _fbFs.addDoc(_fbFs.collection(_fbDb, 'rooms', activeRoomId, 'messages'), fsMsg).catch(err => console.warn(err));
+        } else if (activeChatMode === 'squad' && activeSquadId) {
+          _fbFs.addDoc(_fbFs.collection(_fbDb, 'squads', activeSquadId, 'messages'), fsMsg).catch(err => console.warn(err));
+        } else if (activeChatMode === 'private' && activePeerId && activePeerId !== BROS_SAFETY_BOT.uid) {
+          const pairId = getDmPairId(currentUser.uid, activePeerId);
+          _fbFs.addDoc(_fbFs.collection(_fbDb, 'dms', pairId, 'messages'), fsMsg).catch(err => console.warn(err));
+        }
+      }
       if (bad) issueOffensiveLanguageWarning();
     }
 
@@ -2322,43 +2921,34 @@
       const c = document.getElementById('discover-users-carousel');
       const users = discoverOnlineUsers.filter(u => !appSettings.blockedUids.includes(u.uid));
       document.getElementById('discover-users-count').textContent = `(${users.length + 1})`;
-      c.innerHTML = users.map(u => `<button type="button" data-action="open-profile" data-uid="${u.uid}" class="flex flex-col items-center gap-1 min-w-[62px] p-0.5 bg-transparent hover:opacity-80 transition cursor-pointer shrink-0">
-        <div class="relative"><img src="${u.avatar}" class="w-9 h-9 rounded-full object-cover border border-[#00D395]" /><span class="flag-circle-sm flag-glow-${u.country} absolute -bottom-0.5 -right-0.5"><span class="fi fi-${u.country}"></span></span></div>
-        <span class="text-[9.5px] font-bold text-white truncate max-w-[56px]">${u.handle}</span>
-      </button>`).join('');
+      c.innerHTML = users.map(u => {
+        const cc = safeCountry(u.country);
+        return `<button type="button" data-action="open-profile" data-uid="${escapeHtml(u.uid)}" class="flex flex-col items-center gap-1 min-w-[62px] p-0.5 bg-transparent hover:opacity-80 transition cursor-pointer shrink-0">
+          <div class="relative"><img src="${safeUrl(u.avatar)}" class="w-9 h-9 rounded-full object-cover border border-[#00D395]" /><span class="flag-circle-sm flag-glow-${cc} absolute -bottom-0.5 -right-0.5"><span class="fi fi-${cc}"></span></span></div>
+          <span class="text-[9.5px] font-bold text-white truncate max-w-[56px]">${escapeHtml(u.handle)}</span>
+        </button>`;
+      }).join('');
     }
 
     function renderDirectoryList() {
-      const q = (document.getElementById('country-filter-input').value || '').trim().toLowerCase();
-      const filtered = countryCommunityRooms.filter(c => !q || c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q) || c.code.includes(q));
+      const q = (document.getElementById('country-filter-input').value || '').toLowerCase();
+      const filtered = countryCommunityRooms.filter(c => !q || c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q));
       document.getElementById('countries-total-pill').textContent = `${filtered.length} PAÍSES`;
-      document.getElementById('countries-directory-list').innerHTML = filtered.map(c => `<button type="button" data-action="open-country" data-code="${c.code}" class="w-full py-2.5 flex items-center justify-between gap-3 hover:bg-white/5 px-1.5 rounded-xl cursor-pointer text-left">
-        <div class="flex items-center gap-3 min-w-0"><span class="flag-circle-lg flag-glow-${c.code}"><span class="fi fi-${c.code}"></span></span><div class="min-w-0"><div class="text-xs font-extrabold text-white truncate">${c.name}</div><div class="text-[10px] text-[#8E8E93]">${c.region}</div></div></div>
-        <div class="flex items-center gap-1.5 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-[#00D395]"></span><span class="text-[10px] font-extrabold pale-white-bright-text">${c.baseOnline}</span><i class="fa-solid fa-chevron-right text-[10px] text-[#64748B] ml-1"></i></div>
-      </button>`).join('');
-    }
-
-    function renderFeedPosts() {
-      const valid = feedPosts.filter(p => !appSettings.blockedUids.includes(p.uid));
-      document.getElementById('feed-posts-list').innerHTML = valid.map(post => {
-        const isLiked = (post.likedBy || []).includes(currentUser.uid);
-        return `<div class="reel-snap-item w-full h-full relative bg-black flex items-center justify-center overflow-hidden">
-          <img src="${post.imageUrl}" alt="Reel" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/35 pointer-events-none"></div>
-          <div class="absolute bottom-16 left-3 right-16 z-10 space-y-1.5">
-            <div data-action="open-profile" data-uid="${post.uid}" class="inline-flex items-center gap-2 cursor-pointer">
-              <img src="${post.avatar}" class="w-8 h-8 rounded-full object-cover border border-[#00D395]" />
-              <span class="text-xs font-extrabold text-white">${post.handle}</span>
-              <span class="flag-circle-sm flag-glow-${post.country}"><span class="fi fi-${post.country}"></span></span>
+      document.getElementById('countries-directory-list').innerHTML = filtered.map(c => `
+        <button type="button" data-action="open-country" data-code="${c.code}" class="w-full py-2.5 flex items-center justify-between gap-3 text-left hover:bg-white/5 px-1 cursor-pointer">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="flag-circle-lg flag-glow-${c.code}"><span class="fi fi-${c.code}"></span></span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-white truncate">${escapeHtml(c.name)}</div>
+              <div class="text-[10px] text-[#8E8E93] truncate">${escapeHtml(c.region)}</div>
             </div>
-            ${post.caption ? `<p class="text-xs text-white/95 leading-snug">${escapeHtml(post.caption)}</p>` : ''}
           </div>
-          <div class="absolute bottom-20 right-3 z-10 flex flex-col items-center gap-4">
-            <button type="button" data-action="like-reel" data-reel-id="${post.id}" class="flex flex-col items-center gap-1 cursor-pointer"><i class="fa-solid fa-heart text-2xl ${isLiked ? 'text-[#F43F5E]' : 'text-white'}"></i><span class="text-[10px] font-extrabold text-white">${post.likes}</span></button>
-            <button type="button" data-action="open-comments" data-reel-id="${post.id}" class="flex flex-col items-center gap-1 cursor-pointer"><i class="fa-solid fa-comment-dots text-2xl text-white"></i><span class="text-[10px] font-extrabold text-white">${post.comments.length}</span></button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-[#00D395]"></span>
+            <span class="text-[10px] font-extrabold text-[#00D395]">${c.baseOnline}</span>
           </div>
-        </div>`;
-      }).join('');
+        </button>
+      `).join('');
     }
 
     function openReelComposerSheet() { document.getElementById('reel-error-banner').classList.add('hidden'); document.getElementById('reel-composer-modal').classList.remove('hidden'); }
@@ -2373,8 +2963,43 @@
     function publishNewPost() {
       const cap = document.getElementById('reel-caption-input').value.trim();
       const img = pendingReelDataUrl || 'https://placehold.co/480x850/08141C/00D395?text=NUEVO+REEL';
-      feedPosts.unshift({ id: 'reel_' + Date.now(), uid: currentUser.uid, handle: currentUser.handle, avatar: currentUser.avatar, country: currentUser.country, imageUrl: img, caption: cap, likes: 0, likedBy: [], comments: [] });
+      const newReel = { id: 'reel_' + Date.now(), uid: currentUser.uid, handle: currentUser.handle, avatar: currentUser.avatar, country: currentUser.country, imageUrl: img, caption: cap, likes: 0, likedBy: [], comments: [], createdAt: Date.now() };
+      if (_fbDb && _fbFs && currentUser.uid !== 'user_self') {
+        const { id, ...reelData } = newReel;
+        _fbFs.addDoc(_fbFs.collection(_fbDb, 'reels'), reelData).catch(err => console.warn(err));
+      } else {
+        feedPosts.unshift(newReel);
+      }
       removeFeedAttachment(); document.getElementById('reel-caption-input').value = ''; closeReelComposerSheet(); renderFeedPosts(); triggerToast('REEL PUBLICADO');
+    }
+
+    function renderFeedPosts() {
+      const valid = feedPosts.filter(p => !appSettings.blockedUids.includes(p.uid));
+      const container = document.getElementById('feed-posts-list');
+      if (!valid.length) {
+        container.innerHTML = `<div class="h-full flex items-center justify-center text-xs font-bold text-white/70">Sin reels todavía. ¡Sube el primero!</div>`;
+        return;
+      }
+      container.innerHTML = valid.map(post => {
+        const isLiked = (post.likedBy || []).includes(currentUser.uid);
+        const cc = safeCountry(post.country);
+        return `<div class="reel-snap-item w-full h-full relative bg-black flex items-center justify-center overflow-hidden">
+          <img src="${safeUrl(post.imageUrl, '')}" alt="Reel" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/35 pointer-events-none"></div>
+          <div class="absolute bottom-16 left-3 right-16 z-10 space-y-1.5">
+            <div data-action="open-profile" data-uid="${escapeHtml(post.uid)}" class="inline-flex items-center gap-2 cursor-pointer">
+              <img src="${safeUrl(post.avatar)}" class="w-8 h-8 rounded-full object-cover border border-[#00D395]" />
+              <span class="text-xs font-extrabold text-white">${escapeHtml(post.handle)}</span>
+              <span class="flag-circle-sm flag-glow-${cc}"><span class="fi fi-${cc}"></span></span>
+            </div>
+            ${post.caption ? `<p class="text-xs text-white/95 leading-snug">${escapeHtml(post.caption)}</p>` : ''}
+          </div>
+          <div class="absolute bottom-20 right-3 z-10 flex flex-col items-center gap-4">
+            <button type="button" data-action="like-reel" data-reel-id="${escapeHtml(post.id)}" class="flex flex-col items-center gap-1 cursor-pointer"><i class="fa-solid fa-heart text-2xl ${isLiked ? 'text-[#F43F5E]' : 'text-white'}"></i><span class="text-[10px] font-extrabold text-white">${Number(post.likes) || 0}</span></button>
+            <button type="button" data-action="open-comments" data-reel-id="${escapeHtml(post.id)}" class="flex flex-col items-center gap-1 cursor-pointer"><i class="fa-solid fa-comment-dots text-2xl text-white"></i><span class="text-[10px] font-extrabold text-white">${(post.comments || []).length}</span></button>
+          </div>
+        </div>`;
+      }).join('');
     }
 
     function openReelCommentsModal(id) { activeCommentsReelId = id; document.getElementById('reel-comments-modal').classList.remove('hidden'); renderReelCommentsList(); }
@@ -2382,7 +3007,7 @@
     function renderReelCommentsList() {
       const post = feedPosts.find(p => p.id === activeCommentsReelId);
       const list = document.getElementById('reel-comments-list');
-      list.innerHTML = (post?.comments || []).length ? post.comments.map(c => `<div class="text-xs"><span class="font-extrabold text-white">${c.handle}:</span> <span class="text-white/90">${formatMessageWithBlurFilter(c.text)}</span></div>`).join('') : `<div class="text-xs text-[#8E8E93] text-center py-6">Sin comentarios todavía.</div>`;
+      list.innerHTML = (post?.comments || []).length ? post.comments.map(c => `<div class="text-xs"><span class="font-extrabold text-white">${escapeHtml(c.handle)}:</span> <span class="text-white/90">${formatMessageWithBlurFilter(c.text)}</span></div>`).join('') : `<div class="text-xs text-[#8E8E93] text-center py-6">Sin comentarios todavía.</div>`;
     }
     function submitReelComment(e) {
       e.preventDefault();
@@ -2398,7 +3023,7 @@
       if (typeof op.profileLikes !== 'number') op.profileLikes = 0;
       if (!Array.isArray(op.profileLikedBy)) op.profileLikedBy = [];
       const meta = PROFILE_THEME_META[op.theme || 'candy'] || PROFILE_THEME_META.candy;
-      document.getElementById('profile-card-shell').className = `rounded-3xl border border-[#DCE2E6] ${meta.css} shadow-sm overflow-hidden min-h-[460px] flex flex-col`;
+      document.getElementById('profile-card-shell').className = `w-full rounded-3xl border border-[#DCE2E6] ${meta.css} shadow-sm overflow-hidden min-h-[460px] flex flex-col`;
       const customBgEl = document.getElementById('profile-card-custom-bg');
       const fxLayer = document.getElementById('profile-card-fx-layer');
       const useCustomBg = isSelf && currentUser.customCardBg;
@@ -2427,8 +3052,15 @@
       }
       const banner = document.getElementById('profile-card-banner-img');
       if (op.bannerImage) { banner.src = op.bannerImage; banner.classList.remove('hidden'); } else banner.classList.add('hidden');
-      document.getElementById('profile-banner-upload-btn').classList.toggle('hidden', !isSelf);
-      document.getElementById('profile-avatar-upload-badge').classList.toggle('hidden', !isSelf);
+      const bannerBtn = document.getElementById('profile-banner-upload-btn');
+      const avatarBadge = document.getElementById('profile-avatar-upload-badge');
+      bannerBtn.classList.toggle('hidden', !isSelf);
+      avatarBadge.classList.toggle('hidden', !isSelf);
+      const isLightCard = !meta.dark && !(isSelf && currentUser.customCardBg);
+      bannerBtn.style.color = isLightCard ? '#050507' : '#FFFFFF';
+      bannerBtn.style.textShadow = isLightCard ? 'none' : '0 0 8px rgba(0,0,0,0.65)';
+      avatarBadge.style.color = isLightCard ? '#050507' : '#FFFFFF';
+      avatarBadge.style.textShadow = isLightCard ? 'none' : '0 0 8px rgba(0,0,0,0.65)';
       document.getElementById('profile-legend-edit-icon').classList.toggle('hidden', !isSelf);
       document.getElementById('profile-card-avatar').src = op.avatar;
       applyAvatarFrame('profile-avatar-frame-wrap', isSelf ? (currentUser.avatarFrame || appSettings.equippedFrame) : op.avatarFrame);
@@ -2437,16 +3069,16 @@
       document.getElementById('profile-card-handle').textContent = `${op.handle} • ${op.country.toUpperCase()}`;
       updateProfileLikeUI(op);
       document.getElementById('profile-card-legend').textContent = op.legend || '';
-      const brosCount = isSelf ? currentUser.friends.length : 12;
+      const brosCount = isSelf ? currentUser.friends.length : (Array.isArray(op.friends) ? op.friends.length : 0);
       const brosPillEl = document.getElementById('profile-bros-pill-count');
       if (brosPillEl) brosPillEl.textContent = brosCount;
       document.getElementById('profile-stat-likes').textContent = feedPosts.filter(p => p.uid === op.uid).reduce((a, b) => a + b.likes, 0);
       document.getElementById('profile-card-actions').innerHTML = isSelf
-        ? `<button type="button" onclick="openEditProfilePage()" class="text-xs font-extrabold ${meta.dark ? 'text-white' : 'text-[#050507]'} cursor-pointer">${I18N_DICT[appSettings.language].edit_btn}</button>`
-        : `<button type="button" data-action="open-dm" data-uid="${op.uid}" data-close-profile="1" class="px-3 py-1 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">CHAT</button>`;
+        ? `<div class="flex items-center gap-2.5"><button type="button" onclick="openShareProfileModal(currentUser.username)" aria-label="Compartir QR" class="w-7 h-7 rounded-full ${meta.dark ? 'bg-white/15 text-white' : 'bg-black/10 text-[#050507]'} flex items-center justify-center cursor-pointer transition active:scale-90"><i class="fa-solid fa-qrcode text-xs"></i></button><button type="button" onclick="openEditProfilePage()" class="text-xs font-extrabold ${meta.dark ? 'text-white' : 'text-[#050507]'} cursor-pointer">${I18N_DICT[appSettings.language].edit_btn}</button></div>`
+        : `<div class="flex items-center gap-1.5"><button type="button" onclick="openShareProfileModal('${escapeHtml(op.username)}')" aria-label="Compartir QR" class="w-7 h-7 rounded-full bg-black/20 text-white flex items-center justify-center cursor-pointer transition active:scale-90"><i class="fa-solid fa-qrcode text-xs"></i></button><button type="button" data-action="open-dm" data-uid="${escapeHtml(op.uid)}" data-close-profile="1" class="px-3 py-1 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer">CHAT</button></div>`;
       const safety = document.getElementById('profile-peer-safety-actions');
       if (isSelf || op.uid === BROS_SAFETY_BOT.uid) safety.classList.add('hidden');
-      else { safety.classList.remove('hidden'); safety.innerHTML = `<button data-action="report-user" data-uid="${op.uid}" class="px-2.5 py-1 rounded-full bg-white/80 text-[#0F172A] text-[9.5px] font-extrabold cursor-pointer">Reportar</button><button data-action="block-user" data-uid="${op.uid}" class="px-2.5 py-1 rounded-full bg-[#EF4444] text-white text-[9.5px] font-extrabold cursor-pointer">Bloquear</button>`; }
+      else { safety.classList.remove('hidden'); safety.innerHTML = `<button data-action="report-user" data-uid="${escapeHtml(op.uid)}" class="px-2.5 py-1 rounded-full bg-white/80 text-[#0F172A] text-[9.5px] font-extrabold cursor-pointer">Reportar</button><button data-action="block-user" data-uid="${escapeHtml(op.uid)}" class="px-2.5 py-1 rounded-full bg-[#EF4444] text-white text-[9.5px] font-extrabold cursor-pointer">Bloquear</button>`; }
       document.getElementById('profile-modal').classList.remove('hidden');
     }
     function updateProfileLikeUI(op) {
@@ -2522,11 +3154,16 @@
       document.getElementById('country-picker-list').innerHTML = countryCommunityRooms.filter(c => !q || c.name.toLowerCase().includes(q)).map(c => `<button type="button" data-action="select-country" data-code="${c.code}" class="w-full py-2.5 flex items-center gap-2.5 text-left hover:bg-white/5 px-1 cursor-pointer"><span class="flag-circle-sm"><span class="fi fi-${c.code}"></span></span><span class="text-xs font-bold text-white">${c.name}</span></button>`).join('');
     }
     function saveOwnProfileChanges() {
-      currentUser.username = (document.getElementById('edit-username-input').value || 'op_9283').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 18);
+      const cleaned = (document.getElementById('edit-username-input').value || 'user').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 18) || 'user';
+      currentUser.username = cleaned;
+      currentUser.handle = '@' + cleaned;
       currentUser.legend = document.getElementById('edit-legend-input').value.trim();
       currentUser.country = safeCountry(document.getElementById('edit-country-select').value);
       currentUser.theme = document.getElementById('edit-theme-select').value;
-      syncUserHeaderUI(); triggerToast('PERFIL ACTUALIZADO'); closeEditProfilePage(true);
+      syncUserHeaderUI();
+      syncCurrentUserToFirestore();
+      triggerToast('PERFIL ACTUALIZADO');
+      closeEditProfilePage(true);
     }
 
     function openFriendsListModal() { document.getElementById('friends-list-modal').classList.remove('hidden'); renderFriendsListModal(); }
@@ -2537,17 +3174,57 @@
       document.getElementById('modal-friends-total-pill').textContent = friends.length;
       document.getElementById('friends-modal-list-container').innerHTML = friends.map(uid => {
         const op = operatorsDB[uid];
-        return `<div class="flex items-center justify-between gap-2 py-2.5"><div data-action="open-profile" data-uid="${uid}" data-close-friends="1" class="flex items-center gap-2.5 cursor-pointer"><img src="${op.avatar}" class="w-9 h-9 rounded-full object-cover border border-[#00D395]" /><span class="text-xs font-extrabold text-white">${op.handle}</span></div><button data-action="open-dm" data-uid="${uid}" data-close-friends="1" class="text-[#00D395] hover:opacity-80 text-[11px] font-extrabold cursor-pointer">CHAT</button></div>`;
+        return `<div class="flex items-center justify-between gap-2 py-2.5"><div data-action="open-profile" data-uid="${escapeHtml(uid)}" data-close-friends="1" class="flex items-center gap-2.5 cursor-pointer"><img src="${safeUrl(op.avatar)}" class="w-9 h-9 rounded-full object-cover border border-[#00D395]" /><span class="text-xs font-extrabold text-white">${escapeHtml(op.handle)}</span></div><button data-action="open-dm" data-uid="${escapeHtml(uid)}" data-close-friends="1" class="text-[#00D395] hover:opacity-80 text-[11px] font-extrabold cursor-pointer">CHAT</button></div>`;
       }).join('');
     }
 
     function openAppSettingsModal(e) { if (e) e.stopPropagation(); closeProfileModal(); closeFriendsListModal(); backToSettingsMainList(); applyAppThemeAndBackground(); updateBlockedUsersCountUI(); document.getElementById('app-settings-modal').classList.remove('hidden'); }
     function closeAppSettingsModal() { document.getElementById('app-settings-modal').classList.add('hidden'); }
-    function backToSettingsMainList() { ['settings-background-screen', 'settings-shop-screen', 'settings-blocked-screen'].forEach(id => document.getElementById(id).classList.add('hidden')); document.getElementById('settings-main-list-view').classList.remove('hidden'); }
+    function backToSettingsMainList() { ['settings-background-screen', 'settings-shop-screen', 'settings-blocked-screen'].forEach(id => document.getElementById(id).classList.add('hidden')); document.getElementById('settings-main-list-view').classList.remove('hidden'); document.getElementById('settings-top-home-bar').classList.remove('hidden'); }
     function openCompanyAboutCard(e) { if (e) e.stopPropagation(); document.getElementById('company-about-modal').classList.remove('hidden'); }
     function closeCompanyAboutCard() { document.getElementById('company-about-modal').classList.add('hidden'); }
 
+    let _currentShareUrl = '';
+    function openShareProfileModal(username) {
+      const clean = String(username || currentUser.username || 'user').toLowerCase().replace(/[^a-z0-9_]/g, '') || 'user';
+      _currentShareUrl = `https://hey-4bc35.web.app/?add=@${clean}`;
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(_currentShareUrl)}`;
+      const qrImg = document.getElementById('share-qr-img');
+      if (qrImg) qrImg.src = qrSrc;
+      const hEl = document.getElementById('share-qr-handle');
+      if (hEl) hEl.textContent = '@' + clean;
+      const lEl = document.getElementById('share-qr-link-text');
+      if (lEl) lEl.textContent = _currentShareUrl;
+      document.getElementById('share-profile-modal').classList.remove('hidden');
+    }
+    function closeShareProfileModal() {
+      document.getElementById('share-profile-modal').classList.add('hidden');
+    }
+    function copyProfileShareLink() {
+      if (!_currentShareUrl) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(_currentShareUrl).then(() => triggerToast('LINK COPIADO ✅')).catch(() => triggerToast('LINK LISTO'));
+      } else {
+        triggerToast('LINK COPIADO');
+      }
+    }
+    async function shareProfileNative() {
+      if (!_currentShareUrl) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'BROS — Global & Private Chat',
+            text: '¡Agrégame en BROS!',
+            url: _currentShareUrl
+          });
+        } catch (_) {}
+      } else {
+        copyProfileShareLink();
+      }
+    }
+
     function openBackgroundPickerScreen() {
+      document.getElementById('settings-top-home-bar').classList.add('hidden');
       document.getElementById('settings-main-list-view').classList.add('hidden');
       document.getElementById('settings-background-screen').classList.remove('hidden');
       document.getElementById('clear-custom-bg-btn').classList.toggle('hidden', !appSettings.customBgUrl);
@@ -2559,29 +3236,95 @@
     function toggleAppLanguage() { appSettings.language = appSettings.language === 'es' ? 'en' : 'es'; localStorage.setItem('bros_lang', appSettings.language); applyAppThemeAndBackground(); }
     function toggleAppSettingSwitch(k) { if (k === 'friendRequests') appSettings.friendRequests = appSettings.friendRequests === 'all' ? 'none' : 'all'; else { appSettings[k] = !appSettings[k]; if (k === 'onlineStatus') { currentUser.isOnlineVisible = appSettings.onlineStatus; updateWorldwideVisibilityUI(); } } applyAppThemeAndBackground(); }
 
-    function openShopScreen() {
-      document.getElementById('settings-main-list-view').classList.add('hidden');
-      document.getElementById('settings-shop-screen').classList.remove('hidden');
-      document.getElementById('shop-preview-avatar').src = currentUser.avatar;
-      applyAvatarFrame('shop-preview-frame-wrap', currentUser.avatarFrame || appSettings.equippedFrame || 'frame-inferno');
-      document.getElementById('shop-frames-grid').innerHTML = AVATAR_FRAMES_CATALOG.map(f => {
+    let activeShopCategory = 'all';
+    const SHOP_FAVORITE_FRAMES = new Set(JSON.parse(localStorage.getItem('bros_fav_frames') || '[]'));
+
+    function setShopCategory(cat) {
+      activeShopCategory = cat || 'all';
+      document.querySelectorAll('.shop-cat-pill').forEach(btn => {
+        const isActive = btn.getAttribute('data-cat') === activeShopCategory;
+        btn.className = isActive
+          ? 'shop-cat-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#00D395] text-black text-[10px] font-extrabold cursor-pointer transition'
+          : 'shop-cat-pill shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1A1D1C] border border-white/10 text-white text-[10px] font-bold cursor-pointer transition';
+      });
+      renderShopFramesGrid();
+    }
+
+    function toggleFavoriteFrame(id, e) {
+      if (e) e.stopPropagation();
+      if (SHOP_FAVORITE_FRAMES.has(id)) SHOP_FAVORITE_FRAMES.delete(id);
+      else SHOP_FAVORITE_FRAMES.add(id);
+      localStorage.setItem('bros_fav_frames', JSON.stringify([...SHOP_FAVORITE_FRAMES]));
+      renderShopFramesGrid();
+    }
+
+    function renderShopFramesGrid() {
+      const q = (document.getElementById('shop-search-input')?.value || '').trim().toLowerCase();
+      const activeFrame = currentUser.avatarFrame || appSettings.equippedFrame;
+      const neonIds = new Set(['frame-neon', 'frame-thunder', 'frame-glitch', 'frame-rainbow']);
+      const darkIds = new Set(['frame-inferno', 'frame-toxic', 'frame-vampire']);
+      const cuteIds = new Set(['frame-sakura', 'frame-galaxy', 'frame-divine', 'frame-frost', 'frame-royal']);
+
+      const filtered = AVATAR_FRAMES_CATALOG.filter(f => {
+        if (q && !f.name.toLowerCase().includes(q) && !f.desc.toLowerCase().includes(q)) return false;
+        if (activeShopCategory === 'owned') return appSettings.ownedFrames.includes(f.id);
+        if (activeShopCategory === 'neon') return neonIds.has(f.id);
+        if (activeShopCategory === 'dark') return darkIds.has(f.id);
+        if (activeShopCategory === 'cute') return cuteIds.has(f.id);
+        return true;
+      });
+
+      const grid = document.getElementById('shop-frames-grid');
+      if (!grid) return;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-2 py-8 text-center text-xs text-[#8E8E93] font-semibold">No se encontraron marcos.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((f, idx) => {
         const owned = appSettings.ownedFrames.includes(f.id);
-        const equipped = (currentUser.avatarFrame || appSettings.equippedFrame) === f.id;
-        return `<div class="rounded-2xl border ${equipped ? 'border-[#00D395]' : 'border-white/15'} bg-[#141418] px-3 py-5 flex flex-col items-center text-center gap-3 overflow-visible">
-          <div class="relative flex items-center justify-center my-1 overflow-visible">
-            <span class="avatar-frame-wrap ${f.id}">
-              <img src="${currentUser.avatar}" class="w-12 h-12 rounded-full object-cover bg-[#0A0A0C]" />
-              <span class="avatar-frame-ring">${AVATAR_FRAME_SVGS[f.id]}</span>
-            </span>
+        const equipped = activeFrame === f.id;
+        const isFav = SHOP_FAVORITE_FRAMES.has(f.id);
+        const rating = (4.5 + (idx % 5) * 0.1).toFixed(1);
+        return `<div class="relative bg-[#1E2221] border ${equipped ? 'border-[#00D395] shadow-[0_0_16px_rgba(0,211,149,0.28)]' : 'border-white/5'} rounded-2xl p-3 flex flex-col justify-between gap-2 transition hover:border-[#00D395]/50">
+          <button type="button" onclick="toggleFavoriteFrame('${escapeHtml(f.id)}', event)" aria-label="Favorito" class="absolute top-2.5 right-2.5 z-10 text-[12px] cursor-pointer transition active:scale-90">
+            <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart ${isFav ? 'text-[#F43F5E]' : 'text-[#F43F5E]/80'}"></i>
+          </button>
+
+          <div class="flex items-center justify-center py-2.5">
+            <div class="avatar-frame-wrap ${f.id}">
+              <img src="${safeUrl(currentUser.avatar)}" class="w-12 h-12 rounded-full object-cover bg-[#111114]" />
+              <span class="avatar-frame-ring">${AVATAR_FRAME_SVGS[f.id] || ''}</span>
+            </div>
           </div>
-          <div class="pt-1">
-            <div class="text-[11px] font-extrabold text-white leading-tight">${f.name}</div>
-            <div class="text-[9px] text-[#8E8E93] mt-0.5 line-clamp-1">${f.desc}</div>
+
+          <div class="space-y-1">
+            <div class="text-[11px] font-black text-white uppercase tracking-tight truncate">${escapeHtml(f.name)}</div>
+            <div class="flex items-center gap-1 text-[9.5px] font-bold text-white/80">
+              <i class="fa-solid fa-star text-[#FBBF24] text-[9px]"></i>
+              <span>${rating}</span>
+            </div>
+            <div class="flex items-center justify-between pt-0.5">
+              <span class="text-xs font-black ${owned ? 'text-[#00D395]' : 'text-[#00D395]'}">${equipped ? 'EQUIPADO' : (owned ? 'OWNED' : '$' + f.price.toFixed(2))}</span>
+              <button type="button" data-action="${owned ? 'equip-frame' : 'checkout-frame'}" data-frame-id="${escapeHtml(f.id)}" aria-label="${owned ? 'Equipar' : 'Comprar'}" class="w-7 h-7 rounded-full ${equipped ? 'bg-[#00D395]/20 text-[#00D395]' : 'bg-[#00D395] text-black'} flex items-center justify-center cursor-pointer transition active:scale-90 shadow">
+                <i class="fa-solid ${owned ? 'fa-check' : 'fa-basket-shopping'} text-[11px]"></i>
+              </button>
+            </div>
           </div>
-          ${owned ? `<button data-action="equip-frame" data-frame-id="${f.id}" class="w-full py-1.5 rounded-full ${equipped ? 'bg-white/15 text-white' : 'bg-[#00D395] text-black'} text-[10px] font-extrabold cursor-pointer">${equipped ? 'EQUIPADO' : 'EQUIPAR'}</button>` : `<button data-action="checkout-frame" data-frame-id="${f.id}" class="w-full py-1.5 rounded-full bg-white text-black text-[10px] font-extrabold cursor-pointer">$0.50 USD</button>`}
         </div>`;
       }).join('');
     }
+
+    function openShopScreen() {
+      document.getElementById('settings-top-home-bar').classList.add('hidden');
+      document.getElementById('settings-main-list-view').classList.add('hidden');
+      document.getElementById('settings-shop-screen').classList.remove('hidden');
+      document.getElementById('shop-preview-avatar').src = currentUser.avatar;
+      const activeFrame = currentUser.avatarFrame || appSettings.equippedFrame;
+      applyAvatarFrame('shop-preview-frame-wrap', activeFrame);
+      renderShopFramesGrid();
+    }
+
     function openFrameCheckoutModal(id) {
       const f = AVATAR_FRAMES_CATALOG.find(x => x.id === id); if (!f) return;
       pendingCheckoutFrameId = id;
@@ -2596,7 +3339,60 @@
     function equipAvatarFrame(id) { currentUser.avatarFrame = id; appSettings.equippedFrame = id; localStorage.setItem('bros_equipped_frame', id); syncUserHeaderUI(); openShopScreen(); }
 
     function updateBlockedUsersCountUI() { document.getElementById('settings-blocked-count-sub').textContent = `${appSettings.blockedUids.length} bloqueados`; }
+
+    function applyAppThemeAndBackground() {
+      const isWhite = appSettings.menuTheme === 'white';
+      document.body.classList.toggle('app-menu-white', isWhite);
+
+      APP_BG_PRESETS.forEach(bg => document.body.classList.remove(bg.id));
+      document.body.classList.add(appSettings.bgId || 'app-bg-0');
+
+      const mainView = document.getElementById('main-app-view');
+      if (mainView) {
+        if (appSettings.customBgUrl) {
+          mainView.classList.add('has-custom-wallpaper');
+          mainView.style.setProperty('--custom-wallpaper-url', `url("${appSettings.customBgUrl}")`);
+        } else {
+          mainView.classList.remove('has-custom-wallpaper');
+          mainView.style.removeProperty('--custom-wallpaper-url');
+        }
+      }
+
+      const bgPreset = APP_BG_PRESETS.find(b => b.id === appSettings.bgId) || APP_BG_PRESETS[0];
+      const bgSub = document.getElementById('settings-current-bg-subtitle');
+      if (bgSub) bgSub.textContent = appSettings.customBgUrl ? 'Imagen Personalizada' : bgPreset.name;
+
+      const themePill = document.getElementById('setting-pill-menuTheme');
+      const themeSub = document.getElementById('settings-theme-subtitle');
+      const themeIcon = document.getElementById('settings-theme-icon');
+      if (themePill) themePill.textContent = isWhite ? 'WHITE' : 'DARK';
+      if (themeSub) themeSub.textContent = isWhite ? 'White Version' : 'Dark Version';
+      if (themeIcon) themeIcon.className = isWhite ? 'fa-solid fa-sun text-xs pale-white-bright-text w-4 text-center' : 'fa-solid fa-moon text-xs pale-white-bright-text w-4 text-center';
+
+      const langPill = document.getElementById('setting-pill-language');
+      if (langPill) langPill.textContent = (appSettings.language || 'es').toUpperCase();
+
+      const soundsPill = document.getElementById('setting-pill-sounds');
+      if (soundsPill) soundsPill.textContent = appSettings.sounds ? 'ON' : 'OFF';
+
+      const receiptsPill = document.getElementById('setting-pill-readReceipts');
+      if (receiptsPill) receiptsPill.textContent = appSettings.readReceipts ? 'ON' : 'OFF';
+
+      const visPill = document.getElementById('setting-pill-onlineStatus');
+      if (visPill) visPill.textContent = appSettings.onlineStatus ? 'VISIBLE' : 'OCULTO';
+
+      const freqPill = document.getElementById('setting-pill-friendRequests');
+      if (freqPill) freqPill.textContent = appSettings.friendRequests === 'all' ? 'TODOS' : 'NADIE';
+
+      const dict = I18N_DICT[appSettings.language] || I18N_DICT.es;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
     function openBlockedUsersScreen() {
+      document.getElementById('settings-top-home-bar').classList.add('hidden');
       document.getElementById('settings-main-list-view').classList.add('hidden');
       document.getElementById('settings-blocked-screen').classList.remove('hidden');
       const list = document.getElementById('blocked-users-list-container');
@@ -2614,13 +3410,14 @@
       switch (action) {
         case 'open-profile': openOperatorProfile(uid || 'user_self'); break;
         case 'open-dm': if (activeBottomTab !== 'chats') switchBottomTab('chats'); openPrivateChat(uid); break;
+        case 'open-squad': if (activeBottomTab !== 'chats') switchBottomTab('chats'); openSquadChat(el.getAttribute('data-squad-id')); break;
         case 'add-bro': if (!currentUser.friends.includes(uid)) currentUser.friends.push(uid); triggerToast('AHORA SON BRO\'S'); renderPrivateInbox(); break;
         case 'accept-req': { const n = appNotifications.find(x => x.id === el.getAttribute('data-notif-id')); if (n) { n.status = 'accepted'; if (!currentUser.friends.includes(n.fromUid)) currentUser.friends.push(n.fromUid); updateNotificationsBadge(); renderPrivateInbox(); triggerToast(`AHORA ERES BRO DE ${n.fromHandle}`); } break; }
         case 'decline-req': appNotifications = appNotifications.filter(x => x.id !== el.getAttribute('data-notif-id')); updateNotificationsBadge(); renderInboxFriendRequests(); break;
         case 'open-country': openCountryRoom(el.getAttribute('data-code')); break;
         case 'reply-msg': startChatReply(el.getAttribute('data-msg-id'), el.getAttribute('data-handle'), el.getAttribute('data-text')); break;
         case 'like-msg': {
-          const list = activeChatMode === 'country' ? (roomMessages[activeRoomId] || []) : (privateDMs[activePeerId] || []);
+          const list = activeChatMode === 'country' ? (roomMessages[activeRoomId] || []) : (activeChatMode === 'squad' ? (squadMessages[activeSquadId] || []) : (privateDMs[activePeerId] || []));
           const m = list.find(x => x.id === el.getAttribute('data-msg-id'));
           if (m) { const i = m.likedBy.indexOf(currentUser.uid); if (i === -1) { m.likedBy.push(currentUser.uid); m.likes++; } else { m.likedBy.splice(i, 1); m.likes = Math.max(0, m.likes - 1); } renderThreadMessages(list); }
           break;
@@ -2646,9 +3443,37 @@
       initReferenceDoodleMask();
       updateClockUI();
       setInterval(updateClockUI, 15000);
-      enterMainApp();
-      openAppSettingsModal();
-      openShopScreen();
+      applyAppThemeAndBackground();
+
+      const savedAuth = localStorage.getItem('bros_auth_session');
+      if (savedAuth) {
+        try {
+          const parsed = JSON.parse(savedAuth);
+          if (parsed && parsed.username) {
+            currentUser.username = parsed.username;
+            currentUser.handle = '@' + parsed.username;
+            currentUser.alias = parsed.alias || parsed.username;
+            if (parsed.avatar) currentUser.avatar = parsed.avatar;
+          }
+        } catch (_) {}
+        document.getElementById('landing-view').classList.add('hidden');
+        document.getElementById('splash-loading-view').classList.remove('hidden');
+        setTimeout(() => {
+          enterMainApp();
+          const addParam = new URLSearchParams(window.location.search).get('add');
+          if (addParam) {
+            setTimeout(() => {
+              toggleInboxSearchBar();
+              const inp = document.getElementById('contact-search-input');
+              if (inp) { inp.value = addParam; renderPrivateInbox(); }
+            }, 250);
+          }
+        }, 1200);
+      } else {
+        document.getElementById('splash-loading-view').classList.add('hidden');
+        document.getElementById('landing-view').classList.remove('hidden');
+        document.getElementById('landing-view').classList.add('flex');
+      }
     });
   </script>
 </body>
