@@ -1,5 +1,23 @@
 {
-  "appId": "com.hey.chat",
-  "appName": "Hey!",
-  "webDir": "public"
+  "appId": "app.web.hey_4bc35",
+  "appName": "BROS",
+  "webDir": "public",
+  "backgroundColor": "#000000",
+  "server": {
+    "url": "https://hey-4bc35.firebaseapp.com",
+    "cleartext": false,
+    "allowNavigation": [
+      "hey-4bc35.firebaseapp.com",
+      "hey-4bc35.web.app",
+      "accounts.google.com",
+      "*.google.com",
+      "*.googleapis.com"
+    ]
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": false,
+      "providers": ["google.com"]
+    }
+  }
 }
