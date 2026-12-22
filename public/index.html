@@ -2844,7 +2844,7 @@
         const isSaved = savedReelIds.includes(r.id);
         const cmtCount = Array.isArray(r.comments) ? r.comments.length : 0;
         return `<div class="reel-snap-item bg-[#050507]" ondblclick="handleReelDoubleTap('${escapeHtml(r.id)}', event)">
-          ${r.mediaUrl ? `<img src="${safeUrl(r.mediaUrl)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#18181B] via-[#09090B] to-[#1E1B4B] px-8 text-center text-base font-black text-white">${escapeHtml(r.caption || '')}</div>`}
+          ${r.mediaUrl ? `<img src="${safeUrl(r.mediaUrl)}" class="w-full h-full object-contain bg-black" />` : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#18181B] via-[#09090B] to-[#1E1B4B] px-8 text-center text-base font-black text-white">${escapeHtml(r.caption || '')}</div>`}
           <div class="absolute bottom-20 left-4 right-16 z-20 space-y-1.5 pointer-events-none">
             <button type="button" data-action="open-profile" data-uid="${escapeHtml(r.uid || 'user_self')}" class="pointer-events-auto flex items-center gap-2 cursor-pointer">
               <img src="${safeUrl(r.avatar || DEFAULT_AVATAR)}" class="w-8 h-8 rounded-full object-cover border border-white/40 bg-[#18181B]" />
