@@ -3050,5 +3050,24 @@
     applyAppThemeAndBackground();
     applyAppLanguage();
   </script>
+<script>
+    async function signInWithGoogleSmart() {
+      const cap = window.Capacitor;
+      const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+      const fbAuthPlugin = cap && cap.Plugins && cap.Plugins.FirebaseAuthentication;
+
+      if (isNative && fbAuthPlugin && typeof fbAuthPlugin.signInWithGoogle === 'function') {
+        const result = await fbAuthPlugin.signInWithGoogle({
+          mode: 'signInWithCredential'
+        });
+        const idToken = result && result.credential && result.credential.idToken;
+        if (!idToken) throw new Error('No se recibió idToken del selector nativo de Google');
+        const { GoogleAuthProvider, signInWithCredential } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+        const credential = GoogleAuthProvider.credential(idToken);
+        return await signInWithCredential(auth, credential);
+      }
+      return await signInWithGoogleSmart();
+    }
+</script>
 </body>
 </html>
